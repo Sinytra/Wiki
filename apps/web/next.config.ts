@@ -3,10 +3,22 @@ import createMDX from '@next/mdx';
 import createNextIntlPlugin from 'next-intl/plugin';
 import { type CodeHikeConfig } from 'codehike/mdx';
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
 const withNextIntl = createNextIntlPlugin('./src/components/i18n/request.tsx');
 
-const nextConfig: NextConfig = {
+const PREVIEWER_STUB_ALIAS = { '@repo/previewer': '@repo/previewer/stub' };
+
+const createNextConfig = (phase: string): NextConfig => ({
+  ...(phase !== PHASE_DEVELOPMENT_SERVER && {
+    turbopack: {
+      resolveAlias: PREVIEWER_STUB_ALIAS
+    },
+    webpack: (config) => {
+      config.resolve.alias = { ...config.resolve.alias, '@repo/previewer$': PREVIEWER_STUB_ALIAS['@repo/previewer'] };
+      return config;
+    }
+  }),
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   images: {
     remotePatterns: [{ hostname: 'media.forgecdn.net' }, { hostname: 'cdn.modrinth.com' }]
@@ -63,6 +75,7 @@ const nextConfig: NextConfig = {
     ];
   },
   transpilePackages: ['@repo/ui', '@sinytra/wiki-api-types'],
+  serverExternalPackages: ['@sinytra/wiki-wasm'],
   outputFileTracingIncludes: {
     '/\\[locale\\]': ['../../blogs/*.mdx'],
     '/blog': ['../../blogs/*.mdx'],
@@ -73,7 +86,7 @@ const nextConfig: NextConfig = {
   },
   assetPrefix: process.env.STATIC_ASSETS_URL,
   agentRules: false
-};
+});
 
 const chConfig: CodeHikeConfig = {
   components: { code: 'CodeHikeCode' }
@@ -87,12 +100,14 @@ const withMDX = createMDX({
   }
 });
 
-export default withSentryConfig(withNextIntl(withMDX(nextConfig)), {
-  silent: !process.env.CI,
-  widenClientFileUpload: true,
-  telemetry: false,
-  applicationKey: 'moddedwiki',
-  bundleSizeOptimizations: {
-    excludeDebugStatements: process.env.NODE_ENV === 'production'
-  }
-});
+export default function nextConfig(phase: string) {
+  return withSentryConfig(withNextIntl(withMDX(createNextConfig(phase))), {
+    silent: !process.env.CI,
+    widenClientFileUpload: true,
+    telemetry: false,
+    applicationKey: 'moddedwiki',
+    bundleSizeOptimizations: {
+      excludeDebugStatements: process.env.NODE_ENV === 'production'
+    }
+  });
+}

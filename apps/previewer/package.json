@@ -25,6 +25,7 @@
     "@next/mdx": "^16.4.3",
     "@radix-ui/react-visually-hidden": "^1.2.11",
     "@repo/markdown": "workspace:*",
+    "@repo/previewer": "workspace:*",
     "@repo/shared": "workspace:*",
     "@repo/ui": "workspace:*",
     "@sentry/nextjs": "^10.77.1",

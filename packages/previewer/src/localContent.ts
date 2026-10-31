@@ -5,7 +5,6 @@ import { buildContentTree, buildInfobox, itemNames, itemPropertiesPath, resolveL
 import localFiles from './localFiles';
 import { DEFAULT_LOCALE } from '@repo/shared/constants';
 import locales from '@repo/shared/locales';
-import { console } from 'next/dist/compiled/@edge-runtime/primitives';
 
 async function getProjectContents(ctx: ProjectContext): Promise<ContentFileTree | null> {
   const src = await localDocs.getProjectSource(ctx.id);

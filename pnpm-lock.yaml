@@ -119,6 +119,9 @@ importers:
       '@repo/markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
+      '@repo/previewer':
+        specifier: workspace:*
+        version: link:../../packages/previewer
       '@repo/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -423,6 +426,9 @@ importers:
       '@repo/markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
+      '@repo/previewer':
+        specifier: workspace:*
+        version: link:../../packages/previewer
       '@repo/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -435,6 +441,9 @@ importers:
       '@shikijs/themes':
         specifier: ^3.23.0
         version: 3.23.0
+      '@sinytra/wiki-wasm':
+        specifier: ^0.1.143
+        version: 0.1.143(@sinytra/wiki-api-types@0.1.25)
       '@south-paw/typeface-minecraft':
         specifier: ^1.0.0
         version: 1.0.0
@@ -859,6 +868,40 @@ importers:
       micromark-util-types:
         specifier: ^2.0.2
         version: 2.0.2
+
+  packages/previewer:
+    dependencies:
+      '@repo/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@sinytra/wiki-wasm':
+        specifier: ^0.1.143
+        version: 0.1.143(@sinytra/wiki-api-types@0.1.25)
+      lodash:
+        specifier: ^4.18.1
+        version: 4.18.1
+      next:
+        specifier: ^16.4.3
+        version: 16.4.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../base/eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../base/typescript-config
+      '@sinytra/wiki-api-types':
+        specifier: ^0.1.25
+        version: 0.1.25
+      '@types/lodash':
+        specifier: ^4.17.25
+        version: 4.17.25
+      '@types/node':
+        specifier: ^20.19.43
+        version: 20.19.43
+      eslint:
+        specifier: ^9.39.5
+        version: 9.39.5(jiti@2.7.0)
 
   packages/shared:
     dependencies:

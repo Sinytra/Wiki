@@ -1,0 +1,26 @@
+{
+  "name": "@repo/previewer",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./stub": "./src/stub.ts"
+  },
+  "dependencies": {
+    "@repo/shared": "workspace:*",
+    "@sinytra/wiki-wasm": "^0.1.143",
+    "lodash": "^4.18.1",
+    "next": "^16.4.3"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@sinytra/wiki-api-types": "^0.1.25",
+    "@types/lodash": "^4.17.25",
+    "@types/node": "^20.19.43",
+    "eslint": "^9.39.5"
+  }
+}
