@@ -13,6 +13,7 @@ import wikiSearchClient from '@/lib/service/search/wikiSearchClient';
 import { SearchContext } from '@/components/navigation/search/SearchContext';
 import { cn } from '@repo/ui/lib/utils';
 import SearchResultBadge from '@/components/navigation/search/SearchResultBadge';
+import SearchResultTitle from '@/components/navigation/search/SearchResultTitle';
 import { MobileNavContext } from '@/components/docs/side/MobileNavContext';
 
 // TODO Deduplicate with DocsSearchBar
@@ -38,14 +39,14 @@ function SearchResultWidget({ result }: { result: WikiSearchResult }) {
       <div
         className={`flex w-full flex-col justify-between overflow-hidden py-0.5 text-ellipsis [&_span]:overflow-hidden [&_span]:text-ellipsis`}
       >
-        <span>{result.title}</span>
+        <SearchResultTitle result={result} />
         {result.entry_type == 'project' ? (
           <span className="text-secondary">
             <span className="text-secondary">{t(result.project_type)}</span>
           </span>
         ) : (
           <div className="flex flex-col gap-1">
-            <span className="text-secondary">{result.project_name}</span>
+            <span className="text-md text-secondary">{result.project_name}</span>
           </div>
         )}
       </div>

@@ -12,6 +12,7 @@ import wikiSearchClient from '@/lib/service/search/wikiSearchClient';
 import { WikiSearchResult, WikiSearchResults } from '@/lib/service/search';
 import { SearchContext } from '@/components/navigation/search/SearchContext';
 import SearchResultBadge from '@/components/navigation/search/SearchResultBadge';
+import SearchResultTitle from '@/components/navigation/search/SearchResultTitle';
 
 function SearchResultWidget({ result }: { result: WikiSearchResult }) {
   const t = useTranslations('ProjectTypes');
@@ -38,12 +39,12 @@ function SearchResultWidget({ result }: { result: WikiSearchResult }) {
       <div
         className={`flex w-full flex-col justify-between overflow-hidden py-0.5 text-ellipsis [&_span]:overflow-hidden [&_span]:text-ellipsis`}
       >
-        <span>{result.title}</span>
+        <SearchResultTitle result={result} />
         {result.entry_type == 'project' ? (
           <span className="text-secondary">{t(result.project_type)}</span>
         ) : (
           <div className="flex flex-row gap-2">
-            <span className="text-secondary">{result.project_name}</span>
+            <span className="text-md text-secondary">{result.project_name}</span>
           </div>
         )}
       </div>

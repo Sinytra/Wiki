@@ -17,14 +17,18 @@ export interface ProjectSearchResult extends BaseSearchResult {
   project_icon_url?: string | null;
 }
 
-export interface DocumentSearchResult extends BaseSearchResult {
-  entry_type: 'documentation';
+export interface PageSearchResult extends BaseSearchResult {
   page_ref: string;
+  headings?: string[];
+  heading_ids?: string[];
 }
 
-export interface ContentSearchResult extends BaseSearchResult {
+export interface DocumentSearchResult extends PageSearchResult {
+  entry_type: 'documentation';
+}
+
+export interface ContentSearchResult extends PageSearchResult {
   entry_type: 'content';
-  page_ref: string;
   item_ids: string[];
 }
 
@@ -33,6 +37,7 @@ export type SearchResult = ProjectSearchResult | DocumentSearchResult | ContentS
 export type WikiSearchResult = SearchResult & {
   href: string;
   icon_asset: AssetLocation | null;
+  matched_heading: string | null;
 };
 
 export interface WikiSearchResults {

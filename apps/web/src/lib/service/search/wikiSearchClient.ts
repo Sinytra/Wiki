@@ -2,6 +2,7 @@
 
 import { SearchResult, WikiSearchResult, WikiSearchResults } from '@/lib/service/search';
 import { SearchClient as TypesenseSearchClient, DocumentSchema, SearchResponse, SearchParams } from 'typesense';
+import type { SearchResponseHit } from 'typesense/lib/Typesense/Documents';
 import {
   ObjectNotFound,
   RequestMalformed,
@@ -53,8 +54,12 @@ async function searchWikiInternal(
 
   const searchParameters: SearchParams<SearchResult> = {
     q: query,
-    query_by: 'title,item_ids,project_id,project_name,page_ref',
+    query_by: 'title,headings,item_ids,project_name,content,project_id,page_ref',
+    query_by_weights: '8,6,6,4,2,1,1',
     filter_by: projectId ? `project_id:=${projectId}` : undefined,
+    exclude_fields: 'content',
+    highlight_fields: 'title,headings,content',
+    highlight_affix_num_tokens: 6,
     per_page: 8,
     page: 1
   };
@@ -70,13 +75,15 @@ async function searchWikiInternal(
 
   const hits = res.hits.map((h) => {
     const base = h.document;
-    const href = getResultLink(base, locale);
     const icon = getResultIcon(base, locale);
+    const { heading, anchor } = getMatchedHeading(base, h.highlights);
+    const href = getResultLink(base, locale) + (anchor ? `#${anchor}` : '');
 
     return {
       ...base,
       href,
-      icon_asset: icon
+      icon_asset: icon,
+      matched_heading: heading
     } satisfies WikiSearchResult;
   });
 
@@ -106,6 +113,32 @@ async function searchInCollection<T extends DocumentSchema>(
     }
     return null;
   }
+}
+
+type Highlights = SearchResponseHit<SearchResult>['highlights'];
+
+function findHighlight(highlights: Highlights, field: 'title' | 'headings' | 'content') {
+  return highlights?.find((hl) => (hl.field as string) === field);
+}
+
+function getMatchedHeading(
+  result: SearchResult,
+  highlights: Highlights
+): { heading: string | null; anchor: string | null } {
+  if (result.entry_type === 'project') {
+    return { heading: null, anchor: null };
+  }
+  const headingHl = findHighlight(highlights, 'headings');
+
+  const index = headingHl?.indices?.[0];
+  if (index == null) {
+    return { heading: null, anchor: null };
+  }
+
+  return {
+    heading: result.headings?.[index] ?? null,
+    anchor: result.heading_ids?.[index] || null
+  };
 }
 
 function getResultLink(result: SearchResult, locale: string): string {

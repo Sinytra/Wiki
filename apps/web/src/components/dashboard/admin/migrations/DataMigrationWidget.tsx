@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@repo/ui/components/button';
-import { SettingsIcon } from 'lucide-react';
+import { PlayIcon } from 'lucide-react';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { ApiCallResult } from '@repo/shared/commonNetwork';
@@ -34,7 +34,7 @@ export default function DataMigrationWidget({
       </div>
 
       <Button size="sm">
-        <SettingsIcon className="mr-2 size-4" />
+        <PlayIcon className="mr-2 size-4" />
         Run
       </Button>
     </form>
