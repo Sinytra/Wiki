@@ -18,7 +18,7 @@
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@sinytra/wiki-api-types": "^0.1.25",
+    "@sinytra/wiki-api-types": "^0.1.27",
     "@types/lodash": "^4.17.25",
     "@types/node": "^20.19.43",
     "eslint": "^9.39.5"

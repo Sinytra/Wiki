@@ -17,6 +17,7 @@ import issuesApi from '@repo/shared/api/issuesApi';
 import DocsGuideContentRightSidebar from '@/components/docs/side/guide/DocsGuideContentRightSidebar';
 import DocsPageErrorBase from '@/components/docs/error/DocsPageErrorBase';
 import { docsPagePath } from '@/lib/discovery/navigation';
+import DocsRelatedPages from '@/components/docs/side/DocsRelatedPages';
 
 export async function generateMetadata(props: { params: Promise<DocsRouteParams> }): Promise<Metadata> {
   const params = await props.params;
@@ -97,6 +98,9 @@ export default async function ProjectDocsPage(props: {
   const headings = page.content.metadata.headings || [];
   const isPreview = env.isPreview();
   const showContentSidebar = page.frontmatter.icon != null;
+  const relatedPages = (
+    <DocsRelatedPages ctx={ctx} links={page.links} current={{ type: 'docs', ref: path.join('/') }} />
+  );
 
   return (
     <DocsInnerLayoutClient
@@ -107,9 +111,9 @@ export default async function ProjectDocsPage(props: {
       locale={locale}
       rightSidebar={
         showContentSidebar ? (
-          <DocsGuideContentRightSidebar ctx={ctx} frontmatter={page.frontmatter} />
+          <DocsGuideContentRightSidebar ctx={ctx} frontmatter={page.frontmatter} footer={relatedPages} />
         ) : (
-          <DocsGuideNonContentRightSidebar headings={headings} />
+          <DocsGuideNonContentRightSidebar headings={headings} footer={relatedPages} />
         )
       }
       footer={

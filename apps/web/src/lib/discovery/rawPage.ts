@@ -1,6 +1,5 @@
 import { ProjectPage } from '@sinytra/wiki-api-types';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/discovery/langMods';
 import { projectLlmsTxtPath } from '@/lib/discovery/navigation';
 
@@ -9,14 +8,6 @@ export const ROOT_LLMS_TXT_PATH = '/llms.txt';
 
 export function rawPagePath(pagePath: string): string {
   return pagePath + RAW_PAGE_SUFFIX;
-}
-
-export function markdownAlternate(pagePath: string): Metadata['alternates'] {
-  return {
-    types: {
-      'text/markdown': rawPagePath(pagePath)
-    }
-  };
 }
 
 interface LinkRelation {
@@ -31,9 +22,15 @@ function linkHeader(links: LinkRelation[]): string {
     .join(', ');
 }
 
-export function plainTextResponse(body: string, status: number = 200, links: LinkRelation[] = []): Response {
+export function plainTextResponse(
+  body: string,
+  status: number = 200,
+  links: LinkRelation[] = [],
+  noIndex: boolean = false
+): Response {
   const headers: Record<string, string> = {
-    'Content-Type': 'text/markdown; charset=utf-8'
+    'Content-Type': 'text/markdown; charset=utf-8',
+    ...(noIndex ? { 'X-Robots-Tag': 'noindex' } : {})
   };
   if (links.length > 0) {
     headers['Link'] = linkHeader(links);
@@ -60,9 +57,14 @@ export function rawPageResponse(
   params: ProjectRouteParams,
   canonicalLocale: string
 ): Response {
-  return plainTextResponse(page.content, 200, [
-    { href: pagePath(canonicalLocale), rel: 'canonical' },
-    { href: pagePath(params.locale), rel: 'alternate', type: 'text/html' },
-    { href: projectLlmsTxtPath(params), rel: 'describedby' }
-  ]);
+  return plainTextResponse(
+    page.content,
+    200,
+    [
+      { href: pagePath(canonicalLocale), rel: 'canonical' },
+      { href: pagePath(params.locale), rel: 'alternate', type: 'text/html' },
+      { href: projectLlmsTxtPath(params), rel: 'describedby' }
+    ],
+    true
+  );
 }

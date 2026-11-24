@@ -20,6 +20,7 @@ import DocsPageErrorBase from '@/components/docs/error/DocsPageErrorBase';
 import { contentPagePath } from '@/lib/discovery/navigation';
 import DocsFloatingNav from '@/components/docs/layout/DocsFloatingNav';
 import FooterPlacements from '@/components/util/FooterPlacements';
+import DocsRelatedPages from '@/components/docs/side/DocsRelatedPages';
 
 interface Props {
   params: Promise<{
@@ -123,7 +124,10 @@ export default async function ContentEntryPage(props: Props) {
     <>
       <div className="flex w-full max-w-[1700px] flex-1 flex-row justify-center gap-4 wide-layout:justify-between">
         <ClientLocaleProvider keys={['DocsNonContentRightSidebar', 'DocsFloatingNav']}>
-          <DocsContentTOCSidebar headings={headings} />
+          <DocsContentTOCSidebar
+            headings={headings}
+            footer={<DocsRelatedPages ctx={ctx} links={page.links} current={{ type: 'content', ref }} />}
+          />
         </ClientLocaleProvider>
 
         <main className="min-h-[86vh] flex-1 overflow-auto px-2 pt-2 pb-4 sm:min-h-auto sm:max-w-5xl xl:px-0">

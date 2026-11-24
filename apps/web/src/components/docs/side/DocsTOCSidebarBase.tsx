@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import DocsSidebarBase from '@/components/docs/side/DocsSidebarBase';
 import { MobileNavContext } from '@/components/docs/side/MobileNavContext';
 import { cn } from '@repo/ui/lib/utils';
@@ -13,6 +13,7 @@ export interface DocsTOCSidebarBaseProps {
   type: 'left' | 'right';
   className?: string;
   solid?: boolean;
+  footer?: ReactNode;
 }
 
 interface HeadingNode {
@@ -123,7 +124,7 @@ function HeadingItem({ node, activeId, collapsed, setCollapsed, first }: Heading
   );
 }
 
-export default function DocsTOCSidebarBase({ headings, type, className, solid }: DocsTOCSidebarBaseProps) {
+export default function DocsTOCSidebarBase({ headings, type, className, solid, footer }: DocsTOCSidebarBaseProps) {
   const t = useTranslations('DocsNonContentRightSidebar');
 
   const [activeId, setActiveId] = useState<string>('');
@@ -205,6 +206,7 @@ export default function DocsTOCSidebarBase({ headings, type, className, solid }:
           <div className="from-background pointer-events-none absolute right-0 bottom-0 left-0 h-12 bg-linear-to-t to-transparent" />
         )}
       </div>
+      {footer}
     </DocsSidebarBase>
   );
 }

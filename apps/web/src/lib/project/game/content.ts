@@ -2,7 +2,7 @@ import resourceLocation, { DEFAULT_NAMESPACE } from '@repo/shared/resourceLocati
 
 import { PageLinks, ProjectContext } from '@repo/shared/types/service';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import { ResolvedItem } from '@sinytra/wiki-api-types';
+import { ResolvedItem, ResolvedLink, ResolvedLinkType } from '@sinytra/wiki-api-types';
 
 export type TargetLink = {
   title?: string | null;
@@ -13,24 +13,70 @@ function encodeID(id: string) {
   return id.includes('/') ? encodeURIComponent(id) : id;
 }
 
+export type RelatedPage = {
+  type: ResolvedLinkType;
+  title: string;
+  icon: string | null;
+  url: string;
+};
+
+export type CurrentPage = Pick<ResolvedLink, 'type' | 'ref'>;
+
+const RELATED_PAGE_TYPE_ORDER: ResolvedLinkType[] = ['content', 'docs', 'vanilla'];
+
+function getResolvedLinkUrl(ctx: ProjectContext, resolved: ResolvedLink): string | null {
+  switch (resolved.type) {
+    case 'vanilla':
+      return getVanillaWikiLink(resolved.ref);
+    case 'docs':
+      return getDocsLink(resolved.ref, ctx);
+    case 'content':
+      return getInternalWikiLink(resolved.ref, ctx);
+    default:
+      return null;
+  }
+}
+
 export function resolveLink(ctx: ProjectContext, links: PageLinks, url: string): TargetLink | null {
   const resolved = links[url];
   if (resolved) {
-    const suffix = resolved.options ?? '';
-    if (resolved.type == 'vanilla') {
-      return { title: resolved.title, url: getVanillaWikiLink(resolved.ref) + suffix };
-    }
-    if (resolved.type == 'docs') {
-      return { title: resolved.title, url: getDocsLink(resolved.ref, ctx) + suffix };
-    }
-    if (resolved.type == 'content') {
-      return {
-        title: resolved.title,
-        url: getInternalWikiLink(resolved.ref, ctx) + suffix
-      };
+    const target = getResolvedLinkUrl(ctx, resolved);
+    if (target != null) {
+      return { title: resolved.title, url: target + (resolved.options ?? '') };
     }
   }
   return null;
+}
+
+export function getRelatedPages(
+  ctx: ProjectContext,
+  links: PageLinks,
+  current: CurrentPage,
+  limit: number
+): RelatedPage[] {
+  const seen = new Set<string>([`${current.type}:${current.ref}`]);
+  const pages: RelatedPage[] = [];
+
+  for (const link of Object.values(links)) {
+    const key = `${link.type}:${link.ref}`;
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+
+    const url = getResolvedLinkUrl(ctx, link);
+    if (url != null) {
+      pages.push({ type: link.type, title: link.title || link.ref, icon: link.icon ?? null, url });
+    }
+  }
+
+  return pages
+    .sort(
+      (a, b) =>
+        RELATED_PAGE_TYPE_ORDER.indexOf(a.type) - RELATED_PAGE_TYPE_ORDER.indexOf(b.type) ||
+        a.title.localeCompare(b.title)
+    )
+    .slice(0, limit);
 }
 
 export function getResolvedItemLink(params: ProjectRouteParams | ProjectContext, item: ResolvedItem): string | null {

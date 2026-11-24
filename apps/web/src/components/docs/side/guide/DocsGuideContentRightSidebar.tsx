@@ -4,13 +4,15 @@ import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { getTranslations } from 'next-intl/server';
 import { Frontmatter } from '@sinytra/wiki-api-types';
 import { ProjectContext } from '@repo/shared/types/service';
+import { ReactNode } from 'react';
 
 interface ContentRightSidebarProps {
   frontmatter: Frontmatter;
   ctx: ProjectContext;
+  footer?: ReactNode;
 }
 
-export default async function DocsGuideContentRightSidebar({ frontmatter, ctx }: ContentRightSidebarProps) {
+export default async function DocsGuideContentRightSidebar({ frontmatter, ctx, footer }: ContentRightSidebarProps) {
   const t = await getTranslations('DocsContentRightSidebar');
   const iconUrl = frontmatter.icon != null ? await service.getAsset(frontmatter.icon, ctx) : null;
 
@@ -27,6 +29,7 @@ export default async function DocsGuideContentRightSidebar({ frontmatter, ctx }:
           />
         </div>
         {frontmatter.title && <h1 className="text-primarys text-center text-lg font-semibold">{frontmatter.title}</h1>}
+        {footer}
       </div>
     </DocsSidebarBase>
   );

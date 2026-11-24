@@ -491,6 +491,9 @@
   "DocsNonContentRightSidebar": {
     "title": "On this page"
   },
+  "DocsRelatedPages": {
+    "title": "Related pages"
+  },
   "DocsVersionSelector": {
     "placeholder": "Select version",
     "latest": "Latest"
