@@ -1,0 +1,245 @@
+.ncmp__banner.ncmp__banner.ncmp__banner {
+    background-color: var(--c-bg-primary-alt);
+    border: 1px solid var(--c-border-tertiary);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px
+}
+
+.ncmp__banner.ncmp__banner.ncmp__banner h2 {
+    color: var(--c-text-primary)
+}
+
+.ncmp__banner.ncmp__banner.ncmp__banner .ncmp__banner-emphasis {
+    color: var(--c-text-secondary-alt) !important
+}
+
+.ncmp__banner.ncmp__banner.ncmp__banner .ncmp__banner-emphasis strong {
+    color: unset
+}
+
+.ncmp__banner.ncmp__banner.ncmp__banner p a {
+    text-underline-offset: 3px;
+    color: inherit !important;
+    text-decoration: underline !important
+}
+
+.ncmp__banner.ncmp__banner.ncmp__banner p a:hover {
+    color: var(--c-text-primary) !important
+}
+
+.ncmp__banner.ncmp__banner.ncmp__banner p {
+    color: var(--c-text-secondary) !important
+}
+
+.ncmp__buttons .ncmp__btn, .ncmp__banner-btns .ncmp__btn {
+    font-size: 14px;
+    color: var(--c-text-inverse) !important;
+    background-color: var(--c-inverse) !important
+}
+
+.ncmp__buttons .ncmp__btn:hover, .ncmp__banner-btns .ncmp__btn:hover {
+    background-color: color-mix(in oklab, var(--c-inverse) 85%, transparent) !important
+}
+
+.ncmp__buttons .ncmp__btn.ncmp__btn-border, .ncmp__buttons .ncmp__btn-danger, .ncmp__banner-btns .ncmp__btn.ncmp__btn-border, .ncmp__banner-btns .ncmp__btn-danger {
+    color: var(--c-text-primary) !important;
+    background: 0 0 !important;
+    border: 1px solid var(--c-border-primary) !important
+}
+
+.ncmp__buttons .ncmp__btn.ncmp__btn-border:hover, .ncmp__buttons .ncmp__btn-danger:hover, .ncmp__banner-btns .ncmp__btn.ncmp__btn-border:hover, .ncmp__banner-btns .ncmp__btn-danger:hover {
+    background-color: var(--c-bg-secondary) !important
+}
+
+.ncmp__language .ncmp__language-picker {
+    align-items: center;
+    display: flex;
+    color: var(--c-text-primary) !important
+}
+
+.ncmp__language .ncmp__language-picker img {
+    display: none
+}
+
+.ncmp__language .ncmp__language-picker:before {
+    content: "";
+    background-color: var(--c-text-secondary);
+    mask: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM14.6175 19.562C17.4473 18.5826 19.5566 16.0596 19.9381 13H15.9802C15.8764 15.6148 15.3697 17.9333 14.6175 19.562ZM9.38254 4.43801C6.55268 5.41736 4.44342 7.9404 4.06189 11H8.01975C8.12359 8.38522 8.63032 6.06674 9.38254 4.43801ZM10.0214 13C10.1143 15.15 10.5009 17.0092 11.0285 18.3283C11.3347 19.0937 11.6492 19.5788 11.8961 19.8399C11.9365 19.8826 11.9711 19.9155 12 19.9407C12.0289 19.9155 12.0635 19.8826 12.1039 19.8399C12.3508 19.5788 12.6653 19.0937 12.9715 18.3283C13.4991 17.0092 13.8857 15.15 13.9786 13L10.0214 13ZM8.01975 13C8.12359 15.6148 8.63032 17.9333 9.38254 19.562C6.55268 18.5826 4.44342 16.0596 4.06189 13H8.01975ZM13.9786 11L10.0214 11C10.1143 8.85001 10.5009 6.99079 11.0285 5.67171C11.3347 4.90634 11.6492 4.42118 11.8961 4.16007C11.9365 4.11741 11.9711 4.08451 12 4.05929C12.0289 4.08451 12.0635 4.11741 12.1039 4.16007C12.3508 4.42118 12.6653 4.90634 12.9715 5.67171C13.4991 6.99079 13.8857 8.85001 13.9786 11ZM15.9803 11C15.8764 8.38522 15.3697 6.06674 14.6175 4.43801C17.4473 5.41736 19.5566 7.9404 19.9381 11H15.9803Z' fill='black'/%3E%3C/svg%3E%0A") center / contain no-repeat;
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    display: inline-block
+}
+
+.ncmp__language .ncmp__language-picker:after {
+    content: "";
+    background-color: var(--c-text-secondary-alt);
+    mask: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M10.6247 13.7809C10.2594 14.073 9.74049 14.073 9.37527 13.7809L4.37527 9.78087C3.94401 9.43586 3.87408 8.80657 4.21909 8.37531C4.5641 7.94404 5.1934 7.87412 5.62466 8.21913L9.99996 11.7194L14.3753 8.21913C14.8065 7.87412 15.4358 7.94404 15.7808 8.37531C16.1258 8.80657 16.0559 9.43586 15.6247 9.78087L10.6247 13.7809Z' fill='black'/%3E%3C/svg%3E%0A") center / contain no-repeat;
+    width: 24px;
+    height: 24px;
+    margin-left: 12px;
+    display: inline-block
+}
+
+.ncmp__language .ncmp__language-picker span {
+    color: inherit
+}
+
+.ncmp__language .ncmp__language-list {
+    background-color: var(--c-bg-secondary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__nav-header {
+    background: var(--c-bg-primary-alt) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section h2, #ncmp__modal .ncmp__modal .ncmp__nav-top {
+    background-color: var(--c-bg-secondary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__modal-content .ncmp__router {
+    background-color: var(--c-bg-primary)
+}
+
+#ncmp__modal .ncmp__modal h2 {
+    color: var(--c-text-primary) !important;
+    padding-right: 180px !important
+}
+
+#ncmp__modal .ncmp__modal h3 {
+    color: var(--c-text-primary)
+}
+
+#ncmp__modal .ncmp__modal p {
+    color: inherit !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section-body {
+    background-color: var(--c-bg-primary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__list-item {
+    color: var(--c-text-secondary-alt);
+    background: var(--c-bg-primary-alt) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__list-item strong {
+    color: var(--c-text-primary)
+}
+
+#ncmp__modal .ncmp__modal .ncmp__list-item .ncmp__vendor-consent {
+    color: var(--c-text-secondary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__list-item .ncmp__list-action a {
+    text-underline-offset: 3px;
+    border: none;
+    text-decoration: underline;
+    color: var(--c-text-secondary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle.ncmp__toggle.ncmp__toggle {
+    width: 40px
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle.ncmp__toggle.ncmp__toggle label {
+    background-color: var(--c-bg-secondary);
+    width: inherit
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle.ncmp__toggle.ncmp__toggle label:before {
+    background-color: var(--c-bg-primary);
+    width: 16px;
+    height: 16px;
+    bottom: 4px;
+    left: 4px
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle.ncmp__toggle.ncmp__toggle .ncmp__toggle-off, #ncmp__modal .ncmp__modal .ncmp__toggle.ncmp__toggle.ncmp__toggle .ncmp__toggle-on {
+    display: none !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle.ncmp__toggle.ncmp__toggle input:checked + label {
+    background-color: var(--c-inverse)
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle.ncmp__toggle.ncmp__toggle input:checked + label:before {
+    transform: translate(16px)
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle-purposes-on, #ncmp__modal .ncmp__modal .ncmp__toggle-legint-purposes-on {
+    color: var(--c-text-secondary-alt) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__toggle-purposes-off, #ncmp__modal .ncmp__modal .ncmp__toggle-legint-purposes-off {
+    color: var(--c-text-secondary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__nav.ncmp__nav.ncmp__nav {
+    background-color: var(--c-bg-primary-alt)
+}
+
+#ncmp__modal .ncmp__modal .ncmp__nav.ncmp__nav.ncmp__nav ul li {
+    border: none
+}
+
+#ncmp__modal .ncmp__modal .ncmp__nav.ncmp__nav.ncmp__nav ul li.ncmp__nav-item.ncmp__nav-item-active a {
+    background-color: var(--c-bg-secondary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__nav.ncmp__nav.ncmp__nav ul li.ncmp__nav-item:not(.ncmp__nav-item-active) a:hover {
+    background-color: color-mix(in oklab, var(--c-bg-secondary) 60%, transparent) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__nav.ncmp__nav.ncmp__nav ul li.ncmp__nav-item a {
+    padding-top: 10px;
+    padding-bottom: 10px
+}
+
+#ncmp__modal .ncmp__modal .ncmp__modal-actions {
+    background-color: var(--c-bg-primary-alt);
+    box-shadow: 0 2px 10px #00000080
+}
+
+#ncmp__modal .ncmp__modal .ncmp__branding-version {
+    color: var(--c-text-secondary)
+}
+
+#ncmp__modal .ncmp__language-list *, #ncmp__modal .ncmp__modal .ncmp__modal-content .ncmp__nav ul * {
+    color: var(--c-text-primary) !important
+}
+
+#ncmp__modal .ncmp__modal span, #ncmp__modal .ncmp__modal td, #ncmp__modal .ncmp__modal ul, #ncmp__modal .ncmp__modal li {
+    color: inherit !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section-body .ncmp__illustrations {
+    color: var(--c-text-secondary-alt) !important;
+    background: var(--c-bg-primary-alt) !important;
+    border-left-color: var(--c-border-primary) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section-body ul {
+    margin-inline-start: 1em;
+    list-style: outside
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section-body table td {
+    background: var(--c-bg-primary-alt) !important;
+    border: none !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section-body strong {
+    color: var(--c-text-secondary-alt) !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section-body a {
+    text-underline-offset: 3px;
+    color: inherit !important;
+    text-decoration: underline !important
+}
+
+#ncmp__modal .ncmp__modal .ncmp__section-body a:hover {
+    color: var(--c-text-primary) !important
+}

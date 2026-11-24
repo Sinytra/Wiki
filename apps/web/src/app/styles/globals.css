@@ -1,5 +1,6 @@
 @import './ghmd.css' layer(base);
 @import './fonts.css';
+@import './consent.css';
 @import "./theme.css" layer(theme);
 
 @import 'tailwindcss';

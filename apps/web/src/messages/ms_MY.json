@@ -1062,43 +1062,6 @@
     "submit": "Serah",
     "success": "Tag cache berjaya dibatalkan"
   },
-  "CookieConsent": {
-    "popup": {
-      "title": "Laman sesawang ini menggunakan kuki",
-      "description": "Laman ini menggunakan kuki untuk meningkatkan pengalaman pelayaran anda dan memaparkan kandungan terbenam.",
-      "show_preferences": "Urus pilihan Individu"
-    },
-    "modal": {
-      "title": "Urus pilihan kuki",
-      "save": "Terima pilihan semasa",
-      "close": "Tutup modal"
-    },
-    "sections": {
-      "summary": {
-        "title": "Pilihan kuki",
-        "description": "Sesuaikan tetapan privasi anda di sini. Anda boleh memilih jenis kuki dan teknologi penjejakan yang anda benarkan."
-      },
-      "necessary": {
-        "title": "Kuki yang Sangat Diperlukan",
-        "description": "Kuki ini penting untuk fungsi laman sesawang yang betul dan tidak boleh dinyahdayakan."
-      },
-      "experience": {
-        "title": "Pengalaman",
-        "description": "Kuki ini digunakan untuk mendayakan bahagian laman sesawang tertentu, seperti penyematan video, dan mungkin digunakan untuk menjejaki anda.",
-        "services": {
-          "embeds": "Membolehkan pemaparan video YouTube terbenam."
-        }
-      },
-      "more_info": {
-        "title": "Maklumat lanjut",
-        "description": "Untuk maklumat lanjut tentang cara kami menggunakan kuki di laman sesawang kami, sila rujuk <a href=\"/about/privacy\">Dasar Privasi</a> kami."
-      }
-    },
-    "actions": {
-      "accept_all": "Terima semua",
-      "reject_all": "Tolak semua"
-    }
-  },
   "VideoEmbedPlaceholder": {
     "title": "Benaman video tidak tersedia",
     "description": "Persetujuan kuki diperlukan untuk memainkan video terbenam.",

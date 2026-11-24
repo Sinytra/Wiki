@@ -1062,43 +1062,6 @@
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
   },
-  "CookieConsent": {
-    "popup": {
-      "title": "此網站使用了 Cookie",
-      "description": "此網站使用了 Cookie 來增進瀏覽體驗及顯示內嵌內容。",
-      "show_preferences": "管理個別偏好設定"
-    },
-    "modal": {
-      "title": "管理 Cookie 偏好設定",
-      "save": "套用所選項目",
-      "close": "關閉"
-    },
-    "sections": {
-      "summary": {
-        "title": "Cookie 偏好設定",
-        "description": "在此自訂您的隱私設定。您可以選擇要允許哪些 Cookie 或追蹤器。"
-      },
-      "necessary": {
-        "title": "Strictly Necessary cookies",
-        "description": "These cookies are essential for the proper functioning of the website and cannot be disabled."
-      },
-      "experience": {
-        "title": "Experience",
-        "description": "These cookies are used to enable certain parts of the website, such as video embeds, and may be used to track you.",
-        "services": {
-          "embeds": "Enables displaying embedded YouTube videos."
-        }
-      },
-      "more_info": {
-        "title": "More information",
-        "description": "For further information on how we use cookies on our website, please refer to our <a href=\"/about/privacy\">Privacy Policy</a>."
-      }
-    },
-    "actions": {
-      "accept_all": "Accept all",
-      "reject_all": "Reject all"
-    }
-  },
   "VideoEmbedPlaceholder": {
     "title": "Video embed unavailable",
     "description": "Cookie consent is required to play embedded videos.",

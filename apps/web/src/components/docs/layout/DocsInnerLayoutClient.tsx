@@ -3,6 +3,7 @@ import { FileTree } from '@repo/shared/types/service';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import { cn } from '@repo/ui/lib/utils';
 import DocsGuideFloatingNav from '@/components/docs/layout/DocsGuideFloatingNav';
+import FooterPlacements from '@/components/util/FooterPlacements';
 
 interface Props {
   title: string;
@@ -42,6 +43,8 @@ export default function DocsInnerLayoutClient({ project, version, rightSidebar, 
 
       {/* Footer */}
       {footer}
+
+      <FooterPlacements />
 
       <DocsGuideFloatingNav />
     </>

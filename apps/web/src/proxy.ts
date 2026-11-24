@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from '@/lib/locales/routing';
 import authSession from '@/lib/authSession';
-import { USER_COUNTRY_COOKIE } from '@/lib/cookies';
 
 const handleI18nRouting = createMiddleware(routing);
 
@@ -36,10 +35,5 @@ export async function proxy(request: NextRequest, _response: NextResponse) {
     return localResp;
   }
 
-  const resp = handleI18nRouting(request);
-  const countryCode = request.headers.get('x-vercel-ip-country');
-  if (countryCode) {
-    resp.cookies.set(USER_COUNTRY_COOKIE, countryCode, { path: '/' });
-  }
-  return resp;
+  return handleI18nRouting(request);
 }

@@ -19,6 +19,7 @@ import issuesApi from '@repo/shared/api/issuesApi';
 import DocsPageErrorBase from '@/components/docs/error/DocsPageErrorBase';
 import { contentPagePath } from '@/lib/discovery/navigation';
 import DocsFloatingNav from '@/components/docs/layout/DocsFloatingNav';
+import FooterPlacements from '@/components/util/FooterPlacements';
 
 interface Props {
   params: Promise<{
@@ -136,12 +137,14 @@ export default async function ContentEntryPage(props: Props) {
           )}
 
           <DocsContentPageToolsFooter
-            className="mb-5"
+            className="mb-6"
             project={project.id}
             local={project.local}
             id={ref}
             editUrl={page.edit_url}
           />
+
+          <FooterPlacements />
 
           {contents && <ContentListFooter currentId={ref} project={project} contents={contents} ctx={ctx} />}
         </main>

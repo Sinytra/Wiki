@@ -612,9 +612,6 @@ importers:
       use-debounce:
         specifier: ^10.1.1
         version: 10.1.1(react@19.3.1)
-      vanilla-cookieconsent:
-        specifier: ^3.1.0
-        version: 3.1.0
       vfile:
         specifier: ^6.0.3
         version: 6.0.3

@@ -4,7 +4,8 @@ import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { useTranslations } from 'next-intl';
 import { BookMarkedIcon } from 'lucide-react';
 import env from '@repo/shared/env';
-import ManageCookiesButton from '@/components/cookies/ManageCookiesButton';
+import ManageCookiesButton from '@/components/util/ManageCookiesButton';
+import DoNotSellLink from '@/components/util/DoNotSellLink';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { NavLink } from '@/components/navigation/link/NavLink';
 
@@ -23,6 +24,7 @@ function Copyright({ center }: { center: boolean }) {
           <ClientLocaleProvider keys={['ManageCookiesButton']}>
             <ManageCookiesButton />
           </ClientLocaleProvider>
+          <DoNotSellLink className="mt-1 block text-sm empty:hidden" />
         </div>
       </div>
     </>

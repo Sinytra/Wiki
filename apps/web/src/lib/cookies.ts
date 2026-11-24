@@ -1,6 +1,9 @@
-import Cookies from 'js-cookie';
-
 const CONSENT_COUNTRIES = [
+  'CH',
+  'GB',
+  'IS',
+  'LI',
+  'NO',
   'AT',
   'BE',
   'BG',
@@ -30,15 +33,11 @@ const CONSENT_COUNTRIES = [
   'SE'
 ];
 
-export const USER_COUNTRY_COOKIE = 'wiki-user-country';
-
-function userRequiresCookieConsent() {
+function userRequiresCookieConsent(country: string | undefined) {
   if (process.env.NEXT_PUBLIC_DISABLE_COOKIE_CONSENT == 'true') {
     return false;
   }
-
-  const country = Cookies.get(USER_COUNTRY_COOKIE);
-  return !country || CONSENT_COUNTRIES.includes(country);
+  return !country || country === 'XX' || CONSENT_COUNTRIES.includes(country);
 }
 
 export default {

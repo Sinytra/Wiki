@@ -46,7 +46,8 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['shiki']
   },
   assetPrefix: process.env.STATIC_ASSETS_URL,
-  output: 'standalone'
+  output: 'standalone',
+  agentRules: false
 };
 
 const chConfig: CodeHikeConfig = {

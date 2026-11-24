@@ -3,25 +3,25 @@
 import { TvMinimalPlayIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
 import { cn } from '@repo/ui/lib/utils';
-import { ReactNode, useContext } from 'react';
-import {
-  CATEGORY_EXPERIENCE,
-  CookieConsentContext,
-  EMBED_SERVICE_COOKIES
-} from '@/components/cookies/CookieConsentContextProvider';
-import * as CookieConsent from 'vanilla-cookieconsent';
+import { ReactNode, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { hasConsent, showConsentPreferences, useConsent, YOUTUBE_CONSENT_ID } from '@/lib/consent';
 
 export default function VideoEmbedPlaceholder({ id, children }: { id: string; children: ReactNode }) {
   const t = useTranslations('VideoEmbedPlaceholder');
-  const context = useContext(CookieConsentContext);
-  if (!context || !context.enableCookieManagement || context?.hasConsentToEmbeddedVideos) {
+  const consent = useConsent();
+  const [loadOnce, setLoadOnce] = useState(false);
+  if (loadOnce || hasConsent(consent, YOUTUBE_CONSENT_ID)) {
     return children;
   }
   const videoId = id && id.includes('?') ? id.split('?')[0] : id;
 
   function acceptService() {
-    CookieConsent.acceptService(EMBED_SERVICE_COOKIES, CATEGORY_EXPERIENCE);
+    if (consent.cmpLoaded && YOUTUBE_CONSENT_ID) {
+      showConsentPreferences();
+    } else {
+      setLoadOnce(true);
+    }
   }
 
   const thumbnailSrc = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;

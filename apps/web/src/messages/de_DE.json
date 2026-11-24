@@ -1062,43 +1062,6 @@
     "submit": "Einreichen",
     "success": "Cache-Tag erfolgreich ungültig gemacht"
   },
-  "CookieConsent": {
-    "popup": {
-      "title": "Diese Website verwendet Cookies",
-      "description": "Diese Website verwendet Cookies, um dein Surferlebnis zu verbessern und eingebettete Inhalte anzuzeigen.",
-      "show_preferences": "Individuelle Einstellungen verwalten"
-    },
-    "modal": {
-      "title": "Cookie-Einstellungen verwalten",
-      "save": "Aktuelle Auswahl akzeptieren",
-      "close": "Schließen"
-    },
-    "sections": {
-      "summary": {
-        "title": "Cookie-Einstellungen",
-        "description": "Pass hier deine Datenschutzeinstellungen an. Du kannst auswählen, welche Arten von Cookies und Tracking-Technologien du zulässt."
-      },
-      "necessary": {
-        "title": "Unbedingt erforderliche Cookies",
-        "description": "Diese Cookies sind für die einwandfreie Funktion der Website unerlässlich und können nicht deaktiviert werden."
-      },
-      "experience": {
-        "title": "Erlebnis",
-        "description": "Diese Cookies werden verwendet, um bestimmte Teile der Website zu aktivieren, wie z. B. Videoeinbettungen, und können zu Tracking-Zwecken eingesetzt werden.",
-        "services": {
-          "embeds": "Ermöglicht die Anzeige eingebetteter YouTube-Videos."
-        }
-      },
-      "more_info": {
-        "title": "Weitere Informationen",
-        "description": "Weitere Informationen darüber, wie wir Cookies auf unserer Website verwenden, findest du in unserer <a href=\"/about/privacy\">Datenschutzerklärung</a>."
-      }
-    },
-    "actions": {
-      "accept_all": "Alle akzeptieren",
-      "reject_all": "Alle ablehnen"
-    }
-  },
   "VideoEmbedPlaceholder": {
     "title": "Videoeinbettung nicht verfügbar",
     "description": "Für das Abspielen eingebetteter Videos ist die Zustimmung zu Cookies erforderlich.",

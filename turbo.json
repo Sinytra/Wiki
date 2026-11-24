@@ -41,6 +41,7 @@
     "STATIC_ASSETS_URL",
     "SESSION_COOKIE_NAME",
     "PARTNER_*",
-    "REDIRECTS"
+    "REDIRECTS",
+    "HEAD_SCRIPTS"
   ]
 }

@@ -9,6 +9,7 @@ import CodeHikeCode from '@repo/ui/blocks/markdown/CodeHikeCode';
 import CodeTabs from '@repo/ui/blocks/markdown/CodeTabs';
 import CraftingRecipe from '@/components/docs/shared/CraftingRecipe';
 import ContactEmail from '@/components/util/ContactEmail';
+import DoNotSellLink from '@/components/util/DoNotSellLink';
 import {
   SquirrelIcon,
   BoxIcon,
@@ -30,6 +31,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     CraftingRecipe: CraftingRecipe.bind(null, null),
     ComponentWidget,
     ContactEmail,
+    DoNotSellLink,
     ...components,
     SquirrelIcon,
     BoxIcon,
