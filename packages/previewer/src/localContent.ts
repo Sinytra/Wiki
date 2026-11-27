@@ -23,7 +23,7 @@ async function getLocalSourceContentTree(
 
   localDocs.reportTreeIssues(issues);
   if (!src.modid) {
-    localDocs.warnOnce(`Project ${src.id} has no modid in its metadata, so its content pages won't be published`);
+    localDocs.warnOnce(`Project ${src.id} has no modid in its metadata, skipping loading content pages`);
   }
   if (page_issues.length > 0) {
     const message = page_issues.map((issue) => `- ${issue.path}: ${issue.message}`).join('\n');

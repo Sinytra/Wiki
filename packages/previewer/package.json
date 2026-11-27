@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@repo/shared": "workspace:*",
-    "@sinytra/wiki-wasm": "^0.1.143",
+    "@sinytra/wiki-wasm": "^0.1.149",
     "lodash": "^4.18.1",
     "next": "^16.4.6"
   },

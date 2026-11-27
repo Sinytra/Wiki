@@ -40,6 +40,10 @@ async function getPlatformProjectOrNull(project: IdentifiableProject): Promise<P
         return await providers[platform].getProject(slug);
       } catch (err) {
         if (err instanceof ProjectNotFoundError) {
+          if (project.local) {
+            warnMissingLocalProject(platform, slug);
+            return createFallback(project);
+          }
           await reportMissingProject(project, platform);
           return null;
         }
@@ -68,6 +72,21 @@ async function getProjectAuthors(source: PlatformProject, fallback: boolean = tr
 
 function getProjectURL(source: ProjectPlatform, slug: string, type: ProjectType): string {
   return getProjectSourcePlatform(source).getProjectURL(slug, type);
+}
+
+const warnedMissingLocalProjects = new Set<string>();
+
+function warnMissingLocalProject(platform: ProjectPlatform, slug: string) {
+  const key = `${platform}:${slug}`;
+  if (warnedMissingLocalProjects.has(key)) {
+    return;
+  }
+
+  warnedMissingLocalProjects.add(key);
+  console.warn(
+    `Project '${slug}' was not found on ${platform}, using placeholder project info. ` +
+      `Check the 'platforms' field in your wiki metadata file.`
+  );
 }
 
 async function reportMissingProject(project: IdentifiableProject, platform: ProjectPlatform) {

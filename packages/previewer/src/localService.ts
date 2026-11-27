@@ -33,7 +33,7 @@ async function getProject(ctx: ProjectContext): Promise<ProjectData | null> {
 }
 
 async function sourceToProject(src: LocalDocumentationSource): Promise<ProjectData> {
-  const project = await platforms.getPlatformProject(src);
+  const project = await platforms.getPlatformProject({ ...src, local: true });
 
   const docsPages = await localDocs.readDocsTree(src, undefined);
   const filePages = docsPages.flatMap(findDocsFiles);
@@ -124,8 +124,10 @@ async function getDocsPageAt(
 ): Promise<ProjectPage | null> {
   const file = await localDocs.readDocsFile(src, type, slug, ctx.locale || undefined, optional);
   if (file) {
-    const { frontmatter, links: rawLinks } = parsePage(file.content);
+    const { frontmatter, links: rawLinks, heading } = parsePage(file.content);
     const links = await localContent.resolveContentLinks(rawLinks, ctx);
+    // Like the wiki backend, fall back to the page's first heading for the title
+    frontmatter.title ??= heading ?? undefined;
 
     return {
       frontmatter,

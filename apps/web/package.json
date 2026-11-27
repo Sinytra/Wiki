@@ -22,7 +22,7 @@
     "@repo/ui": "workspace:*",
     "@sentry/nextjs": "^10.77.1",
     "@shikijs/themes": "^3.23.0",
-    "@sinytra/wiki-wasm": "^0.1.143",
+    "@sinytra/wiki-wasm": "^0.1.149",
     "@south-paw/typeface-minecraft": "^1.0.0",
     "@types/mdx": "^2.0.14",
     "class-variance-authority": "^0.7.1",

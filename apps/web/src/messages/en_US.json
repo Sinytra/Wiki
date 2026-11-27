@@ -8,7 +8,7 @@
     "title": "Modded Minecraft Wiki",
     "title_short": "Wiki",
     "badge": {
-      "preview": "PREVIEWER"
+      "preview": "Preview"
     },
     "link": {
       "browse": "Browse",
@@ -1051,8 +1051,8 @@
     "copied": "Copied to clipboard"
   },
   "InteractiveComponentPlaceholder": {
-    "title": "Content unavailable in preview mode",
-    "desc": "Interactive components are currently not supported in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
+    "title": "Preview unavailable",
+    "desc": "This component currently cannot be displayed in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
   },
   "RevalidateCacheModal": {
     "title": "Revalidate cache tag",

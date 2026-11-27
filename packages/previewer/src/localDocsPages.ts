@@ -38,7 +38,8 @@ export async function getLocalDocumentationSources(): Promise<LocalDocumentation
   }
 
   const cache = unstable_cache(async (paths: string) => computeLocalDocumentationSources(paths), [], {
-    tags: ['local_sources']
+    tags: ['local_sources'],
+    revalidate: 60
   });
   return cache(localPaths);
 }

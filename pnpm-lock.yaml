@@ -135,8 +135,8 @@ importers:
         specifier: ^3.23.0
         version: 3.23.0
       '@sinytra/wiki-wasm':
-        specifier: ^0.1.143
-        version: 0.1.143(@sinytra/wiki-api-types@0.1.27)
+        specifier: ^0.1.149
+        version: 0.1.149(@sinytra/wiki-api-types@0.1.27)
       '@south-paw/typeface-minecraft':
         specifier: ^1.0.0
         version: 1.0.0
@@ -442,8 +442,8 @@ importers:
         specifier: ^3.23.0
         version: 3.23.0
       '@sinytra/wiki-wasm':
-        specifier: ^0.1.143
-        version: 0.1.143(@sinytra/wiki-api-types@0.1.27)
+        specifier: ^0.1.149
+        version: 0.1.149(@sinytra/wiki-api-types@0.1.27)
       '@south-paw/typeface-minecraft':
         specifier: ^1.0.0
         version: 1.0.0
@@ -872,8 +872,8 @@ importers:
         specifier: workspace:*
         version: link:../shared
       '@sinytra/wiki-wasm':
-        specifier: ^0.1.143
-        version: 0.1.143(@sinytra/wiki-api-types@0.1.27)
+        specifier: ^0.1.149
+        version: 0.1.149(@sinytra/wiki-api-types@0.1.27)
       lodash:
         specifier: ^4.18.1
         version: 4.18.1
@@ -3178,8 +3178,8 @@ packages:
   '@sinytra/wiki-api-types@0.1.27':
     resolution: {integrity: sha512-9IF1e3y6dSnbwrSGGtfQMyZgYi8+oh5JJKjjOAJ+FTq/Brd6gbB/H1H1oncyv4EUf4rv62HdMJ2MN3D4lYdQjw==}
 
-  '@sinytra/wiki-wasm@0.1.143':
-    resolution: {integrity: sha512-3ajZF8UjGrQwakfqdRq7zWg9kWRYa2FGR0OeeESq+WkEVNq0Z4DEgQSszIfraiZCrWfX41K4yr0TayrpLBr9pQ==}
+  '@sinytra/wiki-wasm@0.1.149':
+    resolution: {integrity: sha512-KDlHRsuCEyzQHIsf5P0SHCbvU15MQF4ql7/caicMYzeGGaxejfqPDC2VS3VbY3FH1k7gkbAIUJFmkeN54Ff3cw==}
     peerDependencies:
       '@sinytra/wiki-api-types': ^0.1.26
 
@@ -9120,7 +9120,7 @@ snapshots:
 
   '@sinytra/wiki-api-types@0.1.27': {}
 
-  '@sinytra/wiki-wasm@0.1.143(@sinytra/wiki-api-types@0.1.27)':
+  '@sinytra/wiki-wasm@0.1.149(@sinytra/wiki-api-types@0.1.27)':
     dependencies:
       '@sinytra/wiki-api-types': 0.1.27
 
