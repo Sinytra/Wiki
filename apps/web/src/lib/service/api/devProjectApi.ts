@@ -52,11 +52,23 @@ async function getDeployment(projectId: string, deploymentId: string): Promise<A
   );
 }
 
-async function deployProject(id: string, token: string | null = null): Promise<ApiCallResult> {
+export interface DeployCredentials {
+  type: 'github_token' | 'github_oidc';
+  token: string;
+}
+
+const DEPLOY_CREDENTIAL_HEADERS: Record<DeployCredentials['type'], string> = {
+  github_token: 'X-GitHub-Token',
+  github_oidc: 'X-GitHub-OIDC-Token'
+};
+
+async function deployProject(id: string, credentials: DeployCredentials | null = null): Promise<ApiCallResult> {
   return await network.resolveApiCall(() =>
     network.sendSimpleRequest(`dev/projects/${id}/deploy`, {
       method: 'POST',
-      parameters: { token }
+      parameters: { detach: 'true' },
+      headers: credentials ? { [DEPLOY_CREDENTIAL_HEADERS[credentials.type]]: credentials.token } : undefined,
+      userAuth: !credentials
     })
   );
 }
