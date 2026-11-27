@@ -3,7 +3,7 @@
 import styles from '@/components/navigation/header/style.module.css';
 import { Check, LanguagesIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
-import { useRouter } from '@bprogress/next';
+import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { useState } from 'react';
 import { cn } from '@repo/ui/lib/utils';
