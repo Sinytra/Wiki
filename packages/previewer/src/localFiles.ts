@@ -7,6 +7,15 @@ async function readFileContents(source: LocalDocumentationSource, path: string):
   return { content, edit_url: null };
 }
 
+async function fileExists(source: LocalDocumentationSource, path: string): Promise<boolean> {
+  try {
+    return (await fs.stat(`${source.path}/${path}`)).isFile();
+  } catch {
+    return false;
+  }
+}
+
 export default {
-  readFileContents
+  readFileContents,
+  fileExists
 };

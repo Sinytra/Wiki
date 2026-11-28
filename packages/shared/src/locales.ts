@@ -82,6 +82,14 @@ function getForCode(code: string): Language | undefined {
   return LANGUAGES.find((lang) => lang.code === code);
 }
 
+function getDocsLocale(lang: Language): string {
+  return lang.file.toLowerCase();
+}
+
+function getForDocsLocale(code: string): Language | undefined {
+  return LANGUAGES.find((lang) => getDocsLocale(lang) === code.toLowerCase());
+}
+
 function getUrlPrefixForCode(code: string): string | undefined {
   return LANGUAGES.find((lang) => lang.code === code)?.prefix;
 }
@@ -100,7 +108,7 @@ function actualLocale(locale: string | null): string | null {
     return null;
   }
   const loc = getForUrlParam(locale);
-  return loc?.file.toLowerCase() ?? null;
+  return loc ? getDocsLocale(loc) : null;
 }
 
 function resolveParam(param: string) {
@@ -119,5 +127,7 @@ export default {
   actualLocale,
   resolveParam,
   getUrlPrefixForCode,
-  getForCode
+  getForCode,
+  getDocsLocale,
+  getForDocsLocale
 };

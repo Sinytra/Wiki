@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import locales, { DEFAULT_LOCALE_CODE } from '@repo/shared/locales';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import { ProjectData } from '@sinytra/wiki-api-types';
+import { ProjectData, ProjectPage } from '@sinytra/wiki-api-types';
 import { rawPagePath } from '@/lib/discovery/rawPage';
 
 export const SITE_NAME = 'Modded Minecraft Wiki';
@@ -50,19 +50,27 @@ export function pageMetadata({ locale, path, languages, markdown, image, descrip
 export type ProjectPageMetadataOptions = Omit<PageMetadataOptions, 'locale' | 'languages' | 'image'> & {
   // OG image query params
   image?: Record<string, string>;
+  translations?: string[];
 };
 
 export function projectPageMetadata(
   project: ProjectData,
   params: ProjectRouteParams,
-  { image, ...options }: ProjectPageMetadataOptions
+  { image, translations, ...options }: ProjectPageMetadataOptions
 ): Metadata {
   return pageMetadata({
     locale: params.locale,
-    languages: project.locales,
+    languages: translations ?? project.locales,
     image: projectOgImage(params, image),
     ...options
   });
+}
+
+export function pageTranslations(project: ProjectData, page: ProjectPage | null | undefined): string[] {
+  if (!page) {
+    return [];
+  }
+  return page.translations ?? project.locales;
 }
 
 function projectOgImage(params: ProjectRouteParams, extra: Record<string, string> = {}): string {
@@ -81,5 +89,5 @@ function resolveAvailableLanguages(languages?: string[]) {
 
 function resolveLanguages(codes: string[]) {
   const all = new Set([DEFAULT_LOCALE_CODE, ...codes]);
-  return [...all].map((code) => locales.getForCode(code)).filter((l) => l != null);
+  return [...all].map((code) => locales.getForDocsLocale(code)).filter((l) => l != null);
 }

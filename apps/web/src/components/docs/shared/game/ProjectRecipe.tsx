@@ -1,6 +1,8 @@
 import ResolvedProjectRecipe from '@/components/docs/shared/game/ResolvedProjectRecipe';
 import service from '@/lib/service';
 import { ProjectContext } from '@repo/shared/types/service';
+import env from '@repo/shared/env';
+import InteractiveComponentPlaceholder from '@/components/docs/InteractiveComponentPlaceholder';
 
 interface Props {
   id: string;
@@ -12,6 +14,10 @@ export default async function ProjectRecipe(ctx: ProjectContext, props: Props) {
 }
 
 async function BoundProjectRecipe({ id, ctx }: Props) {
+  if (env.isPreview()) {
+    return <InteractiveComponentPlaceholder />;
+  }
+
   const recipe = await service.getProjectRecipe(id, ctx);
   if (!recipe) {
     return null;

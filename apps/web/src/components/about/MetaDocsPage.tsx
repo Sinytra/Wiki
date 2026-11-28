@@ -23,7 +23,7 @@ async function getContents(name: LocalizedMetaPage, locale: string): Promise<Com
 
 async function getAvailableLanguages(name: LocalizedMetaPage): Promise<string[]> {
   const codes = await Promise.all(
-    locales.getAvailableLocales().map(async (lang) => ((await getContents(name, lang.prefix)) ? lang.code : null))
+    locales.getAvailableLocales().map(async (lang) => ((await getContents(name, lang.prefix)) ? locales.getDocsLocale(lang) : null))
   );
   return codes.filter((code) => code != null);
 }

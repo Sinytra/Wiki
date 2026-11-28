@@ -10,7 +10,7 @@ import env from '@repo/shared/env';
 import { RenderedDocsHomepage, renderHomepage } from '@/components/docs/DocsHomepage';
 import { Metadata } from 'next';
 import { docsHomepagePath } from '@/lib/discovery/navigation';
-import { projectPageMetadata } from '@/lib/seo';
+import { pageTranslations, projectPageMetadata } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -31,12 +31,14 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   }
 
   const t = await getTranslations('ProjectDocsHomepage');
+  const indexPage = await service.getDocsIndexPage({ id: slug, version, locale });
 
   return {
     title: t('title'),
     ...projectPageMetadata(project, params, {
       path: (prefix) => docsHomepagePath({ ...params, locale: prefix }),
-      markdown: true
+      markdown: true,
+      translations: pageTranslations(project, indexPage)
     })
   };
 }

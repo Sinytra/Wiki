@@ -1,7 +1,7 @@
 import DocsEntryPage from '@/components/docs/body/DocsEntryPage';
 import { Metadata } from 'next';
 import { DocsRouteParams } from '@repo/shared/types/routes';
-import { projectPageMetadata } from '@/lib/seo';
+import { pageTranslations, projectPageMetadata } from '@/lib/seo';
 import markdown from '@repo/markdown';
 import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
@@ -48,7 +48,8 @@ export async function generateMetadata(props: { params: Promise<DocsRouteParams>
       path: (prefix) => docsPagePath({ ...params, locale: prefix }, path),
       description: await markdown.describeMarkdown(page.content),
       image: { path: path.join('/') },
-      markdown: true
+      markdown: true,
+      translations: pageTranslations(project, page)
     }),
     other: {
       docs_source_mod: platformProject.name,

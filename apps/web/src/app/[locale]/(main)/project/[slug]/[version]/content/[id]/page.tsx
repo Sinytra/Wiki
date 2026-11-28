@@ -6,7 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import DocsContentTOCSidebar from '@/components/docs/side/content/DocsContentTOCSidebar';
 import DocsContentMetaSidebar from '@/components/docs/side/content/DocsContentMetaSidebar';
 import { Metadata } from 'next';
-import { projectPageMetadata } from '@/lib/seo';
+import { pageTranslations, projectPageMetadata } from '@/lib/seo';
 import markdown from '@repo/markdown';
 import platforms from '@repo/shared/platforms';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
@@ -65,7 +65,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       path: (prefix) => contentPagePath({ ...params, locale: prefix }, id),
       description: await markdown.describeMarkdown(page.content),
       image: { id },
-      markdown: true
+      markdown: true,
+      translations: pageTranslations(project, page)
     }),
     other: {
       docs_source_mod: platformProject.name,

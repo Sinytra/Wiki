@@ -134,7 +134,8 @@ async function getDocsPageAt(
       content: file.content,
       edit_url: null,
       properties: {},
-      links
+      links,
+      translations: file.translations
     };
   }
   return null;

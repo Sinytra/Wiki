@@ -1,5 +1,5 @@
 import service from '@/lib/service';
-import { getCanonicalLocalePrefix } from '@/lib/seo';
+import { getCanonicalLocalePrefix, pageTranslations } from '@/lib/seo';
 import { plainTextError, plainTextNotFound, rawPageResponse } from '@/lib/discovery/rawPage';
 import { constructPagePath } from '@/lib/service/serviceUtil';
 import { DocsRouteParams } from '@repo/shared/types/routes';
@@ -33,6 +33,6 @@ export async function GET(request: Request, props: Props) {
     page,
     (prefix) => docsPagePath({ ...params, locale: prefix }, path),
     params,
-    getCanonicalLocalePrefix(locale, project.locales)
+    getCanonicalLocalePrefix(locale, pageTranslations(project, page))
   );
 }

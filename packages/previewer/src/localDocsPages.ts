@@ -24,6 +24,10 @@ export interface LocalDocumentationFile {
   edit_url: string | null;
 }
 
+export interface LocalDocumentationPage extends LocalDocumentationFile {
+  translations: string[];
+}
+
 async function getProjectSource(slug: string): Promise<LocalDocumentationSource | null> {
   const localSources = await getLocalDocumentationSources();
   const src = localSources.find((s) => s.id === slug);
@@ -76,14 +80,14 @@ async function readDocsFile(
   slug: string[],
   locale?: string,
   optional?: boolean
-): Promise<LocalDocumentationFile | null> {
+): Promise<LocalDocumentationPage | null> {
   try {
-    const joined = slug.join('/');
-    const content = await readLocalizedFile(source, pagePath(source.schema, type, joined), locale);
+    const path = pagePath(source.schema, type, slug.join('/'));
+    const content = await readLocalizedFile(source, path, locale);
     if (!content) {
       throw new Error(`Documentation file at ${slug} not found`);
     }
-    return content;
+    return { ...content, translations: await getFileTranslations(source, path) };
   } catch (e) {
     if (!optional) {
       throw e;
@@ -108,6 +112,16 @@ async function computeAvailableLocales(source: LocalDocumentationSource): Promis
   } catch {
     return [];
   }
+}
+
+async function getFileTranslations(source: LocalDocumentationSource, path: string): Promise<string[]> {
+  const available = await getAvailableLocales(source);
+  const translations = await Promise.all(
+    available.map(async (code) =>
+      (await localFiles.fileExists(source, localizedPath(source.schema, path, code))) ? code : null
+    )
+  );
+  return translations.filter((code) => code != null).sort();
 }
 
 async function readDocsTree(source: LocalDocumentationSource, locale?: string): Promise<FileTree> {
