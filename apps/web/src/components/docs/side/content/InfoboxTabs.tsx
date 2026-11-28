@@ -4,6 +4,7 @@ import { ProjectContext } from '@repo/shared/types/service';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { TabsContent } from '@repo/ui/components/tabs';
 import InfoboxTabsSwitcher from './InfoboxTabsSwitcher';
+import { zoomable } from '@/components/docs/shared/zoom/zoomable';
 
 export interface Props {
   tabs: InfoboxTab[];
@@ -20,6 +21,7 @@ async function TabDisplayAsset({ id, ctx }: { id: string; ctx: ProjectContext })
       height={128}
       className="docsContentIcon disable-blur mx-auto"
       alt={!icon ? undefined : icon.id}
+      {...zoomable(icon?.id)}
     />
   );
 }

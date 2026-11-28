@@ -5,6 +5,7 @@ import DocsContentTitle from '@/components/docs/layout/DocsContentTitle';
 import { RenderedDocsPage } from '@repo/shared/types/service';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import { ReactNode } from 'react';
+import ImageZoomProvider from '@/components/docs/shared/zoom/ImageZoomProvider';
 
 interface Props {
   project: ProjectData;
@@ -16,10 +17,12 @@ interface Props {
 
 export default async function DocsEntryPage({ project, page, showHistory, isIndexPage, rightSidebar }: Props) {
   const mainContent = (
-    <DocsMarkdownContent>
-      {rightSidebar}
-      {page.content.content}
-    </DocsMarkdownContent>
+    <ImageZoomProvider>
+      <DocsMarkdownContent>
+        {rightSidebar}
+        {page.content.content}
+      </DocsMarkdownContent>
+    </ImageZoomProvider>
   );
 
   return (

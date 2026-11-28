@@ -21,6 +21,7 @@ import { contentPagePath } from '@/lib/discovery/navigation';
 import DocsFloatingNav from '@/components/docs/layout/DocsFloatingNav';
 import FooterPlacements from '@/components/util/FooterPlacements';
 import DocsRelatedPages from '@/components/docs/side/DocsRelatedPages';
+import ImageZoomProvider from '@/components/docs/shared/zoom/ImageZoomProvider';
 
 interface Props {
   params: Promise<{
@@ -155,7 +156,9 @@ export default async function ContentEntryPage(props: Props) {
         </main>
 
         {/* Outer sidebar for large screens */}
-        <RightSidebar className="hidden wide-layout:flex" />
+        <ImageZoomProvider>
+          <RightSidebar className="hidden wide-layout:flex" />
+        </ImageZoomProvider>
 
         <DocsFloatingNav className="sm:hidden" />
       </div>

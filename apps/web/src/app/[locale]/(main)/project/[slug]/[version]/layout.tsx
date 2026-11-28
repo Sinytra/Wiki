@@ -81,7 +81,8 @@ export default async function HomepageLayout(props: LayoutProps) {
             'DocsVersionSelector',
             'LanguageSelect',
             'ModVersionRange',
-            'DocsFloatingNav'
+            'DocsFloatingNav',
+            'ImageZoom'
           ]}
         >
           <DocsLayoutClient project={project} locale={locale} version={version} platformProject={platformProject}>

@@ -2,6 +2,7 @@ import type { HTMLAttributes, ImgHTMLAttributes } from 'react';
 import AssetBase from '@/components/docs/shared/asset/AssetBase';
 import AssetDisplay from '@/components/docs/shared/asset/AssetDisplay';
 import { ProjectContext } from '@repo/shared/types/service';
+import { zoomable } from '@/components/docs/shared/zoom/zoomable';
 
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
   ctx: ProjectContext | null;
@@ -13,7 +14,13 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
 };
 
 export async function BindableAsset(ctx: ProjectContext | null, props: Omit<Props, 'ctx'>) {
-  return Asset({ width: 32, height: 32, ...props, ctx });
+  return Asset({
+    width: 32,
+    height: 32,
+    ...props,
+    ...zoomable(props.location),
+    ctx
+  });
 }
 
 export default async function Asset({ location, item, itemSize, width, height, ...props }: Props) {

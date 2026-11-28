@@ -38,13 +38,17 @@ export function FloatingNavButton({
 }
 
 export default function DocsFloatingNav({ className, children }: Props) {
-  const { open, setOpen } = useContext(MobileNavContext)!;
+  const { open, setOpen, hidden } = useContext(MobileNavContext)!;
+
+  if (hidden) {
+    return null;
+  }
 
   return (
     <div
       className={cn(
         'fixed bottom-4 left-1/2 z-60 -translate-x-1/2 lg:hidden',
-        'flex flex-row gap-1.5 rounded-md border border-tertiary bg-primary-alt p-1 shadow-lg wide-layout:hidden',
+        'flex flex-row gap-1.5 rounded-md border border-secondary bg-primary-alt p-1 shadow-lg wide-layout:hidden',
         className
       )}
     >

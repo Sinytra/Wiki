@@ -14,6 +14,8 @@ const DialogPortal = DialogPrimitive.Portal;
 
 const DialogClose = DialogPrimitive.Close;
 
+const DialogContentPrimitive = DialogPrimitive.Content;
+
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
@@ -95,6 +97,7 @@ export {
   DialogClose,
   DialogTrigger,
   DialogContent,
+  DialogContentPrimitive,
   DialogHeader,
   DialogFooter,
   DialogTitle,

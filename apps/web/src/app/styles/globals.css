@@ -159,6 +159,14 @@
         margin-right: 0 !important;
     }
 
+    html:has([data-image-zoom]) {
+        overflow: hidden;
+    }
+
+    html body[data-scroll-locked]:has([data-image-zoom]) {
+        overflow: visible !important;
+    }
+
     .page-wrapper-base {
         padding-top: calc(var(--nav-height));
     }
@@ -270,6 +278,10 @@
 
     .img-item {
         @apply size-8;
+    }
+
+    [data-zoom-root] img[data-zoomable]:not(a img, button img) {
+        cursor: zoom-in;
     }
 
     .prose :where(figure):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
