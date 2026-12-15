@@ -14,6 +14,7 @@ export interface DocsTOCSidebarBaseProps {
   className?: string;
   solid?: boolean;
   footer?: ReactNode;
+  placement?: ReactNode;
 }
 
 interface HeadingNode {
@@ -124,7 +125,14 @@ function HeadingItem({ node, activeId, collapsed, setCollapsed, first }: Heading
   );
 }
 
-export default function DocsTOCSidebarBase({ headings, type, className, solid, footer }: DocsTOCSidebarBaseProps) {
+export default function DocsTOCSidebarBase({
+  headings,
+  type,
+  className,
+  solid,
+  footer,
+  placement
+}: DocsTOCSidebarBaseProps) {
   const t = useTranslations('DocsNonContentRightSidebar');
 
   const [activeId, setActiveId] = useState<string>('');
@@ -183,7 +191,14 @@ export default function DocsTOCSidebarBase({ headings, type, className, solid, f
   }, [visibleHeadings, collapsed]);
 
   return (
-    <DocsSidebarBase type={type} title={t('title')} className={cn('shrink-0', className)} tagName="nav" solid={solid}>
+    <DocsSidebarBase
+      type={type}
+      title={t('title')}
+      className={cn('shrink-0', className)}
+      tagName="nav"
+      solid={solid}
+      placement={placement}
+    >
       <div className="relative">
         {showTopGradient && (
           <div className="from-background pointer-events-none absolute top-0 right-0 left-0 h-12 bg-linear-to-b to-transparent" />

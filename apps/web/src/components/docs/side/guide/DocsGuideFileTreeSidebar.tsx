@@ -68,8 +68,8 @@ export default function DocsGuideFileTreeSidebar({ slug, version, tree }: LeftSi
     <ScrollableDocsSidebarBase
       type="left"
       title={t('title')}
-      className="shrink-0 lg:mb-3 lg:w-64 lg:rounded-sm"
-      innerClassName="overscroll-contain bg-primary-alt"
+      className="shrink-0 lg:mb-3 lg:w-64 lg:rounded-sm 2xl:w-80"
+      innerClassName="overscroll-contain bg-primary-alt lg:w-64 lg:rounded-sm"
       tagName="nav"
     >
       <DocsFileLink href={`/project/${slug}/${version}/docs`}>

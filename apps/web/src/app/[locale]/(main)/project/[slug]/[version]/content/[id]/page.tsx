@@ -118,8 +118,15 @@ export default async function ContentEntryPage(props: Props) {
   const contents = await service.getProjectContents(ctx);
   const headings = page.content.metadata.headings || [];
 
-  const RightSidebar = ({ className }: { className?: string }) => (
-    <DocsContentMetaSidebar className={className} project={project} title={t('title')} ctx={ctx} page={page} />
+  const RightSidebar = ({ className, placement }: { className?: string; placement?: boolean }) => (
+    <DocsContentMetaSidebar
+      className={className}
+      project={project}
+      title={t('title')}
+      ctx={ctx}
+      page={page}
+      placement={placement}
+    />
   );
 
   return (
@@ -157,7 +164,7 @@ export default async function ContentEntryPage(props: Props) {
 
         {/* Outer sidebar for large screens */}
         <ImageZoomProvider>
-          <RightSidebar className="hidden wide-layout:flex" />
+          <RightSidebar className="hidden wide-layout:flex" placement />
         </ImageZoomProvider>
 
         <DocsFloatingNav className="sm:hidden" />
