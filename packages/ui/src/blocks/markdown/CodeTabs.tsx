@@ -1,7 +1,8 @@
 import { Block, CodeBlock, parseProps } from 'codehike/blocks';
-import { highlight, Pre, RawCode } from 'codehike/code';
+import { Pre, RawCode } from 'codehike/code';
 import { z } from 'zod';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@repo/ui/components/tabs';
+import { highlightCode } from './highlightCode';
 
 const Schema = Block.extend({ tabs: z.array(CodeBlock) });
 export default async function CodeTabs(props: unknown) {
@@ -12,7 +13,7 @@ export default async function CodeTabs(props: unknown) {
 
 async function CodeTabsVerified(props: { tabs: RawCode[] }) {
   const { tabs } = props;
-  const highlighted = await Promise.all(tabs.map((tab) => highlight(tab, 'github-from-css')));
+  const highlighted = await Promise.all(tabs.map(highlightCode));
 
   return (
     <Tabs defaultValue={tabs[0]?.meta}>

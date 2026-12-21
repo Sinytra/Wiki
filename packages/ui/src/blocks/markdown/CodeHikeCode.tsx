@@ -1,7 +1,8 @@
-import { Pre, RawCode, highlight } from 'codehike/code';
+import { Pre, RawCode } from 'codehike/code';
 import { cn } from '@repo/ui/lib/utils';
 import { CopyButton } from '@repo/ui/components/button/CopyButton';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
+import { highlightCode } from './highlightCode';
 
 function getFileName(meta: string): string | null {
   if (meta.length > 0) {
@@ -12,7 +13,7 @@ function getFileName(meta: string): string | null {
 }
 
 export default async function CodeHikeCode({ codeblock }: { codeblock: RawCode }) {
-  const highlighted = await highlight(codeblock, 'github-from-css');
+  const highlighted = await highlightCode(codeblock);
   const fileName = getFileName(highlighted.meta);
 
   return (
