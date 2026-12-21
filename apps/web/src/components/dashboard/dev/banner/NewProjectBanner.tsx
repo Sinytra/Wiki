@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { TrafficConeIcon } from 'lucide-react';
 import DismissBannerButton from '@/components/dashboard/dev/banner/DismissBannerButton';
-import { handlePublishProject, handleRemoveProjectFlag } from '@/lib/forms/actions';
+import { handlePublishProject, handleRemoveProjectFlag } from '@/lib/forms/projectActions';
 import FormWrapper from '@/components/modal/FormWrapper';
 import PublishProjectButton from '@/components/dashboard/dev/banner/PublishProjectButton';
 

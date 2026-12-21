@@ -2,20 +2,19 @@
 
 import { Button } from '@repo/ui/components/button';
 import * as React from 'react';
-import { useRef } from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { z } from 'zod';
 import { ruleProjectReportSchema } from '@repo/shared/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import usePageDataReloadTransition from '@repo/shared/client/usePageDataReloadTransition';
 import { useRouter } from '@/lib/locales/routing';
+import { FormRootError, useZodForm } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
+import { z } from 'zod';
 
 interface Params {
   disabled: boolean;
   children: any;
-  formAction: (data: any) => Promise<any>;
+  formAction: (data: z.infer<typeof ruleProjectReportSchema>) => Promise<FormActionResult>;
 }
 
 type Schema = z.infer<typeof ruleProjectReportSchema>;
@@ -24,42 +23,38 @@ export default function RuleReportForm({ disabled, children, formAction }: Param
   const t = useTranslations('ViewReportPage');
   const router = useRouter();
   const reload = usePageDataReloadTransition();
+  let submittedResolution: Schema['resolution'] = 'accept';
 
-  const form = useForm<Schema>({
-    resolver: zodResolver(ruleProjectReportSchema)
-  });
-
-  const formRef = useRef<HTMLFormElement | null>(null);
-
-  const onSubmit: SubmitHandler<Schema> = async (data) => {
-    const resp = await formAction(data);
-
-    if (resp.success) {
-      toast.success(t(`toast.${data.resolution}`));
-
+  const { form, onSubmit, rootError } = useZodForm({
+    schema: ruleProjectReportSchema,
+    action: async (data) => {
+      submittedResolution = data.resolution;
+      return formAction(data);
+    },
+    onSuccess: () => {
+      toast.success(t(`toast.${submittedResolution}`));
       reload(() => router.refresh());
-    } else {
-      console.error(resp);
     }
-  };
+  });
 
   function submitForm(resolution: Schema['resolution']) {
     form.setValue('resolution', resolution);
-
-    formRef.current!.requestSubmit();
+    void onSubmit();
   }
 
   return (
-    <form inert={disabled} ref={formRef} className="space-y-6" onSubmit={form.handleSubmit(onSubmit)}>
+    <form inert={disabled} className="space-y-6">
       {children}
+
+      <FormRootError error={rootError} />
 
       {!disabled && (
         <div className="flex flex-row items-center justify-end gap-4">
-          <Button variant="secondary" type="button" onClick={submitForm.bind(null, 'dismiss')}>
+          <Button variant="secondary" type="button" onClick={() => submitForm('dismiss')}>
             {t('actions.dismiss')}
           </Button>
 
-          <Button type="button" onClick={submitForm.bind(null, 'accept')}>
+          <Button type="button" onClick={() => submitForm('accept')}>
             {t('actions.accept')}
           </Button>
         </div>

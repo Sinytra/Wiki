@@ -1,0 +1,32 @@
+{
+  "name": "@repo/forms",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client/index.ts"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.1",
+    "@repo/shared": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "lucide-react": "^1.33.0",
+    "next-intl": "^4.13.7",
+    "react": "19.3.1",
+    "react-hook-form": "^7.86.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^20.19.43",
+    "@types/react": "19.3.0",
+    "eslint": "^9.39.5",
+    "next": "^16.4.6",
+    "typescript": "^5.9.3"
+  }
+}

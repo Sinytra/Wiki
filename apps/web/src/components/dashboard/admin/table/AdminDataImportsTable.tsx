@@ -45,7 +45,7 @@ export default function AdminDataImportsTable({ data, page }: { data: PaginatedD
       data={data}
       page={page}
       creator={
-        <ClientLocaleProvider keys={['UpdateGameDataModal', 'FormActions']}>
+        <ClientLocaleProvider keys={['UpdateGameDataModal', 'FormActions', 'GenericForm', 'ProjectError']}>
           <UpdateGameDataModal />
         </ClientLocaleProvider>
       }

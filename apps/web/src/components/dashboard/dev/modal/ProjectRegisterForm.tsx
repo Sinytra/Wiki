@@ -1,8 +1,25 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import * as React from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { toast } from 'sonner';
+import { projectRegisterSchema } from '@repo/shared/schemas';
+import { Input } from '@repo/ui/components/input';
+import { useTranslations } from 'next-intl';
+import { cn } from '@repo/ui/lib/utils';
+import { ExternalLinkIcon, LightbulbIcon, Loader2Icon, PlusIcon } from 'lucide-react';
+import { Button } from '@repo/ui/components/button';
+import { useRouter } from '@/lib/locales/routing';
+import { useRouter as useProgressRouter } from '@bprogress/next';
+import { useParams } from 'next/navigation';
+import { GetStartedContext } from '@/components/dashboard/dev/get-started/GetStartedContextProvider';
+import usePageDataReloadTransition from '@repo/shared/client/usePageDataReloadTransition';
+import clientActions from '@/lib/forms/clientActions';
+import FormSubmitButton from '@repo/ui/components/forms/FormSubmitButton';
+import envPublic from '@repo/shared/envPublic';
+import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
+import { FormRootError, useZodForm } from '@repo/forms/client';
+import ModrinthIcon from '@repo/ui/icons/ModrinthIcon';
 import {
   Form,
   FormControl,
@@ -21,26 +38,7 @@ import {
   DialogTitle,
   DialogTrigger
 } from '@repo/ui/components/dialog';
-import * as React from 'react';
-import { useContext, useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
-import { projectRegisterSchema } from '@repo/shared/schemas';
-import { Input } from '@repo/ui/components/input';
-import { useTranslations } from 'next-intl';
-import { cn } from '@repo/ui/lib/utils';
-import { ExternalLinkIcon, LightbulbIcon, Loader2Icon, PlusIcon } from 'lucide-react';
-import { Button } from '@repo/ui/components/button';
-import { useRouter } from '@/lib/locales/routing';
-import { useRouter as useProgressRouter } from '@bprogress/next';
-import { useParams } from 'next/navigation';
-import { GetStartedContext } from '@/components/dashboard/dev/get-started/GetStartedContextProvider';
-import usePageDataReloadTransition from '@repo/shared/client/usePageDataReloadTransition';
-import clientActions from '@/lib/forms/clientActions';
-import FormSubmitButton from '@repo/ui/components/forms/FormSubmitButton';
-import envPublic from '@repo/shared/envPublic';
-import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
-import { useFormHandlingAction } from '@/lib/forms/forms';
-import ModrinthIcon from '@repo/ui/icons/ModrinthIcon';
+import { ProjectCreatedResponse } from '@sinytra/wiki-api-types';
 
 export interface ProjectRegisterFormProps {
   translations?: Parameters<typeof useTranslations>[0];
@@ -65,16 +63,15 @@ export default function ProjectRegisterForm({
   const u = useTranslations('FormActions');
   const reload = usePageDataReloadTransition();
 
-  const form = useForm<z.infer<typeof projectRegisterSchema>>({
-    resolver: zodResolver(projectRegisterSchema)
-  });
-
-  const formRef = useRef<HTMLFormElement | null>(null);
   const [canVerifyModrinth, setCanVerifyModrinth] = useState(false);
-  const action = useFormHandlingAction(
-    form,
-    (data) => clientActions.handleRegisterProjectFormClient(data),
-    (data) => {
+  const { form, action, rootError, reset } = useZodForm<typeof projectRegisterSchema, ProjectCreatedResponse>({
+    schema: projectRegisterSchema,
+    action: async (data) => {
+      const resp = await clientActions.handleRegisterProjectFormClient(data);
+      setCanVerifyModrinth(resp.can_verify_mr ?? false);
+      return resp;
+    },
+    onSuccess: (data) => {
       if (redirectToProject && data.project.id) {
         progressRouter.push(`/${params.locale}/dev/project/${data.project.id}`);
       }
@@ -85,16 +82,15 @@ export default function ProjectRegisterForm({
       if (reloadAfterSubmit) {
         reload(() => router.refresh());
       }
-    },
-    (resp: any) => setCanVerifyModrinth(resp.can_verify_mr)
-  );
+    }
+  });
 
   useEffect(() => {
     if (open) {
-      form.reset();
+      reset();
       setCanVerifyModrinth(false);
     }
-  }, [form, open]);
+  }, [reset, open]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -129,7 +125,6 @@ export default function ProjectRegisterForm({
               </div>
             )}
             <form
-              ref={formRef}
               action={action}
               className={cn('space-y-6 focus:outline-hidden', form.formState.isSubmitting && 'invisible')}
             >
@@ -178,22 +173,9 @@ export default function ProjectRegisterForm({
                 )}
               />
 
-              {form.formState.errors.root?.custom?.message && (
-                <div className="flex w-full flex-col items-center justify-between gap-2 sm:flex-row">
-                  <p className="text-sm text-destructive">{form.formState.errors.root.custom.message}</p>
-                </div>
-              )}
+              <FormRootError error={rootError} detailsLabel={t('errors.details')} />
 
-              {/*@ts-expect-error details*/}
-              {form.formState.errors.root?.custom?.details && (
-                <details className="slim-scrollbar max-h-20 w-fit overflow-y-auto text-sm text-destructive">
-                  <summary className="mb-2">{t('errors.details')}</summary>
-                  {/*@ts-expect-error details*/}
-                  <code className="text-xs">{form.formState.errors.root.custom.details}</code>
-                </details>
-              )}
-
-              {form.formState.errors.root?.custom?.message && envPublic.getDocsUrl() && (
+              {form.formState.errors.root?.message && envPublic.getDocsUrl() && (
                 <div
                   className={`flex w-full flex-col items-center justify-between gap-2 rounded-sm border border-brand-primary bg-primary-alt p-3 sm:flex-row`}
                 >

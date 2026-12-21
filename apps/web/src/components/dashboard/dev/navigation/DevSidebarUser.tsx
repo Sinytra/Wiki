@@ -12,9 +12,6 @@ import {
 } from '@repo/ui/components/dropdown-menu';
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@repo/ui/components/sidebar';
 import { useTranslations } from 'next-intl';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@repo/ui/components/dialog';
@@ -52,17 +49,13 @@ export function DevSidebarUser({ profile, logoutAction }: { profile: UserProfile
   const t = useTranslations('DevSidebarUser');
   const { start } = useProgress();
 
-  const schema = z.object({});
-  const form = useForm<z.infer<typeof schema>>({
-    resolver: zodResolver(schema)
-  });
   const [isOpen, setIsOpen] = useState(false);
-  const action: () => void = form.handleSubmit(async () => {
+  const action = async () => {
     start();
     setTimeout(() => setIsOpen(true), 500);
     await logoutAction();
     setIsOpen(false);
-  });
+  };
 
   return (
     <>

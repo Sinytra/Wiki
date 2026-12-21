@@ -5,7 +5,7 @@ import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@repo/
 import { Button } from '@repo/ui/components/button';
 import { Badge } from '@repo/ui/components/badge';
 import DeleteDeploymentModal from '../modal/DeleteDeploymentModal';
-import { handleDeleteDeploymentForm } from '@/lib/forms/actions';
+import { handleDeleteDeploymentForm } from '@/lib/forms/projectActions';
 import LocalDateTime from '@repo/ui/util/LocalDateTime';
 import DeploymentStatusInfo from '@/components/dashboard/dev/project/DeploymentStatusInfo';
 import DeployProjectModalOpenButton from '@/components/dashboard/dev/modal/DeployProjectModalOpenButton';

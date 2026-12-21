@@ -79,7 +79,8 @@
     "vfile": "^6.0.3",
     "vfile-matter": "^5.0.1",
     "vfile-message": "^4.0.3",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "@repo/forms": "workspace:*"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.6",

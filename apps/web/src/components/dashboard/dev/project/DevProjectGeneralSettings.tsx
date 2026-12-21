@@ -2,8 +2,6 @@
 
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@repo/ui/components/form';
 import { z } from 'zod';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@repo/ui/components/button';
 import { useTranslations } from 'next-intl';
 import { projectUpdateSchema } from '@repo/shared/schemas';
@@ -11,12 +9,13 @@ import * as React from 'react';
 import { useRouter } from '@/lib/locales/routing';
 import { DevProjectData } from '@sinytra/wiki-api-types';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@repo/ui/components/select';
-import { FormActionResult, useFormHandlingAction } from '@/lib/forms/forms';
 import { toast } from 'sonner';
+import { FormRootError, useZodForm } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
 
 interface Props {
   project: DevProjectData;
-  formAction: (data: any) => Promise<FormActionResult>;
+  formAction: (data: z.infer<typeof projectUpdateSchema>) => Promise<FormActionResult>;
 }
 
 function ProjectSettingsFormBody({ form }: { form: any }) {
@@ -65,19 +64,19 @@ function ProjectSettingsFormBody({ form }: { form: any }) {
 }
 
 export default function DevProjectGeneralSettings({ project, formAction }: Props) {
-  const form = useForm<z.infer<typeof projectUpdateSchema>>({
-    resolver: zodResolver(projectUpdateSchema),
-    defaultValues: {
-      visibility: project.visibility
-    }
-  });
-
   const u = useTranslations('DevProjectSettingsPage');
   const router = useRouter();
 
-  const action = useFormHandlingAction(form, formAction, () => {
-    toast.success(u('toast.success'));
-    router.refresh();
+  const { form, action, rootError } = useZodForm({
+    schema: projectUpdateSchema,
+    action: formAction,
+    defaultValues: {
+      visibility: project.visibility
+    },
+    onSuccess: () => {
+      toast.success(u('toast.success'));
+      router.refresh();
+    }
   });
 
   return (
@@ -89,11 +88,7 @@ export default function DevProjectGeneralSettings({ project, formAction }: Props
           <Button type="submit">{u('save')}</Button>
         </div>
 
-        {form.formState.errors.root?.custom?.message && (
-          <div className="flex w-full flex-col items-center justify-between gap-2 sm:flex-row">
-            <p className="text-sm text-destructive">{form.formState.errors.root.custom.message}</p>
-          </div>
-        )}
+        <FormRootError error={rootError} />
       </form>
     </Form>
   );

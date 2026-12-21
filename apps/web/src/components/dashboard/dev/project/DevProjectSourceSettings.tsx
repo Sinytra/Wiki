@@ -9,9 +9,6 @@ import {
   FormLabel,
   FormMessage
 } from '@repo/ui/components/form';
-import { z } from 'zod';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@repo/ui/components/input';
 import { Button } from '@repo/ui/components/button';
 import { ExternalLinkIcon } from 'lucide-react';
@@ -22,10 +19,10 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useRouter } from '@/lib/locales/routing';
 import clientActions from '@/lib/forms/clientActions';
-import { getFormErrorDetails, useFormErrorTranslator } from '@/lib/forms/forms';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import ModrinthIcon from '@repo/ui/icons/ModrinthIcon';
 import { DevProjectData } from '@sinytra/wiki-api-types';
+import { FormRootError, useZodForm } from '@repo/forms/client';
 
 function ProjectSourceFormBody({ form }: { form: any }) {
   return (
@@ -81,57 +78,46 @@ function ProjectSourceFormBody({ form }: { form: any }) {
 }
 
 export default function DevProjectSourceSettings({ project }: { project: DevProjectData }) {
-  const form = useForm<z.infer<typeof projectUpdateSourceSchema>>({
-    resolver: zodResolver(projectUpdateSourceSchema),
+  const t = useTranslations('ProjectRegisterForm');
+  const u = useTranslations('DevProjectSourceSettingsPage');
+  const [canVerifyModrinth, setCanVerifyModrinth] = useState(false);
+  const router = useRouter();
+
+  const { form, action, rootError } = useZodForm({
+    schema: projectUpdateSourceSchema,
     defaultValues: {
       id: project.id,
       repo: project.source_repo,
       branch: project.source_branch,
       path: project.source_path,
       is_community: false
-    }
-  });
-
-  const t = useTranslations('ProjectRegisterForm');
-  const u = useTranslations('DevProjectSourceSettingsPage');
-  const translateError = useFormErrorTranslator();
-  const [canVerifyModrinth, setCanVerifyModrinth] = useState(false);
-  const router = useRouter();
-
-  const action: () => void = form.handleSubmit(async (data) => {
-    let resolver: any = null;
-    let rejector: any = null;
-    const promise = new Promise((resolve, reject) => {
-      resolver = () => resolve({});
-      rejector = () => reject();
-    });
-    toast.promise(promise, {
-      loading: 'Updating project...',
-      description: t('submission.note'),
-      success: 'Project updated successfully',
-      error: 'Error updating project'
-    });
-    const resp = (await clientActions.handleEditProjectFormClient(data)) as any;
-    if (resp.success) resolver();
-    else rejector();
-
-    // TODO Migrate to new form api
-    if (resp.success) {
-      router.refresh();
-    } else if (resp.error) {
-      form.setError('root.custom', {
-        message: translateError(resp.error, resp.data),
-        // @ts-expect-error expected
-        details: getFormErrorDetails(resp.data)
+    },
+    action: async (data) => {
+      let resolver: () => void = () => {};
+      let rejector: () => void = () => {};
+      const promise = new Promise((resolve, reject) => {
+        resolver = () => resolve({});
+        rejector = () => reject();
       });
-      setCanVerifyModrinth(resp.can_verify_mr && resp.error === 'ownership');
-    } else if (resp.errors) {
-      for (const key in resp.errors) {
-        // @ts-expect-error dynamic key
-        form.setError(key, { message: translateError(resp.errors[key][0]) });
+      toast.promise(promise, {
+        loading: 'Updating project...',
+        description: t('submission.note'),
+        success: 'Project updated successfully',
+        error: 'Error updating project'
+      });
+      const resp = await clientActions.handleEditProjectFormClient(data);
+      if (resp.success) {
+        resolver();
+      } else {
+        rejector();
       }
+
+      setCanVerifyModrinth(Boolean(resp.can_verify_mr && !resp.success && resp.error === 'ownership'));
+      return resp;
+    },
+    onSuccess: () => {
+      router.refresh();
     }
-    return resp;
   });
 
   return (
@@ -144,20 +130,7 @@ export default function DevProjectSourceSettings({ project }: { project: DevProj
         </div>
 
         <div className="space-y-4">
-          {form.formState.errors.root?.custom?.message && (
-            <div className="flex w-full flex-col items-center justify-between gap-2 sm:flex-row">
-              <p className="text-sm text-destructive">{form.formState.errors.root.custom.message}</p>
-            </div>
-          )}
-
-          {/*@ts-expect-error expected*/}
-          {form.formState.errors.root?.custom?.details && (
-            <details className="slim-scrollbar max-h-20 w-fit overflow-y-auto text-sm text-destructive">
-              <summary className="mb-2">{t('errors.details')}</summary>
-              {/*@ts-expect-error expected*/}
-              <code className="text-xs">{form.formState.errors.root.custom.details}</code>
-            </details>
-          )}
+          <FormRootError error={rootError} detailsLabel={t('errors.details')} />
 
           {canVerifyModrinth && (
             <div className="flex flex-col gap-1 rounded-md border border-brand-modrinth/70 bg-primary-alt p-3">

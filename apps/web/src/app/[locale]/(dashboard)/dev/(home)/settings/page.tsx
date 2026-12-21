@@ -10,7 +10,7 @@ import { SidebarTrigger } from '@repo/ui/components/sidebar';
 import { setContextLocale } from '@/lib/locales/routing';
 import { format } from 'date-fns';
 import { Button } from '@repo/ui/components/button';
-import { deleteUserAccount, linkModrinthAccount, unlinkModrinthAccount } from '@/lib/forms/actions';
+import { deleteUserAccount, linkModrinthAccount, unlinkModrinthAccount } from '@/lib/forms/authActions';
 import { ExternalLinkIcon } from 'lucide-react';
 import UnlinkMRAccountForm from '@/components/dashboard/dev/settings/UnlinkMRAccountForm';
 import LinkMRAccountForm from '@/components/dashboard/dev/settings/LinkMRAccountForm';

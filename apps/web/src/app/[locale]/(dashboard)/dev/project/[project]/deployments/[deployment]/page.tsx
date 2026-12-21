@@ -18,7 +18,7 @@ import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import * as React from 'react';
 import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@repo/ui/components/dropdown-menu';
 import DeleteDeploymentModal from '@/components/dashboard/dev/modal/DeleteDeploymentModal';
-import { handleDeleteDeploymentForm } from '@/lib/forms/actions';
+import { handleDeleteDeploymentForm } from '@/lib/forms/projectActions';
 import { Badge } from '@repo/ui/components/badge';
 import DeploymentStatusInfo from '@/components/dashboard/dev/project/DeploymentStatusInfo';
 import ProjectGitRevision from '@/components/dashboard/dev/project/ProjectGitRevision';

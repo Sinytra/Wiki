@@ -1,22 +1,12 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
 import { Button } from '@repo/ui/components/button';
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage
-} from '@repo/ui/components/form';
+import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@repo/ui/components/form';
 import { DialogFooter } from '@repo/ui/components/dialog';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { Input } from '@repo/ui/components/input';
+import { useRef } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@repo/ui/components/select';
 import { CompassIcon } from 'lucide-react';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
@@ -26,6 +16,9 @@ import { useTranslations } from 'next-intl';
 import { projectReportSchema } from '@repo/shared/schemas';
 import FormSubmitButton from '@repo/ui/components/forms/FormSubmitButton';
 import { ReportType } from '@sinytra/wiki-api-types';
+import { FormRootError, useZodForm } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
+import { z } from 'zod';
 
 interface Properties {
   projectId: string;
@@ -33,41 +26,33 @@ interface Properties {
   path: string | null;
   locale: string | null;
   version: string | null;
-  formAction: (data: any) => Promise<any>;
+  formAction: (data: z.infer<typeof projectReportSchema>) => Promise<FormActionResult>;
 }
 
 export default function ProjectReportForm({ projectId, type, version, locale, path, formAction }: Properties) {
   const t = useTranslations('Report.form');
   const u = useTranslations('ProjectReportReason');
-  const form = useForm<z.infer<typeof projectReportSchema>>({
-    resolver: zodResolver(projectReportSchema),
+  const resetRef = useRef<() => void>(() => {});
+  const { form, action, rootError, reset } = useZodForm({
+    schema: projectReportSchema,
+    action: formAction,
     defaultValues: {
       project_id: projectId,
       type,
       path: path ? '/' + path : undefined,
       version: version ?? undefined,
       locale: locale ?? undefined
-    }
-  });
-  const reason = form.watch('reason');
-  const action: () => void = form.handleSubmit(async (data) => {
-    const resp = await formAction(data);
-    if (resp.success) {
+    },
+    onSuccess: () => {
       toast.success(t('success'));
-      flushSync(() => form.reset());
-    } else if (resp.error) {
-      form.setError('root.custom', { message: resp.error });
-    } else if (resp.errors) {
-      for (const key in resp.errors) {
-        // @ts-expect-error keys
-        form.setError(key, { message: resp.errors[key][0] });
-      }
+      flushSync(() => resetRef.current());
     }
-    return resp;
   });
+  resetRef.current = reset;
+  const reason = form.watch('reason');
 
   return (
-    <Form {...form}>
+    <>
       <form tabIndex={0} action={action} className="space-y-6 focus:outline-hidden">
         <FormItem>
           <FormLabel>{t('id.title')}</FormLabel>
@@ -174,9 +159,7 @@ export default function ProjectReportForm({ projectId, type, version, locale, pa
           />
         )}
 
-        {form.formState.errors.root?.custom?.message && (
-          <p className="text-sm text-destructive">{form.formState.errors.root.custom.message}</p>
-        )}
+        <FormRootError error={rootError} />
 
         {reason === 'dislike' ? (
           <div className="flex flex-col text-sm">
@@ -197,6 +180,6 @@ export default function ProjectReportForm({ projectId, type, version, locale, pa
           </DialogFooter>
         )}
       </form>
-    </Form>
+    </>
   );
 }

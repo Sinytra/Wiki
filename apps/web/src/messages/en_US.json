@@ -358,6 +358,7 @@
     "success": "Project deleted successfully"
   },
   "FormActions": {
+    "details": "Show details",
     "errors": {
       "unauthorized": "User authentication error",
       "internal": "Internal Server Error, please try again later.",

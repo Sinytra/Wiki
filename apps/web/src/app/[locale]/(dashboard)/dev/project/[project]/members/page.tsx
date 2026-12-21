@@ -12,7 +12,7 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { getGitHubAvatarUrl } from '@repo/shared/util';
 import AddProjectMemberForm from '@/components/dashboard/dev/modal/AddProjectMemberForm';
-import { handleAddProjectMember, handleRemoveProjectMember } from '@/lib/forms/actions';
+import { handleAddProjectMember, handleRemoveProjectMember } from '@/lib/forms/projectActions';
 import GenericDeleteModal from '@/components/modal/GenericDeleteModal';
 import navigation from '@/lib/discovery/navigation';
 import FormWrapper from '@/components/modal/FormWrapper';

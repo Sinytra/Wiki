@@ -8,7 +8,7 @@ import { TriangleAlertIcon } from 'lucide-react';
 import { handleApiCall } from '@/lib/apiCall';
 import { devProjectApi } from '@repo/service/server';
 import { DevProjectRouteParams } from '@repo/shared/types/routes';
-import { handleDeleteProjectForm, handleUpdateProjectSettingsForm } from '@/lib/forms/actions';
+import { handleDeleteProjectForm, handleUpdateProjectSettingsForm } from '@/lib/forms/projectActions';
 import FormWrapper from '@/components/modal/FormWrapper';
 import DevProjectGeneralSettings from '@/components/dashboard/dev/project/DevProjectGeneralSettings';
 

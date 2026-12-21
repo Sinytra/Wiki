@@ -4,7 +4,7 @@ import * as React from 'react';
 import { getTranslations } from 'next-intl/server';
 import { handleApiCall } from '@/lib/apiCall';
 import { adminApi } from '@repo/service/server';
-import { handleDataMigration } from '@/lib/forms/adminForms';
+import { handleDataMigration } from '@/lib/forms/adminActions';
 import DataMigrationWidget from '@/components/dashboard/admin/migrations/DataMigrationWidget';
 
 type Properties = {

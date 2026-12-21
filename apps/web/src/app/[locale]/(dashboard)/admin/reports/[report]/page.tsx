@@ -13,7 +13,7 @@ import { useTranslations } from 'next-intl';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { Textarea } from '@repo/ui/components/textarea';
 import RuleReportForm from '@/components/dashboard/admin/report/RuleReportForm';
-import { handleRuleProjectReport } from '@/lib/forms/actions';
+import { handleRuleProjectReport } from '@/lib/forms/moderationActions';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import navigation from '@/lib/discovery/navigation';
 
@@ -33,7 +33,7 @@ function ReportDetails({ report }: { report: ReportInfo }) {
   const x = useTranslations('ProjectReportType');
 
   return (
-    <ClientLocaleProvider keys={['ViewReportPage']}>
+    <ClientLocaleProvider keys={['ViewReportPage', 'FormActions', 'ProjectError']}>
       <RuleReportForm disabled={report.status !== 'new'} formAction={handleRuleProjectReport.bind(null, report.id)}>
         <div className="flex w-full flex-row flex-wrap gap-4">
           <LocaleNavLink

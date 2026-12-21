@@ -2,7 +2,7 @@ import ProjectReportForm from '@/components/docs/form/ProjectReportForm';
 import * as React from 'react';
 import { setContextLocale } from '@/lib/locales/routing';
 import { useTranslations } from 'next-intl';
-import { handleReportProjectForm } from '@/lib/forms/actions';
+import { handleReportProjectForm } from '@/lib/forms/moderationActions';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import LinkTextButton from '@/components/navigation/link/LinkTextButton';
 import { notFound } from 'next/navigation';
@@ -53,7 +53,9 @@ export default function ReportPage(props: { params: Params; searchParams: Search
         </div>
 
         <div className="rounded-md bg-primary-alt p-4">
-          <ClientLocaleProvider keys={['Report', 'ProjectReportReason', 'ProjectReportType']}>
+          <ClientLocaleProvider
+            keys={['Report', 'ProjectReportReason', 'ProjectReportType', 'FormActions', 'ProjectError']}
+          >
             <ProjectReportForm
               projectId={project}
               type={type}

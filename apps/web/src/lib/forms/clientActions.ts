@@ -1,48 +1,56 @@
 'use client';
 
+import { z } from 'zod';
 import { projectUpdateSourceSchema, projectRegisterSchema, updateGameDataSchema } from '@repo/shared/schemas';
 import { adminApiClient, projectApiClient } from '@repo/service/client';
-import forms, { asFormResponse, FormActionResult } from '@/lib/forms/forms';
-import { ProjectCreatedResponse } from '@sinytra/wiki-api-types';
+import { asFormResponse, isRecord, type FormActionResult } from '@repo/forms';
+import { ProjectCreatedResponse, MessageResponse } from '@sinytra/wiki-api-types';
+import type { ApiCallResult } from '@repo/shared/commonNetwork';
 
-async function handleRegisterProjectFormClient(rawData: any): Promise<FormActionResult<ProjectCreatedResponse>> {
-  const data = await forms.validateProjectFormData(rawData, projectRegisterSchema);
-  if (!data.success) {
-    return data;
+export type ProjectFormActionResult<T = unknown> = FormActionResult<T> & {
+  can_verify_mr?: boolean;
+};
+
+function getCanVerifyMr<T>(response: ApiCallResult<T>): boolean | undefined {
+  if (response.success || response.type !== 'known_error') {
+    return undefined;
   }
 
-  const response = await projectApiClient.registerProject(data.data);
-  if (!response.success) {
-    const can_verify_mr = response.type == 'known_error' ? (response.data as any).can_verify_mr : undefined;
-    return {
-      ...asFormResponse(response),
-      can_verify_mr
-    } as any;
+  const data = response.data;
+  if (isRecord(data) && typeof data.can_verify_mr === 'boolean') {
+    return data.can_verify_mr;
   }
 
-  return asFormResponse(response);
+  return undefined;
 }
 
-async function handleEditProjectFormClient(rawData: any) {
-  const validated = await forms.validateProjectFormData(rawData, projectUpdateSourceSchema);
-  if (!validated.success) {
-    return validated;
-  }
+async function handleRegisterProjectFormClient(
+  data: z.infer<typeof projectRegisterSchema>
+): Promise<ProjectFormActionResult<ProjectCreatedResponse>> {
+  const response = await projectApiClient.registerProject(data);
+  const canVerifyMr = getCanVerifyMr(response);
 
-  const response = await projectApiClient.updateProject(validated.data);
-  if (!response.success) {
-    const can_verify_mr = response.type === 'known_error' ? (response.data as any).can_verify_mr : undefined;
-    return {
-      ...asFormResponse(response),
-      can_verify_mr
-    };
-  }
-
-  return asFormResponse(response);
+  return {
+    ...asFormResponse(response),
+    ...(canVerifyMr !== undefined ? { can_verify_mr: canVerifyMr } : {})
+  };
 }
 
-export async function handleUpdateGameDataFormClient(rawData: any) {
-  return forms.handleDataForm(updateGameDataSchema, rawData, adminApiClient.updateGameData);
+async function handleEditProjectFormClient(
+  data: z.infer<typeof projectUpdateSourceSchema>
+): Promise<ProjectFormActionResult<MessageResponse>> {
+  const response = await projectApiClient.updateProject(data);
+  const canVerifyMr = getCanVerifyMr(response);
+
+  return {
+    ...asFormResponse(response),
+    ...(canVerifyMr !== undefined ? { can_verify_mr: canVerifyMr } : {})
+  };
+}
+
+async function handleUpdateGameDataFormClient(data: z.infer<typeof updateGameDataSchema>): Promise<FormActionResult> {
+  const response = await adminApiClient.updateGameData(data);
+  return asFormResponse(response);
 }
 
 export default {

@@ -1,9 +1,10 @@
 'use client';
 
 import { Button } from '@repo/ui/components/button';
+import { Loader2Icon } from 'lucide-react';
 import { toast } from 'sonner';
 import * as React from 'react';
-import { ReactNode, useRef, useState } from 'react';
+import { ReactNode, useState } from 'react';
 import {
   Dialog,
   DialogClose,
@@ -16,13 +17,8 @@ import {
 } from '@repo/ui/components/dialog';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/lib/locales/routing';
-import FormDeleteButton from '@repo/ui/components/forms/FormDeleteButton';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { emptySchema } from '@repo/shared/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { FormActionResult, useFormHandlingAction } from '@/lib/forms/forms';
-import { Form } from '@repo/ui/components/form';
+import { FormRootError, useAction } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
 
 interface Properties {
   trigger: ReactNode;
@@ -41,26 +37,24 @@ export default function GenericDeleteModal({
 }: Properties) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
-  const t = useTranslations(localeNamespace as any) as any;
+  const t = useTranslations(localeNamespace as never) as unknown as ReturnType<typeof useTranslations>;
   const u = useTranslations('GenericForm');
 
-  function changeOpen(open: boolean) {
-    setOpen(open);
-    onOpenChange?.(open);
+  function changeOpen(nextOpen: boolean) {
+    setOpen(nextOpen);
+    onOpenChange?.(nextOpen);
   }
 
-  const form = useForm<z.infer<typeof emptySchema>>({
-    resolver: zodResolver(emptySchema)
-  });
-  const formRef = useRef<HTMLFormElement | null>(null);
-  const action = useFormHandlingAction(form, formAction, () => {
-    changeOpen(false);
-    toast.success(t('success'));
+  const { execute, pending, error } = useAction(formAction, {
+    onSuccess: () => {
+      changeOpen(false);
+      toast.success(t('success'));
 
-    if (redirectTo) {
-      router.push({ pathname: redirectTo });
-    } else {
-      router.refresh();
+      if (redirectTo) {
+        router.push({ pathname: redirectTo });
+      } else {
+        router.refresh();
+      }
     }
   });
 
@@ -73,35 +67,27 @@ export default function GenericDeleteModal({
           <DialogDescription>{t('desc')}</DialogDescription>
         </DialogHeader>
 
-        <Form {...form}>
-          <div className="relative focus:outline-hidden" tabIndex={0}>
-            <form ref={formRef} action={action} className="space-y-6 focus:outline-hidden">
-              {form.formState.errors.root?.custom?.message && (
-                <div className="flex w-full flex-col items-center justify-between gap-2 sm:flex-row">
-                  <p className="text-sm text-destructive">{form.formState.errors.root.custom.message}</p>
-                </div>
-              )}
+        <FormRootError error={error} />
 
-              {/*@ts-expect-error details*/}
-              {form.formState.errors.root?.custom?.details && (
-                <details className="slim-scrollbar max-h-20 w-fit overflow-y-auto text-sm text-destructive">
-                  <summary className="mb-2">{t('errors.details')}</summary>
-                  {/*@ts-expect-error details*/}
-                  <code className="text-xs">{form.formState.errors.root.custom.details}</code>
-                </details>
-              )}
-
-              <DialogFooter>
-                <DialogClose asChild>
-                  <Button type="button" variant="secondary" onClick={(event) => event.stopPropagation()}>
-                    {u('cancel')}
-                  </Button>
-                </DialogClose>
-                <FormDeleteButton>{t('submit')}</FormDeleteButton>
-              </DialogFooter>
-            </form>
-          </div>
-        </Form>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="button" variant="secondary" onClick={(event) => event.stopPropagation()}>
+              {u('cancel')}
+            </Button>
+          </DialogClose>
+          <Button
+            type="button"
+            variant="destructiveSecondary"
+            disabled={pending}
+            onClick={(event) => {
+              event.stopPropagation();
+              execute();
+            }}
+          >
+            {pending && <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />}
+            {t('submit')}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

@@ -6,7 +6,7 @@ import { PencilRulerIcon, TagIcon, UsersIcon, WrenchIcon } from 'lucide-react';
 import { ReactNode } from 'react';
 import { handleApiCall } from '@/lib/apiCall';
 import { RevalidateCacheModal } from '@/components/dashboard/admin/modal/RevalidateCacheModal';
-import { handleRevalidateCacheTag } from '@/lib/forms/actions';
+import { handleRevalidateCacheTag } from '@/lib/forms/adminActions';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { cn } from '@repo/ui/lib/utils';
 
@@ -94,7 +94,7 @@ export default async function AdminPanelHome(props: Props) {
         <p>Utilities</p>
 
         <div>
-          <ClientLocaleProvider keys={['RevalidateCacheModal', 'FormActions']}>
+          <ClientLocaleProvider keys={['RevalidateCacheModal', 'FormActions', 'GenericForm', 'ProjectError']}>
             <RevalidateCacheModal formAction={handleRevalidateCacheTag} />
           </ClientLocaleProvider>
         </div>
