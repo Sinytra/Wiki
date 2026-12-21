@@ -19,9 +19,6 @@ const createNextConfig = (phase: string): NextConfig => ({
       return config;
     }
   }),
-  typescript: {
-    tsconfigPath: phase === PHASE_DEVELOPMENT_SERVER ? 'tsconfig.dev.json' : 'tsconfig.json'
-  },
   async rewrites() {
     return {
       beforeFiles: [

@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import { assertUserIsAdmin } from '@/lib/admin';
 import { adminApi } from '@repo/service/server';
 import Asset from '@/components/docs/shared/asset/Asset';
@@ -39,7 +38,7 @@ function AdminHeader() {
   );
 }
 
-function DataWidget({ title, value, icon }: { title: string; value: any; icon: ReactNode }) {
+function DataWidget({ title, value, icon }: { title: string; value: ReactNode; icon: ReactNode }) {
   return (
     <div className="flex flex-row rounded-sm border border-tertiary bg-accent [&>div]:py-1">
       <div className="flex flex-row items-center gap-2 rounded-sm border-r border-tertiary bg-primary pr-2 pl-2">
@@ -56,7 +55,6 @@ function DataWidget({ title, value, icon }: { title: string; value: any; icon: R
 
 export default async function AdminPanelHome(props: Props) {
   const params = await props.params;
-  setContextLocale(params.locale);
   await assertUserIsAdmin();
   const systemInfo = handleApiCall(await adminApi.getSystemInfo(params));
 

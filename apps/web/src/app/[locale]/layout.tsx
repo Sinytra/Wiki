@@ -1,27 +1,27 @@
+import '../styles/globals.css';
 import Header from '@/components/navigation/header';
 import Footer from '@/components/navigation/Footer';
 import { ReactNode } from 'react';
-import { setContextLocale } from '@/lib/locales/routing';
-import locales from '@repo/shared/locales';
+import locales, { DEFAULT_LOCALE_CODE } from '@repo/shared/locales';
 import { Toaster } from '@repo/ui/components/sonner';
 import SearchContextProvider from '@/components/navigation/search/SearchContext';
 import MobileNavContextProvider from '@/components/docs/side/MobileNavContext';
 import RootDocument from '@/components/util/RootDocument';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
+import { locale as rootLocale } from 'next/root-params';
+import { rootMetadata } from '@/lib/seo';
+
+export const metadata = rootMetadata;
 
 export async function generateStaticParams() {
   return locales.getLanguagePaths().map((locale) => ({ locale }));
 }
 
-type Params = Promise<{ locale: string }>;
+export default async function LocaleLayout({ children }: { children: ReactNode }) {
+  const locale = (await rootLocale()) ?? locales.getForCode(DEFAULT_LOCALE_CODE)!.prefix;
 
-export default async function LocaleLayout(props: { params: Params; children: ReactNode }) {
-  const params = await props.params;
-  const { children } = props;
-  setContextLocale(params.locale);
-
-  const isRTL = locales.isRTL(params.locale);
-  const lang = locales.getForUrlParam(params.locale)?.internal;
+  const isRTL = locales.isRTL(locale);
+  const lang = locales.getForUrlParam(locale)?.internal;
 
   return (
     <RootDocument lang={lang}>
@@ -29,7 +29,7 @@ export default async function LocaleLayout(props: { params: Params; children: Re
         <SearchContextProvider>
           <MobileNavContextProvider>
             <div className={isRTL ? 'rtl' : ''} dir={isRTL ? 'rtl' : ''}>
-              <Header locale={params.locale} />
+              <Header locale={locale} />
 
               <div>{children}</div>
 

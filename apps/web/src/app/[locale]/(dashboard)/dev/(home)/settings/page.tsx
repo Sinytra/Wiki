@@ -7,8 +7,8 @@ import {
   BreadcrumbSeparator
 } from '@repo/ui/components/breadcrumb';
 import { SidebarTrigger } from '@repo/ui/components/sidebar';
-import { setContextLocale } from '@/lib/locales/routing';
 import { format } from 'date-fns';
+import type { ReactNode } from 'react';
 import { Button } from '@repo/ui/components/button';
 import { deleteUserAccount, linkModrinthAccount, unlinkModrinthAccount } from '@/lib/forms/authActions';
 import { ExternalLinkIcon } from 'lucide-react';
@@ -52,7 +52,7 @@ function UserProfileInfo({ user }: { user: UserProfile }) {
   );
 }
 
-function UserSettingsCategory({ title, className, children }: { title: string; className?: string; children?: any }) {
+function UserSettingsCategory({ title, className, children }: { title: string; className?: string; children?: ReactNode }) {
   return (
     <div className={cn('flex flex-col gap-4', className)}>
       <div className="text-lg text-primary-alt">{title}</div>
@@ -61,7 +61,7 @@ function UserSettingsCategory({ title, className, children }: { title: string; c
   );
 }
 
-function UserSettingsRow({ title, desc, children }: { title: string; desc: string; children?: any }) {
+function UserSettingsRow({ title, desc, children }: { title: string; desc: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col justify-between gap-2 sm:flex-row">
       <div className="flex flex-col gap-1">
@@ -107,9 +107,7 @@ function UserSettings({ user }: { user: UserProfile }) {
   );
 }
 
-export default async function DevSettingsPage(props: { params: Promise<{ locale: string }> }) {
-  const params = await props.params;
-  setContextLocale(params.locale);
+export default async function DevSettingsPage() {
 
   const profile = handleApiCall(await authApi.getUserProfile());
   const t = await getTranslations('UserSettings');

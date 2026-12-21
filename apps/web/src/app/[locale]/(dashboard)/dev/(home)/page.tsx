@@ -17,10 +17,10 @@ import {
   LoaderCircleIcon,
   LockIcon,
   MoonIcon,
+  type LucideIcon,
   SettingsIcon,
   XIcon
 } from 'lucide-react';
-import { setContextLocale } from '@/lib/locales/routing';
 import { Button } from '@repo/ui/components/button';
 import { SidebarTrigger } from '@repo/ui/components/sidebar';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
@@ -32,7 +32,6 @@ import { ProjectStatus } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { WIKI_DOCS_URL } from '@repo/shared/constants';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
-import { LocaleRouteParams } from '@repo/shared/types/routes';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,9 +66,9 @@ function Property({
   children
 }: {
   textClass: string;
-  icon: any;
+  icon: LucideIcon;
   iconClass?: string;
-  children: any;
+  children: React.ReactNode;
 }) {
   return (
     <div className="inline-flex items-center gap-2">
@@ -108,7 +107,7 @@ async function DevProjectsListEntry({ project }: { project: DevProjectData }) {
   const statuses: {
     [key in ProjectStatus | 'unknown']: {
       text: string;
-      icon: any;
+      icon: LucideIcon;
       iconClass?: string;
     };
   } = {
@@ -146,7 +145,7 @@ async function DevProjectsListEntry({ project }: { project: DevProjectData }) {
   const status = statuses[project.status || 'unknown'];
 
   const visibilities: {
-    [key in ProjectVisibility]: { text: string; icon: any; iconClass?: string };
+    [key in ProjectVisibility]: { text: string; icon: LucideIcon; iconClass?: string };
   } = {
     public: {
       text: 'text-secondary',
@@ -241,7 +240,7 @@ async function ProfileProjects({ projects }: { projects: DevProjectData[] }) {
           <span className="font-medium text-primary">{t('empty.primary')}</span>
           <span className="text-secondary">
             {t.rich('empty.secondary', {
-              guide: (chunks: any) => (
+              guide: (chunks: React.ReactNode) => (
                 <LinkTextButton className="text-base! font-normal! text-primary! underline" href={WIKI_DOCS_URL}>
                   {chunks}
                 </LinkTextButton>
@@ -258,9 +257,7 @@ async function ProfileProjects({ projects }: { projects: DevProjectData[] }) {
   );
 }
 
-export default async function DevPage(props: { params: Promise<LocaleRouteParams> }) {
-  const params = await props.params;
-  setContextLocale(params.locale);
+export default async function DevPage() {
   const projects = handleApiCall(await devProjectApi.getProjects());
 
   return (

@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import { parseAsInteger, parseAsString } from 'nuqs/server';
 import { getTranslations } from 'next-intl/server';
 import DevProjectVersionsTable from '@/components/dashboard/dev/table/DevProjectVersionsTable';
@@ -19,7 +18,6 @@ type Properties = {
 export default async function DevProjectVersionsPage(props: Properties) {
   const searchParams = await props.searchParams;
   const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('DevProjectVersionsPage');
 
   const query = parseAsString.withDefault('').parseServerSide(searchParams.query);

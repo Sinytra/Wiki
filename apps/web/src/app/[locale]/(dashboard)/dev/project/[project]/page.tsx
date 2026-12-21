@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import platforms from '@repo/shared/platforms';
 import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
@@ -14,6 +13,7 @@ import {
   LoaderCircleIcon,
   LockIcon,
   MoonIcon,
+  type LucideIcon,
   XIcon
 } from 'lucide-react';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
@@ -46,7 +46,10 @@ async function ProjectPlatforms({ project }: { project: DevProjectData }) {
   const entries = await Promise.all(
     Object.keys(project.platforms).map(async (platform) => {
       const p = ProjectHostingPlatforms[platform as ProjectPlatform]!;
-      const value = project.platforms[platform as ProjectPlatform] as any;
+      const value = project.platforms[platform as ProjectPlatform];
+      if (!value) {
+        return null;
+      }
 
       const platformProject = await platforms.getPlatformProjectOrNull(project);
       const slug = platformProject?.slug ?? value;
@@ -75,7 +78,7 @@ function ProjectInfo({ project }: { project: DevProjectData }) {
   const statuses: {
     [key in ProjectStatus | 'unknown']: {
       text: string;
-      icon: any;
+      icon: LucideIcon;
       iconClass?: string;
     };
   } = {
@@ -173,7 +176,6 @@ async function ProfileProject({ project }: { project: DevProjectData }) {
 
 export default async function DevProjectDataPage(props: { params: Promise<{ locale: string; project: string }> }) {
   const params = await props.params;
-  setContextLocale(params.locale);
   const project = handleApiCall(await devProjectApi.getProject(params.project));
 
   return (

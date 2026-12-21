@@ -2,7 +2,6 @@ import BlogHeader from '@/components/navigation/BlogHeader';
 import { cn } from '@repo/ui/lib/utils';
 import { Badge } from '@repo/ui/components/badge';
 import { useTranslations } from 'next-intl';
-import { setContextLocale } from '@/lib/locales/routing';
 import blog from '@/lib/blog';
 import { formatDistanceStrict } from 'date-fns';
 import { NavLink } from '@/components/navigation/link/NavLink';
@@ -56,7 +55,6 @@ function BlogPost({
 }
 
 export default async function Blog() {
-  setContextLocale('en');
 
   const blogPosts = await blog.getAllPosts();
 

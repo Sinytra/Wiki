@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import 'katex/dist/katex.min.css';
 import '../../../../../styles/katex.css';
-import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
 import DocsLayoutClient from '@/components/docs/layout/DocsLayoutClient';
 import { notFound } from 'next/navigation';
@@ -55,7 +54,6 @@ export default async function HomepageLayout(props: LayoutProps) {
   const { slug, version, locale } = params;
   const ctx = { id: slug, version, locale };
   const { children } = props;
-  setContextLocale(locale);
 
   const project = await service.project.get(ctx);
   if (!project) {

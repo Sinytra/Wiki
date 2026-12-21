@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import { parseAsInteger, parseAsString } from 'nuqs/server';
 import { DEFAULT_DOCS_VERSION } from '@repo/shared/constants';
 import { getTranslations } from 'next-intl/server';
@@ -23,7 +22,6 @@ type Properties = {
 export default async function DevProjectContentRecipesPage(props: Properties) {
   const searchParams = await props.searchParams;
   const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('DevProjectContentRecipesPage');
   const project = handleApiCall(await devProjectApi.getProject(params.project));
 

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import * as rootParams from 'next/root-params';
 import { getRequestConfig } from 'next-intl/server';
 import locales, { DEFAULT_LOCALE_INTERNAL } from '@repo/shared/locales';
 import defaultMessages from '../../messages/en_US.json';
@@ -38,8 +39,22 @@ async function loadMessages(file: string, internalCode: string): Promise<Record<
   return messages;
 }
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const internalCode = (await requestLocale) ?? DEFAULT_LOCALE_INTERNAL;
+export default getRequestConfig(async ({ locale }) => {
+  let internalCode = locale;
+
+  if (!internalCode) {
+    const paramValue = await rootParams.locale();
+    if (!paramValue) {
+      internalCode = DEFAULT_LOCALE_INTERNAL;
+    } else {
+      const urlLocale = locales.getForUrlParam(paramValue);
+      if (!urlLocale) {
+        notFound();
+      }
+      internalCode = urlLocale.internal;
+    }
+  }
+
   const lang = locales.getForInternalCode(internalCode);
   if (!lang) {
     console.error('Locale not found:', internalCode);

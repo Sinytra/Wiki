@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation';
 import Asset from '@/components/docs/shared/asset/Asset';
 import PageLink from '@/components/docs/PageLink';
 import service from '@/lib/service';
-import { setContextLocale } from '@/lib/locales/routing';
 import DocsSubpageTitle from '@/components/docs/layout/DocsSubpageTitle';
 import { ContentFileTree, ProjectContext } from '@repo/shared/types/service';
 import { ContentFileTreeEntry } from '@sinytra/wiki-api-types';
@@ -22,7 +21,6 @@ interface Props {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const { slug, version, locale } = params;
-  setContextLocale(locale);
 
   const [project, t] = await Promise.all([
     service.project.get({ id: slug, version, locale }),
@@ -129,7 +127,6 @@ function ContentCategory({ entry, ctx }: { entry: ContentFileTreeEntry; ctx: Pro
 export default async function ProjectPage(props: Props) {
   const { slug, version, locale } = await props.params;
   const ctx = { id: slug, version, locale };
-  setContextLocale(locale);
 
   const [project, t] = await Promise.all([service.project.get(ctx), getTranslations('ProjectContentPage')]);
   if (!project) {

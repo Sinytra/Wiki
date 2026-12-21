@@ -12,6 +12,7 @@ import {
 import { DEFAULT_DOCS_VERSION, DEFAULT_WIKI_LICENSE } from '@repo/shared/constants';
 import { FileTree } from '@repo/shared/types/service';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
+import type { ProjectPlatform } from '@repo/shared/types/platform';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import { docsHomepagePath, docsPagePath } from '@/lib/discovery/navigation';
 
@@ -175,7 +176,7 @@ async function collectProjectLinks(project: ProjectData, platformProject: Platfo
   for (const [platform, slug] of Object.entries(project.platforms)) {
     links.push({
       title: platform === 'curseforge' ? 'CurseForge' : platform === 'modrinth' ? 'Modrinth' : platform,
-      url: platforms.getProjectURL(platform as any, slug, project.type),
+      url: platforms.getProjectURL(platform as ProjectPlatform, slug, project.type),
       desc: `The ${project.name} ${project.type} on ${platform}`
     });
   }

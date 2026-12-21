@@ -1,4 +1,4 @@
-import { LocaleLink, setContextLocale } from '@/lib/locales/routing';
+import { LocaleLink } from '@repo/shared/navigation';
 import { BreadcrumbLink, BreadcrumbPage } from '@repo/ui/components/breadcrumb';
 import DevBreadcrumb from '@/components/dashboard/dev/navigation/DevBreadcrumb';
 import { getTranslations } from 'next-intl/server';
@@ -39,7 +39,7 @@ type Properties = {
   }>;
 };
 
-function StatusInfoColumn({ name, children }: { name: string; children: any }) {
+function StatusInfoColumn({ name, children }: { name: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 xl:gap-1.5">
       <span className="text-sm text-secondary">{name}</span>
@@ -207,7 +207,6 @@ function DeploymentInfo({ deployment, redirectTo }: { deployment: DeploymentInfo
 
 export default async function DevProjectDeploymentPage(props: Properties) {
   const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('DevProjectDeploymentPage');
   const fallback = `/dev/project/${params.project}/deployments`;
   const content = handleApiCall(await devProjectApi.getDeployment(params.project, params.deployment), fallback);

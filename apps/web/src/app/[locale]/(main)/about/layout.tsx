@@ -1,16 +1,10 @@
-import { ReactNode, use } from 'react';
+import { ReactNode } from 'react';
 import MetaDocsNavigation from '@/components/about/MetaDocsNavigation';
-import { setContextLocale } from '@/lib/locales/routing';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 
 export const dynamic = 'force-static';
 
-type Params = Promise<{ locale: string }>;
-
-export default function AboutLayout(props: { params: Params; children: ReactNode }) {
-  const params = use(props.params);
-  const { children } = props;
-  setContextLocale(params.locale);
+export default function AboutLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="page-wrapper-ext flex w-full flex-col gap-4 md:flex-row md:justify-center">

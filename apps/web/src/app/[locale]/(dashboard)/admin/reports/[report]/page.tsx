@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import { handleApiCall } from '@/lib/apiCall';
 import { moderationApi } from '@repo/service/server';
 import { getTranslations } from 'next-intl/server';
@@ -65,7 +64,6 @@ function ReportDetails({ report }: { report: ReportInfo }) {
 
 export default async function ViewReportPage(props: { params: Promise<{ locale: string; report: string }> }) {
   const params = await props.params;
-  setContextLocale(params.locale);
 
   const t = await getTranslations('ViewReportPage');
   const report = handleApiCall(await moderationApi.getProjectReport(params.report));

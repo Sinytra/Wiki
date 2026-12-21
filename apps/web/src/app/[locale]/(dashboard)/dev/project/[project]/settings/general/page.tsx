@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import { getTranslations } from 'next-intl/server';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
 import * as React from 'react';
@@ -11,8 +10,9 @@ import { DevProjectRouteParams } from '@repo/shared/types/routes';
 import { handleDeleteProjectForm, handleUpdateProjectSettingsForm } from '@/lib/forms/projectActions';
 import FormWrapper from '@/components/modal/FormWrapper';
 import DevProjectGeneralSettings from '@/components/dashboard/dev/project/DevProjectGeneralSettings';
+import type { FormActionResult } from '@repo/forms';
 
-function DangerSection({ deleteFunc }: { deleteFunc: any }) {
+function DangerSection({ deleteFunc }: { deleteFunc: () => Promise<FormActionResult> }) {
   return (
     <div className="space-y-5">
       <DevProjectSectionTitle
@@ -42,7 +42,6 @@ function DangerSection({ deleteFunc }: { deleteFunc: any }) {
 
 export default async function DevProjectGeneralSettingsPage(props: { params: Promise<DevProjectRouteParams> }) {
   const params = await props.params;
-  setContextLocale(params.locale);
 
   const t = await getTranslations('DevProjectSettingsPage');
   const project = handleApiCall(await devProjectApi.getProject(params.project));

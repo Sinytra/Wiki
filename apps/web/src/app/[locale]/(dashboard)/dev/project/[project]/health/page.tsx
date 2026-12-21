@@ -1,9 +1,8 @@
 import { getTranslations } from 'next-intl/server';
-import { setContextLocale } from '@/lib/locales/routing';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
-import { AlertCircleIcon, ShieldCheckIcon, TriangleAlertIcon } from 'lucide-react';
+import { AlertCircleIcon, ShieldCheckIcon, TriangleAlertIcon, type LucideIcon } from 'lucide-react';
 import DevProjectSectionTitle from '@/components/dashboard/dev/project/DevProjectSectionTitle';
 import { cn } from '@repo/ui/lib/utils';
 import ProjectIssuesList from '@/components/dashboard/dev/project/ProjectIssuesList';
@@ -22,7 +21,7 @@ function ProjectIssuesStatWidget({
 }: {
   title: string;
   count: number;
-  icon: any;
+  icon: LucideIcon;
   className?: string;
 }) {
   return (
@@ -120,7 +119,6 @@ function ProjectIssuesSection({ issues }: { issues: ProjectIssueInfo[] }) {
 
 export default async function DevProjectHealthPage(props: { params: Promise<{ locale: string; project: string }> }) {
   const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('DevProjectHealthPage');
   const project = handleApiCall(await devProjectApi.getProject(params.project));
   const issues = handleApiCall(await issuesApi.getProjectIssues(params.project));

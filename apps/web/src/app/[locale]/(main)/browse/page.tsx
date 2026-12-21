@@ -2,7 +2,6 @@ import BrowseProjectList from '@/components/navigation/browse/BrowseProjectList'
 import { Suspense, use } from 'react';
 import ProjectSearch from '@/components/navigation/browse/BrowseSearch';
 import LoadingContent from '@/components/util/LoadingContent';
-import { setContextLocale } from '@/lib/locales/routing';
 import { useTranslations } from 'next-intl';
 import BrowseFilterPanel from '@/components/navigation/browse/BrowseFilterPanel';
 import BrowseSortDropdown from '@/components/navigation/browse/BrowseSortDropdown';
@@ -26,7 +25,6 @@ type Properties = {
 
 export async function generateMetadata(props: Properties): Promise<Metadata> {
   const { locale } = await props.params;
-  setContextLocale(locale);
 
   const t = await getTranslations('BrowsePage');
 
@@ -42,8 +40,6 @@ export async function generateMetadata(props: Properties): Promise<Metadata> {
 
 export default function BrowsePage(props: Properties) {
   const searchParams = use(props.searchParams);
-  const params = use(props.params);
-  setContextLocale(params.locale);
   const t = useTranslations('BrowsePage');
 
   const query = parseAsString.withDefault('').parseServerSide(searchParams.query);

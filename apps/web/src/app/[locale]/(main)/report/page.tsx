@@ -1,6 +1,5 @@
 import ProjectReportForm from '@/components/docs/form/ProjectReportForm';
 import * as React from 'react';
-import { setContextLocale } from '@/lib/locales/routing';
 import { useTranslations } from 'next-intl';
 import { handleReportProjectForm } from '@/lib/forms/moderationActions';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
@@ -12,13 +11,10 @@ import commonNetwork from '@repo/shared/commonNetwork';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { ReportType } from '@sinytra/wiki-api-types';
 
-type Params = Promise<{ locale: string }>;
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
-export default function ReportPage(props: { params: Params; searchParams: SearchParams }) {
-  const params = use(props.params);
+export default function ReportPage(props: { searchParams: SearchParams }) {
   const searchParams = use(props.searchParams);
-  setContextLocale(params.locale);
 
   const project = searchParams.project as string;
   const type = searchParams.type as ReportType;
@@ -39,12 +35,12 @@ export default function ReportPage(props: { params: Params; searchParams: Search
 
         <div className="my-2">
           {t.rich('desc', {
-            tos: (chunks: any) => (
+            tos: (chunks: React.ReactNode) => (
               <LinkTextButton className="text-base font-normal! underline" href="/about/tos">
                 {chunks}
               </LinkTextButton>
             ),
-            cr: (chunks: any) => (
+            cr: (chunks: React.ReactNode) => (
               <LinkTextButton className="text-base font-normal! underline" href="/about/tos#content-rules">
                 {chunks}
               </LinkTextButton>
@@ -70,12 +66,12 @@ export default function ReportPage(props: { params: Params; searchParams: Search
         <div>
           <span className="text-sm text-secondary">
             {t.rich('contact', {
-              b: (chunks: any) => <span className="font-medium">{chunks}</span>
+              b: (chunks: React.ReactNode) => <span className="font-medium">{chunks}</span>
             })}
             &nbsp;{t('confidential')}
             &nbsp;
             {t.rich('privacy', {
-              link: (chunks: any) => (
+              link: (chunks: React.ReactNode) => (
                 <LocaleNavLink className="font-medium underline" href="/about/privacy">
                   {chunks}
                 </LocaleNavLink>

@@ -3,10 +3,28 @@ import locales, { DEFAULT_LOCALE_CODE } from '@repo/shared/locales';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
 import { ProjectData, ProjectPage } from '@sinytra/wiki-api-types';
 import { rawPagePath } from '@/lib/discovery/rawPage';
+import { getProcessURL } from '@/lib/utils';
 
 export const SITE_NAME = 'Modded Minecraft Wiki';
 export const SITE_DESCRIPTION = 'The Wiki for all of Modded Minecraft. Presented by Sinytra.';
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
+
+export const rootMetadata = {
+  title: SITE_NAME,
+  applicationName: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(getProcessURL()),
+  openGraph: {
+    siteName: SITE_NAME,
+    type: 'website' as const
+  },
+  twitter: {
+    card: 'summary_large_image' as const
+  },
+  other: {
+    'darkreader-lock': 'true'
+  }
+} satisfies Metadata;
 
 export type LocalizedPath = (prefix: string) => string;
 

@@ -2,17 +2,12 @@ import { SidebarInset, SidebarProvider } from '@repo/ui/components/sidebar';
 import { assertUserIsAdmin } from '@/lib/admin';
 import { AdminSidebar } from '@/components/dashboard/admin/AdminSidebar';
 import { ReactNode } from 'react';
-import { setContextLocale } from '@/lib/locales/routing';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminLayout(props: { params: Promise<{ locale: string }>; children: ReactNode }) {
-  const params = await props.params;
+export default async function AdminLayout({ children }: { children: ReactNode }) {
 
-  const { children } = props;
-
-  setContextLocale(params.locale);
   await assertUserIsAdmin();
 
   return (

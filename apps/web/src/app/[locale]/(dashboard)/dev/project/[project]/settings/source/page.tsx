@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import DevProjectSourceSettings from '@/components/dashboard/dev/project/DevProjectSourceSettings';
 import { getTranslations } from 'next-intl/server';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
@@ -12,7 +11,6 @@ import { DevProjectRouteParams } from '@repo/shared/types/routes';
 
 export default async function DevProjectSourceSettingsPage(props: { params: Promise<DevProjectRouteParams> }) {
   const params = await props.params;
-  setContextLocale(params.locale);
 
   const t = await getTranslations('DevProjectSourceSettingsPage');
   const project = handleApiCall(await devProjectApi.getProject(params.project));

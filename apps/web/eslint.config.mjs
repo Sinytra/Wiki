@@ -5,11 +5,6 @@ import { nextJsConfig } from '@repo/eslint-config/next-js';
 export default defineConfig([
   ...nextJsConfig,
   {
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'off' // TODO remove anys
-    }
-  },
-  {
     settings: {
       'better-tailwindcss': {
         entryPoint: 'src/app/styles/globals.css'

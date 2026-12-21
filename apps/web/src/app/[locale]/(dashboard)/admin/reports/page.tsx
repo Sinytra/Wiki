@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import { parseAsInteger, parseAsString } from 'nuqs/server';
 import { getTranslations } from 'next-intl/server';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
@@ -9,10 +8,6 @@ import AdminReportsTable from '@/components/dashboard/admin/table/AdminReportsTa
 import { moderationApi } from '@repo/service/server';
 
 type Properties = {
-  params: Promise<{
-    locale: string;
-    project: string;
-  }>;
   searchParams: Promise<{
     query?: string | string[];
     page?: string | string[];
@@ -22,8 +17,6 @@ type Properties = {
 
 export default async function ReportsPage(props: Properties) {
   const searchParams = await props.searchParams;
-  const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('AdminReports');
 
   const query = parseAsString.withDefault('').parseServerSide(searchParams.query);

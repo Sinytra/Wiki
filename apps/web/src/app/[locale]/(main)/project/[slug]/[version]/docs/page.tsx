@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
 import DocsInnerLayoutClient from '@/components/docs/layout/DocsInnerLayoutClient';
@@ -22,7 +21,6 @@ interface PageProps {
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const params = await props.params;
   const { slug, version, locale } = params;
-  setContextLocale(locale);
 
   const [project, t, indexPage] = await Promise.all([
     service.project.get({ id: slug, version, locale }),
@@ -46,7 +44,6 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 export default async function ProjectDocsHomepage(props: PageProps) {
   const { slug, version, locale } = await props.params;
   const ctx = { id: slug, version, locale };
-  setContextLocale(locale);
   const t = await getTranslations('ProjectDocsHomepage');
 
   const project = await service.project.get(ctx);

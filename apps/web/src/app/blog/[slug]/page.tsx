@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { format, parseISO } from 'date-fns';
 import blog from '@/lib/blog';
-import { setContextLocale } from '@/lib/locales/routing';
 import BlogHeader from '@/components/navigation/BlogHeader';
 import SocialButtons from '@/components/util/SocialButtons';
 import { useMDXComponents as getMDXComponents } from '@/mdx-components';
@@ -45,8 +44,8 @@ function Embed({
   src?: string;
   alt?: string;
   fig?: string;
-  width?: any;
-  height?: any;
+  width?: number | string;
+  height?: number | string;
 }) {
   return (
     <figure className="not-prose mb-3" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -65,7 +64,6 @@ function Embed({
 
 const BlogLayout = async (props: { params: Promise<{ slug: string }> }) => {
   const params = await props.params;
-  setContextLocale('en');
 
   const result = await blog.getPost(params.slug);
   if (!result) notFound();

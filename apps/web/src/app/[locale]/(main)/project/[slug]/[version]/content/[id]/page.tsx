@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
 import DocsEntryPage from '@/components/docs/body/DocsEntryPage';
@@ -90,7 +89,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ContentEntryPage(props: Props) {
   const params = await props.params;
-  setContextLocale(params.locale);
   const ref = decodeURIComponent(params.id);
 
   const ctx = {

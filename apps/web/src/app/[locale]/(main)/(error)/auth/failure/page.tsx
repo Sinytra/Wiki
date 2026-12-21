@@ -1,13 +1,9 @@
-import { use } from 'react';
 import { Button } from '@repo/ui/components/button';
 import { ActivityIcon, BugIcon, HouseIcon, ServerCrashIcon } from 'lucide-react';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import { useTranslations } from 'next-intl';
-import { setContextLocale } from '@/lib/locales/routing';
 
-export default function AuthFailure(props: { params: Promise<{ locale: string }> }) {
-  const params = use(props.params);
-  setContextLocale(params.locale);
+export default function AuthFailure() {
   const t = useTranslations('AuthFailure');
 
   return (

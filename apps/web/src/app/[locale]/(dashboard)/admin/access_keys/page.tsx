@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import { adminApi } from '@repo/service/server';
 import { parseAsInteger, parseAsString } from 'nuqs/server';
 import { getTranslations } from 'next-intl/server';
@@ -6,18 +5,15 @@ import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPa
 import * as React from 'react';
 import { handleApiCall } from '@/lib/apiCall';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
-import { LocaleRouteParams, TableSearchParams } from '@repo/shared/types/routes';
+import { TableSearchParams } from '@repo/shared/types/routes';
 import AdminAccessKeysTable from '@/components/dashboard/admin/table/AdminAccessKeysTable';
 
 type Properties = {
-  params: Promise<LocaleRouteParams>;
   searchParams: Promise<TableSearchParams>;
 };
 
 export default async function AccessKeysPage(props: Properties) {
   const searchParams = await props.searchParams;
-  const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('AdminAccessKeys');
 
   const query = parseAsString.withDefault('').parseServerSide(searchParams.query);

@@ -2,6 +2,9 @@ import { Button } from '@repo/ui/components/button';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import { HouseIcon, TelescopeIcon } from 'lucide-react';
 import RootDocument from '@/components/util/RootDocument';
+import { rootMetadata } from '@/lib/seo';
+
+export const metadata = rootMetadata;
 
 export default function NotFound() {
   return (

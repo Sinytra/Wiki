@@ -3,18 +3,14 @@ import { SidebarInset, SidebarProvider } from '@repo/ui/components/sidebar';
 import authSession from '@/lib/authSession';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { handleApiCall } from '@/lib/apiCall';
-import { setContextLocale } from '@/lib/locales/routing';
 import { devProjectApi } from '@repo/service/server';
 import type { FormActionResult } from '@repo/forms';
+import type { ReactNode } from 'react';
 
 export const dynamic = 'force-dynamic';
 
-export default async function DevLayout(props: { params: Promise<{ locale: string }>; children?: any }) {
-  const params = await props.params;
+export default async function DevLayout({ children }: { children?: ReactNode }) {
 
-  const { children } = props;
-
-  setContextLocale(params.locale);
   const response = handleApiCall(await devProjectApi.getProjects());
 
   return (

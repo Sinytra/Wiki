@@ -1,18 +1,14 @@
 import { redirect } from 'next/navigation';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@repo/ui/components/card';
 import { KeyRoundIcon } from 'lucide-react';
-import { setContextLocale } from '@/lib/locales/routing';
 import LoginSubmitButton from '@/components/util/LoginSubmitButton';
 import { getTranslations } from 'next-intl/server';
 import authSession from '@/lib/authSession';
 
 export default async function Login(props: {
-  params: Promise<{ locale: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const searchParams = await props.searchParams;
-  const params = await props.params;
-  setContextLocale(params.locale);
 
   const session = await authSession.getSession();
   if (session) {

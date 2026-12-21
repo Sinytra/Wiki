@@ -3,7 +3,6 @@ import { Metadata } from 'next';
 import { DocsRouteParams } from '@repo/shared/types/routes';
 import { pageTranslations, projectPageMetadata } from '@/lib/seo';
 import markdown from '@repo/markdown';
-import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
 import DocsInnerLayoutClient from '@/components/docs/layout/DocsInnerLayoutClient';
@@ -81,7 +80,6 @@ export default async function ProjectDocsPage(props: {
 }) {
   const { slug, version, locale, path } = await props.params;
   const ctx = { id: slug, version, locale };
-  setContextLocale(locale);
 
   const project = await service.project.get(ctx);
   if (!project) {

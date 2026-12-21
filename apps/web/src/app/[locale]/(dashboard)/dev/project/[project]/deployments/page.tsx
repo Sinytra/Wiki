@@ -1,5 +1,4 @@
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
-import { setContextLocale } from '@/lib/locales/routing';
 import { getTranslations } from 'next-intl/server';
 import { parseAsInteger } from 'nuqs/server';
 import * as React from 'react';
@@ -25,7 +24,6 @@ type Properties = {
 export default async function DevProjectDeploymentsPage(props: Properties) {
   const searchParams = await props.searchParams;
   const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('DevProjectDeploymentsPage');
   const project = handleApiCall(await devProjectApi.getProject(params.project));
 
