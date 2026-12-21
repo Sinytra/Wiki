@@ -8,8 +8,8 @@ async function getRecipeTypeName(id: string): Promise<string | null> {
     return null;
   }
 
-  const t = await getTranslations('BuiltinRecipeTypes');
-  return t(loc.path as any);
+  const t = (await getTranslations('BuiltinRecipeTypes')) as unknown as (key: string) => string;
+  return t(loc.path);
 }
 
 export default {

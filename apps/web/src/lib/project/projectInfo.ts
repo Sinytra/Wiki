@@ -49,10 +49,12 @@ function resolveLicense(license: ProjectLicense | undefined, fallbackName: strin
   return null;
 }
 
+type LicenseTranslationKey = 'license.custom' | 'license.arr';
+
 function getProjectLicenseInfo(
   project: ProjectData,
   platformProject: PlatformProject,
-  t: (s: string) => string
+  t: (key: LicenseTranslationKey) => string
 ): ResolvedLicenses {
   const customLicenseName = t('license.custom');
 
@@ -114,7 +116,7 @@ async function getPlatformProjectInformation(
   return {
     authors,
     latest_version: getLatestVersion(platformProject) || t('latest.unknown'),
-    licenses: getProjectLicenseInfo(project, platformProject, t as any)
+    licenses: getProjectLicenseInfo(project, platformProject, t)
   };
 }
 

@@ -2,7 +2,6 @@ import { Button } from '@repo/ui/components/button';
 import { FolderOpenIcon, PackageIcon } from 'lucide-react';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import { getTranslations } from 'next-intl/server';
-import { setContextLocale } from '@/lib/locales/routing';
 import previewer from '@repo/previewer';
 import navigation from '@/lib/discovery/navigation';
 import { ReactNode } from 'react';
@@ -23,7 +22,6 @@ async function ProjectLayout(props: { children: ReactNode }) {
 
 export default async function Preview(props: { params: Promise<{ locale: string }> }) {
   const params = await props.params;
-  setContextLocale(params.locale);
 
   const localSources = await previewer.getLocalDocumentationSources();
   const t = await getTranslations('Preview');

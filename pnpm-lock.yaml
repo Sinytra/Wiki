@@ -4,6 +4,258 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@bprogress/next':
+      specifier: ^3.2.12
+      version: 3.2.12
+    '@eslint/eslintrc':
+      specifier: ^3.3.6
+      version: 3.3.6
+    '@eslint/js':
+      specifier: ^9.39.5
+      version: 9.39.5
+    '@hookform/resolvers':
+      specifier: ^5.9.1
+      version: 5.9.1
+    '@mdx-js/loader':
+      specifier: ^3.1.1
+      version: 3.1.1
+    '@mdx-js/mdx':
+      specifier: ^3.1.1
+      version: 3.1.1
+    '@next/mdx':
+      specifier: ^16.4.6
+      version: 16.4.6
+    '@radix-ui/react-visually-hidden':
+      specifier: ^1.2.11
+      version: 1.2.11
+    '@sentry/nextjs':
+      specifier: ^10.77.1
+      version: 10.77.1
+    '@shikijs/rehype':
+      specifier: ^1.29.2
+      version: 1.29.2
+    '@shikijs/themes':
+      specifier: ^3.23.0
+      version: 3.23.0
+    '@sinytra/wiki-api-types':
+      specifier: ^0.1.28
+      version: 0.1.28
+    '@sinytra/wiki-wasm':
+      specifier: ^0.1.149
+      version: 0.1.149
+    '@south-paw/typeface-minecraft':
+      specifier: ^1.0.0
+      version: 1.0.0
+    '@tailwindcss/postcss':
+      specifier: ^4.3.3
+      version: 4.3.3
+    '@tailwindcss/typography':
+      specifier: ^0.5.20
+      version: 0.5.20
+    '@types/js-cookie':
+      specifier: ^3.0.6
+      version: 3.0.6
+    '@types/mdx':
+      specifier: ^2.0.14
+      version: 2.0.14
+    '@types/node':
+      specifier: ^20.19.43
+      version: 20.19.43
+    '@types/react-transition-group':
+      specifier: ^4.4.12
+      version: 4.4.12
+    '@typescript-eslint/parser':
+      specifier: ^8.67.0
+      version: 8.67.0
+    class-variance-authority:
+      specifier: ^0.7.1
+      version: 0.7.1
+    clsx:
+      specifier: ^2.1.1
+      version: 2.1.1
+    codehike:
+      specifier: ^1.1.0
+      version: 1.1.0
+    country-flag-icons:
+      specifier: ^1.6.20
+      version: 1.6.20
+    date-fns:
+      specifier: ^3.6.0
+      version: 3.6.0
+    directory-tree:
+      specifier: ^3.6.0
+      version: 3.6.0
+    eslint:
+      specifier: ^9.39.5
+      version: 9.39.5
+    eslint-config-next:
+      specifier: 16.4.6
+      version: 16.4.6
+    eslint-plugin-better-tailwindcss:
+      specifier: ^3.8.0
+      version: 3.8.0
+    github-slugger:
+      specifier: ^2.0.0
+      version: 2.0.0
+    hast-util-heading-rank:
+      specifier: ^3.0.0
+      version: 3.0.0
+    hast-util-sanitize:
+      specifier: ^5.0.2
+      version: 5.0.2
+    import-in-the-middle:
+      specifier: ^1.15.0
+      version: 1.15.0
+    js-cookie:
+      specifier: ^3.0.8
+      version: 3.0.8
+    katex:
+      specifier: ^0.19.1
+      version: 0.19.1
+    lucide-react:
+      specifier: ^1.33.0
+      version: 1.33.0
+    mdast-util-to-string:
+      specifier: ^4.0.0
+      version: 4.0.0
+    mdx-bundler:
+      specifier: ^10.1.1
+      version: 10.1.1
+    micromark-factory-space:
+      specifier: ^2.0.1
+      version: 2.0.1
+    micromark-util-character:
+      specifier: ^2.1.1
+      version: 2.1.1
+    micromark-util-classify-character:
+      specifier: ^2.0.1
+      version: 2.0.1
+    micromark-util-decode-string:
+      specifier: ^2.0.1
+      version: 2.0.1
+    micromark-util-normalize-identifier:
+      specifier: ^2.0.1
+      version: 2.0.1
+    next:
+      specifier: 16.4.6
+      version: 16.4.6
+    next-intl:
+      specifier: ^4.13.7
+      version: 4.13.7
+    nuqs:
+      specifier: ^2.10.0
+      version: 2.10.0
+    postcss:
+      specifier: ^8.5.26
+      version: 8.5.26
+    posthog-js:
+      specifier: ^1.418.10
+      version: 1.418.10
+    react:
+      specifier: 19.3.1
+      version: 19.3.1
+    react-dom:
+      specifier: 19.3.1
+      version: 19.3.1
+    react-error-boundary:
+      specifier: ^4.1.2
+      version: 4.1.2
+    react-hook-form:
+      specifier: ^7.86.0
+      version: 7.86.0
+    react-paginate:
+      specifier: ^8.3.0
+      version: 8.3.0
+    react-transition-group:
+      specifier: ^4.4.5
+      version: 4.4.5
+    recma-codehike:
+      specifier: ^0.0.1
+      version: 0.0.1
+    rehype-raw:
+      specifier: ^7.0.0
+      version: 7.0.0
+    rehype-sanitize:
+      specifier: ^6.0.0
+      version: 6.0.0
+    rehype-slug:
+      specifier: ^6.0.0
+      version: 6.0.0
+    rehype-stringify:
+      specifier: ^10.0.1
+      version: 10.0.1
+    remark:
+      specifier: ^15.0.1
+      version: 15.0.1
+    remark-codehike:
+      specifier: ^0.0.1
+      version: 0.0.1
+    remark-gfm:
+      specifier: ^4.0.1
+      version: 4.0.1
+    remark-parse:
+      specifier: ^11.0.0
+      version: 11.0.0
+    remark-rehype:
+      specifier: ^11.1.2
+      version: 11.1.2
+    require-in-the-middle:
+      specifier: ^7.5.2
+      version: 7.5.2
+    sharp:
+      specifier: ^0.35.5
+      version: 0.35.5
+    shiki:
+      specifier: ^1.29.2
+      version: 1.29.2
+    sonner:
+      specifier: ^2.0.8
+      version: 2.0.8
+    spdx-license-list:
+      specifier: ^6.12.0
+      version: 6.12.0
+    tailwind-merge:
+      specifier: ^2.6.1
+      version: 2.6.1
+    tailwind-scrollbar:
+      specifier: ^4.0.2
+      version: 4.0.2
+    tailwindcss:
+      specifier: ^4.3.3
+      version: 4.3.3
+    turbo:
+      specifier: ^2.10.11
+      version: 2.10.11
+    tw-animate-css:
+      specifier: ^1.4.0
+      version: 1.4.0
+    typescript:
+      specifier: ^5.9.3
+      version: 5.9.3
+    unified:
+      specifier: ^11.0.5
+      version: 11.0.5
+    unist-util-visit:
+      specifier: ^5.1.0
+      version: 5.1.0
+    use-debounce:
+      specifier: ^10.1.1
+      version: 10.1.1
+    vfile:
+      specifier: ^6.0.3
+      version: 6.0.3
+    vfile-matter:
+      specifier: ^5.0.1
+      version: 5.0.1
+    vfile-message:
+      specifier: ^4.0.3
+      version: 4.0.3
+    zod:
+      specifier: ^4.3.6
+      version: 4.3.6
+
 overrides:
   '@types/react': 19.3.0
   '@types/react-dom': 19.3.0
@@ -99,22 +351,22 @@ importers:
   apps/previewer:
     dependencies:
       '@bprogress/next':
-        specifier: ^3.2.12
+        specifier: 'catalog:'
         version: 3.2.12(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hookform/resolvers':
-        specifier: ^5.9.1
+        specifier: 'catalog:'
         version: 5.9.1(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.86.0(react@19.3.1))(typanion@3.14.0)(zod@4.3.6)
       '@mdx-js/loader':
-        specifier: ^3.1.1
+        specifier: 'catalog:'
         version: 3.1.1(webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43)))
       '@mdx-js/mdx':
-        specifier: ^3.1.1
+        specifier: 'catalog:'
         version: 3.1.1
       '@next/mdx':
-        specifier: ^16.4.6
+        specifier: 'catalog:'
         version: 16.4.6(@mdx-js/loader@3.1.1(webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43))))(@mdx-js/react@3.1.0(@types/react@19.3.0)(react@19.3.1))
       '@radix-ui/react-visually-hidden':
-        specifier: ^1.2.11
+        specifier: 'catalog:'
         version: 1.2.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@repo/forms':
         specifier: workspace:*
@@ -122,6 +374,9 @@ importers:
       '@repo/markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
+      '@repo/next-config':
+        specifier: workspace:*
+        version: link:../../packages/next-config
       '@repo/previewer':
         specifier: workspace:*
         version: link:../../packages/previewer
@@ -135,19 +390,19 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@sentry/nextjs':
-        specifier: ^10.77.1
+        specifier: 'catalog:'
         version: 10.77.1(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.9.1))(next@16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)(webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43)))
       '@shikijs/themes':
-        specifier: ^3.23.0
+        specifier: 'catalog:'
         version: 3.23.0
       '@sinytra/wiki-wasm':
-        specifier: ^0.1.149
+        specifier: 'catalog:'
         version: 0.1.149(@sinytra/wiki-api-types@0.1.28)
       '@south-paw/typeface-minecraft':
-        specifier: ^1.0.0
+        specifier: 'catalog:'
         version: 1.0.0
       '@types/mdx':
-        specifier: ^2.0.14
+        specifier: 'catalog:'
         version: 2.0.14
       acorn:
         specifier: ^8.18.0
@@ -156,185 +411,182 @@ importers:
         specifier: ^5.0.0
         version: 5.0.0
       class-variance-authority:
-        specifier: ^0.7.1
+        specifier: 'catalog:'
         version: 0.7.1
       clsx:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       codehike:
-        specifier: ^1.1.0
+        specifier: 'catalog:'
         version: 1.1.0
       concurrently:
         specifier: ^9.2.5
         version: 9.2.5
       country-flag-icons:
-        specifier: ^1.6.20
+        specifier: 'catalog:'
         version: 1.6.20
       date-fns:
-        specifier: ^3.6.0
+        specifier: 'catalog:'
         version: 3.6.0
       directory-tree:
-        specifier: ^3.6.0
+        specifier: 'catalog:'
         version: 3.6.0
       github-slugger:
-        specifier: ^2.0.0
+        specifier: 'catalog:'
         version: 2.0.0
       hast-util-heading-rank:
-        specifier: ^3.0.0
+        specifier: 'catalog:'
         version: 3.0.0
       hast-util-sanitize:
-        specifier: ^5.0.2
+        specifier: 'catalog:'
         version: 5.0.2
       import-in-the-middle:
-        specifier: ^1.15.0
+        specifier: 'catalog:'
         version: 1.15.0
       js-cookie:
-        specifier: ^3.0.8
+        specifier: 'catalog:'
         version: 3.0.8
       katex:
-        specifier: ^0.19.1
+        specifier: 'catalog:'
         version: 0.19.1
-      lodash:
-        specifier: ^4.18.1
-        version: 4.18.1
       lucide-react:
-        specifier: ^1.33.0
+        specifier: 'catalog:'
         version: 1.33.0(react@19.3.1)
       mdast-util-to-string:
-        specifier: ^4.0.0
+        specifier: 'catalog:'
         version: 4.0.0
       mdx-bundler:
-        specifier: ^10.1.1
+        specifier: 'catalog:'
         version: 10.1.1(esbuild@0.25.8)
       micromark-factory-space:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       micromark-util-character:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       micromark-util-classify-character:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       micromark-util-decode-string:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       micromark-util-normalize-identifier:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       next:
-        specifier: 16.4.6
+        specifier: 'catalog:'
         version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
       next-intl:
-        specifier: ^4.13.7
+        specifier: 'catalog:'
         version: 4.13.7(@swc/helpers@0.5.23)(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)(typescript@5.9.3)
       nuqs:
-        specifier: ^2.10.0
+        specifier: 'catalog:'
         version: 2.10.0(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)
       posthog-js:
-        specifier: ^1.418.10
+        specifier: 'catalog:'
         version: 1.418.10
       react:
-        specifier: 19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: 19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       react-error-boundary:
-        specifier: ^4.1.2
+        specifier: 'catalog:'
         version: 4.1.2(react@19.3.1)
       react-hook-form:
-        specifier: ^7.86.0
+        specifier: 'catalog:'
         version: 7.86.0(react@19.3.1)
       react-paginate:
-        specifier: ^8.3.0
+        specifier: 'catalog:'
         version: 8.3.0(react@19.3.1)
       react-transition-group:
-        specifier: ^4.4.5
+        specifier: 'catalog:'
         version: 4.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       recma-codehike:
-        specifier: ^0.0.1
+        specifier: 'catalog:'
         version: 0.0.1
       rehype-raw:
-        specifier: ^7.0.0
+        specifier: 'catalog:'
         version: 7.0.0
       rehype-sanitize:
-        specifier: ^6.0.0
+        specifier: 'catalog:'
         version: 6.0.0
       rehype-slug:
-        specifier: ^6.0.0
+        specifier: 'catalog:'
         version: 6.0.0
       rehype-stringify:
-        specifier: ^10.0.1
+        specifier: 'catalog:'
         version: 10.0.1
       remark:
-        specifier: ^15.0.1
+        specifier: 'catalog:'
         version: 15.0.1
       remark-codehike:
-        specifier: ^0.0.1
+        specifier: 'catalog:'
         version: 0.0.1
       remark-gfm:
-        specifier: ^4.0.1
+        specifier: 'catalog:'
         version: 4.0.1
       remark-parse:
-        specifier: ^11.0.0
+        specifier: 'catalog:'
         version: 11.0.0
       remark-rehype:
-        specifier: ^11.1.2
+        specifier: 'catalog:'
         version: 11.1.2
       require-in-the-middle:
-        specifier: ^7.5.2
+        specifier: 'catalog:'
         version: 7.5.2
       sharp:
-        specifier: ^0.35.5
+        specifier: 'catalog:'
         version: 0.35.5(@types/node@20.19.43)
       shiki:
-        specifier: ^1.29.2
+        specifier: 'catalog:'
         version: 1.29.2
       sonner:
-        specifier: ^2.0.8
+        specifier: 'catalog:'
         version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       spdx-license-list:
-        specifier: ^6.12.0
+        specifier: 'catalog:'
         version: 6.12.0
       tailwind-merge:
-        specifier: ^2.6.1
+        specifier: 'catalog:'
         version: 2.6.1
       turbo:
-        specifier: ^2.10.11
+        specifier: 'catalog:'
         version: 2.10.11
       unified:
-        specifier: ^11.0.5
+        specifier: 'catalog:'
         version: 11.0.5
       unist-util-visit:
-        specifier: ^5.1.0
+        specifier: 'catalog:'
         version: 5.1.0
       use-debounce:
-        specifier: ^10.1.1
+        specifier: 'catalog:'
         version: 10.1.1(react@19.3.1)
       vanilla-cookieconsent:
         specifier: ^3.1.0
         version: 3.1.0
       vfile:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
       vfile-matter:
-        specifier: ^5.0.1
+        specifier: 'catalog:'
         version: 5.0.1
       vfile-message:
-        specifier: ^4.0.3
+        specifier: 'catalog:'
         version: 4.0.3
       ws:
         specifier: ^8.21.3
         version: 8.21.3
       zod:
-        specifier: ~4.3.6
+        specifier: 'catalog:'
         version: 4.3.6
     devDependencies:
       '@eslint/eslintrc':
-        specifier: ^3.3.6
+        specifier: 'catalog:'
         version: 3.3.6
       '@eslint/js':
-        specifier: ^9.39.5
+        specifier: 'catalog:'
         version: 9.39.5
       '@repo/eslint-config':
         specifier: workspace:*
@@ -343,25 +595,22 @@ importers:
         specifier: workspace:*
         version: link:../../packages/base/typescript-config
       '@shikijs/rehype':
-        specifier: ^1.29.2
+        specifier: 'catalog:'
         version: 1.29.2
       '@sinytra/wiki-api-types':
-        specifier: ^0.1.28
+        specifier: 'catalog:'
         version: 0.1.28
       '@tailwindcss/postcss':
-        specifier: ^4.3.3
+        specifier: 'catalog:'
         version: 4.3.3
       '@tailwindcss/typography':
-        specifier: ^0.5.20
+        specifier: 'catalog:'
         version: 0.5.20(tailwindcss@4.3.3)
       '@types/js-cookie':
-        specifier: ^3.0.6
+        specifier: 'catalog:'
         version: 3.0.6
-      '@types/lodash':
-        specifier: ^4.17.25
-        version: 4.17.25
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       '@types/react':
         specifier: 19.3.0
@@ -370,55 +619,55 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@types/react-transition-group':
-        specifier: ^4.4.12
+        specifier: 'catalog:'
         version: 4.4.12(@types/react@19.3.0)
       '@typescript-eslint/parser':
-        specifier: ^8.67.0
+        specifier: 'catalog:'
         version: 8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint:
-        specifier: ^9.39.5
+        specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)
       eslint-config-next:
-        specifier: 16.4.6
+        specifier: 'catalog:'
         version: 16.4.6(@typescript-eslint/parser@8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint-plugin-better-tailwindcss:
-        specifier: ^3.8.0
+        specifier: 'catalog:'
         version: 3.8.0(eslint@9.39.5(jiti@2.7.0))(tailwindcss@4.3.3)
       postcss:
-        specifier: ^8.5.26
+        specifier: 'catalog:'
         version: 8.5.26
       tailwind-scrollbar:
-        specifier: ^4.0.2
+        specifier: 'catalog:'
         version: 4.0.2(react@19.3.1)(tailwindcss@4.3.3)
       tailwindcss:
-        specifier: ^4.3.3
+        specifier: 'catalog:'
         version: 4.3.3
       tw-animate-css:
-        specifier: ^1.4.0
+        specifier: 'catalog:'
         version: 1.4.0
       typescript:
-        specifier: ^5.9.3
+        specifier: 'catalog:'
         version: 5.9.3
 
   apps/web:
     dependencies:
       '@bprogress/next':
-        specifier: ^3.2.12
+        specifier: 'catalog:'
         version: 3.2.12(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hookform/resolvers':
-        specifier: ^5.9.1
+        specifier: 'catalog:'
         version: 5.9.1(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.86.0(react@19.3.1))(typanion@3.14.0)(zod@4.3.6)
       '@mdx-js/loader':
-        specifier: ^3.1.1
+        specifier: 'catalog:'
         version: 3.1.1(webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43)))
       '@mdx-js/mdx':
-        specifier: ^3.1.1
+        specifier: 'catalog:'
         version: 3.1.1
       '@next/mdx':
-        specifier: ^16.4.6
+        specifier: 'catalog:'
         version: 16.4.6(@mdx-js/loader@3.1.1(webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43))))(@mdx-js/react@3.1.0(@types/react@19.3.0)(react@19.3.1))
       '@radix-ui/react-visually-hidden':
-        specifier: ^1.2.11
+        specifier: 'catalog:'
         version: 1.2.11(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@repo/forms':
         specifier: workspace:*
@@ -426,6 +675,9 @@ importers:
       '@repo/markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
+      '@repo/next-config':
+        specifier: workspace:*
+        version: link:../../packages/next-config
       '@repo/previewer':
         specifier: workspace:*
         version: link:../../packages/previewer
@@ -439,188 +691,188 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@sentry/nextjs':
-        specifier: ^10.77.1
+        specifier: 'catalog:'
         version: 10.77.1(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.9.1))(next@16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)(webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43)))
       '@shikijs/themes':
-        specifier: ^3.23.0
+        specifier: 'catalog:'
         version: 3.23.0
       '@sinytra/wiki-wasm':
-        specifier: ^0.1.149
+        specifier: 'catalog:'
         version: 0.1.149(@sinytra/wiki-api-types@0.1.28)
       '@south-paw/typeface-minecraft':
-        specifier: ^1.0.0
+        specifier: 'catalog:'
         version: 1.0.0
       '@types/mdx':
-        specifier: ^2.0.14
+        specifier: 'catalog:'
         version: 2.0.14
       class-variance-authority:
-        specifier: ^0.7.1
+        specifier: 'catalog:'
         version: 0.7.1
       clsx:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       codehike:
-        specifier: ^1.1.0
+        specifier: 'catalog:'
         version: 1.1.0
       country-flag-icons:
-        specifier: ^1.6.20
+        specifier: 'catalog:'
         version: 1.6.20
       date-fns:
-        specifier: ^3.6.0
+        specifier: 'catalog:'
         version: 3.6.0
       directory-tree:
-        specifier: ^3.6.0
+        specifier: 'catalog:'
         version: 3.6.0
       github-slugger:
-        specifier: ^2.0.0
+        specifier: 'catalog:'
         version: 2.0.0
       hast-util-heading-rank:
-        specifier: ^3.0.0
+        specifier: 'catalog:'
         version: 3.0.0
       hast-util-sanitize:
-        specifier: ^5.0.2
+        specifier: 'catalog:'
         version: 5.0.2
       import-in-the-middle:
-        specifier: ^1.15.0
+        specifier: 'catalog:'
         version: 1.15.0
       js-cookie:
-        specifier: ^3.0.8
+        specifier: 'catalog:'
         version: 3.0.8
       katex:
-        specifier: ^0.19.1
+        specifier: 'catalog:'
         version: 0.19.1
       lucide-react:
-        specifier: ^1.33.0
+        specifier: 'catalog:'
         version: 1.33.0(react@19.3.1)
       mdast-util-to-string:
-        specifier: ^4.0.0
+        specifier: 'catalog:'
         version: 4.0.0
       mdx-bundler:
-        specifier: ^10.1.1
+        specifier: 'catalog:'
         version: 10.1.1(esbuild@0.25.8)
       micromark-factory-space:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       micromark-util-character:
-        specifier: ^2.1.1
+        specifier: 'catalog:'
         version: 2.1.1
       micromark-util-classify-character:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       micromark-util-decode-string:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       micromark-util-normalize-identifier:
-        specifier: ^2.0.1
+        specifier: 'catalog:'
         version: 2.0.1
       next:
-        specifier: 16.4.6
+        specifier: 'catalog:'
         version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
       next-intl:
-        specifier: ^4.13.7
+        specifier: 'catalog:'
         version: 4.13.7(@swc/helpers@0.5.23)(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)(typescript@5.9.3)
       nuqs:
-        specifier: ^2.10.0
+        specifier: 'catalog:'
         version: 2.10.0(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)
       posthog-js:
-        specifier: ^1.418.10
+        specifier: 'catalog:'
         version: 1.418.10
       react:
-        specifier: 19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: 19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       react-error-boundary:
-        specifier: ^4.1.2
+        specifier: 'catalog:'
         version: 4.1.2(react@19.3.1)
       react-hook-form:
-        specifier: ^7.86.0
+        specifier: 'catalog:'
         version: 7.86.0(react@19.3.1)
       react-paginate:
-        specifier: ^8.3.0
+        specifier: 'catalog:'
         version: 8.3.0(react@19.3.1)
       react-transition-group:
-        specifier: ^4.4.5
+        specifier: 'catalog:'
         version: 4.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       recma-codehike:
-        specifier: ^0.0.1
+        specifier: 'catalog:'
         version: 0.0.1
       rehype-raw:
-        specifier: ^7.0.0
+        specifier: 'catalog:'
         version: 7.0.0
       rehype-sanitize:
-        specifier: ^6.0.0
+        specifier: 'catalog:'
         version: 6.0.0
       rehype-slug:
-        specifier: ^6.0.0
+        specifier: 'catalog:'
         version: 6.0.0
       rehype-stringify:
-        specifier: ^10.0.1
+        specifier: 'catalog:'
         version: 10.0.1
       remark:
-        specifier: ^15.0.1
+        specifier: 'catalog:'
         version: 15.0.1
       remark-codehike:
-        specifier: ^0.0.1
+        specifier: 'catalog:'
         version: 0.0.1
       remark-gfm:
-        specifier: ^4.0.1
+        specifier: 'catalog:'
         version: 4.0.1
       remark-parse:
-        specifier: ^11.0.0
+        specifier: 'catalog:'
         version: 11.0.0
       remark-rehype:
-        specifier: ^11.1.2
+        specifier: 'catalog:'
         version: 11.1.2
       require-in-the-middle:
-        specifier: ^7.5.2
+        specifier: 'catalog:'
         version: 7.5.2
       sharp:
-        specifier: ^0.35.5
+        specifier: 'catalog:'
         version: 0.35.5(@types/node@20.19.43)
       shiki:
-        specifier: ^1.29.2
+        specifier: 'catalog:'
         version: 1.29.2
       sonner:
-        specifier: ^2.0.8
+        specifier: 'catalog:'
         version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       spdx-license-list:
-        specifier: ^6.12.0
+        specifier: 'catalog:'
         version: 6.12.0
       tailwind-merge:
-        specifier: ^2.6.1
+        specifier: 'catalog:'
         version: 2.6.1
       turbo:
-        specifier: ^2.10.11
+        specifier: 'catalog:'
         version: 2.10.11
       unified:
-        specifier: ^11.0.5
+        specifier: 'catalog:'
         version: 11.0.5
       unist-util-visit:
-        specifier: ^5.1.0
+        specifier: 'catalog:'
         version: 5.1.0
       use-debounce:
-        specifier: ^10.1.1
+        specifier: 'catalog:'
         version: 10.1.1(react@19.3.1)
       vfile:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
       vfile-matter:
-        specifier: ^5.0.1
+        specifier: 'catalog:'
         version: 5.0.1
       vfile-message:
-        specifier: ^4.0.3
+        specifier: 'catalog:'
         version: 4.0.3
       zod:
-        specifier: ~4.3.6
+        specifier: 'catalog:'
         version: 4.3.6
     devDependencies:
       '@eslint/eslintrc':
-        specifier: ^3.3.6
+        specifier: 'catalog:'
         version: 3.3.6
       '@eslint/js':
-        specifier: ^9.39.5
+        specifier: 'catalog:'
         version: 9.39.5
       '@repo/eslint-config':
         specifier: workspace:*
@@ -629,22 +881,22 @@ importers:
         specifier: workspace:*
         version: link:../../packages/base/typescript-config
       '@shikijs/rehype':
-        specifier: ^1.29.2
+        specifier: 'catalog:'
         version: 1.29.2
       '@sinytra/wiki-api-types':
-        specifier: ^0.1.28
+        specifier: 'catalog:'
         version: 0.1.28
       '@tailwindcss/postcss':
-        specifier: ^4.3.3
+        specifier: 'catalog:'
         version: 4.3.3
       '@tailwindcss/typography':
-        specifier: ^0.5.20
+        specifier: 'catalog:'
         version: 0.5.20(tailwindcss@4.3.3)
       '@types/js-cookie':
-        specifier: ^3.0.6
+        specifier: 'catalog:'
         version: 3.0.6
       '@types/node':
-        specifier: ^20.19.43
+        specifier: 'catalog:'
         version: 20.19.43
       '@types/react':
         specifier: 19.3.0
@@ -653,34 +905,34 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@types/react-transition-group':
-        specifier: ^4.4.12
+        specifier: 'catalog:'
         version: 4.4.12(@types/react@19.3.0)
       '@typescript-eslint/parser':
-        specifier: ^8.67.0
+        specifier: 'catalog:'
         version: 8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint:
-        specifier: ^9.39.5
+        specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)
       eslint-config-next:
-        specifier: 16.4.6
+        specifier: 'catalog:'
         version: 16.4.6(@typescript-eslint/parser@8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint-plugin-better-tailwindcss:
-        specifier: ^3.8.0
+        specifier: 'catalog:'
         version: 3.8.0(eslint@9.39.5(jiti@2.7.0))(tailwindcss@4.3.3)
       postcss:
-        specifier: ^8.5.26
+        specifier: 'catalog:'
         version: 8.5.26
       tailwind-scrollbar:
-        specifier: ^4.0.2
+        specifier: 'catalog:'
         version: 4.0.2(react@19.3.1)(tailwindcss@4.3.3)
       tailwindcss:
-        specifier: ^4.3.3
+        specifier: 'catalog:'
         version: 4.3.3
       tw-animate-css:
-        specifier: ^1.4.0
+        specifier: 'catalog:'
         version: 1.4.0
       typescript:
-        specifier: ^5.9.3
+        specifier: 'catalog:'
         version: 5.9.3
 
   packages/base/eslint-config:
@@ -750,6 +1002,9 @@ importers:
       react-hook-form:
         specifier: ^7.86.0
         version: 7.86.0(react@19.3.1)
+      sonner:
+        specifier: ^2.0.8
+        version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       zod:
         specifier: ~4.3.6
         version: 4.3.6
@@ -903,6 +1158,31 @@ importers:
         specifier: ^2.0.2
         version: 2.0.2
 
+  packages/next-config:
+    dependencies:
+      '@next/mdx':
+        specifier: ^16.4.6
+        version: 16.4.6(@mdx-js/loader@3.1.1(webpack@5.112.2))(@mdx-js/react@3.1.0(@types/react@19.3.0)(react@19.3.1))
+      codehike:
+        specifier: ^1.1.0
+        version: 1.1.0
+      next:
+        specifier: ^16.4.6
+        version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../base/eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../base/typescript-config
+      eslint:
+        specifier: ^9.39.5
+        version: 9.39.5(jiti@2.7.0)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/previewer:
     dependencies:
       '@repo/shared':
@@ -911,9 +1191,6 @@ importers:
       '@sinytra/wiki-wasm':
         specifier: ^0.1.149
         version: 0.1.149(@sinytra/wiki-api-types@0.1.28)
-      lodash:
-        specifier: ^4.18.1
-        version: 4.18.1
       next:
         specifier: ^16.4.6
         version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
@@ -927,9 +1204,6 @@ importers:
       '@sinytra/wiki-api-types':
         specifier: ^0.1.28
         version: 0.1.28
-      '@types/lodash':
-        specifier: ^4.17.25
-        version: 4.17.25
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
@@ -991,6 +1265,9 @@ importers:
       next:
         specifier: ^16.4.6
         version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
+      next-intl:
+        specifier: ^4.13.7
+        version: 4.13.7(@swc/helpers@0.5.23)(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)(typescript@5.9.3)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -3121,6 +3398,7 @@ packages:
   '@sentry/cli@2.58.6':
     resolution: {integrity: sha512-baBcNPLLfUi9WuL+Tpri9BFaAdvugZIKelC5X0tt0Zdy+K0K+PCVSrnNmwMWU/HyaF/SEv6b6UHnXIdqanBlcg==}
     engines: {node: '>= 10'}
+    deprecated: Use the sentry package instead.
     hasBin: true
 
   '@sentry/conventions@0.16.0':
@@ -3621,9 +3899,6 @@ packages:
 
   '@types/katex@0.16.8':
     resolution: {integrity: sha512-trgaNyfU+Xh2Tc+ABIb44a5AYUpicB3uwirOioeOkNPPbmgRNtcWyDeeFRzjPZENO9Vq8gvVqfhaaXWLlevVwg==}
-
-  '@types/lodash@4.17.25':
-    resolution: {integrity: sha512-+K1NIO8I+F9/wNulfVvu23QYd0Pe9/OCqRrim4NoYIf1VoEDL90Ve4ClzpyqBLc7NpGGWRvYNCKZ1BE/Jpf8dQ==}
 
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
@@ -4982,6 +5257,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globals@14.0.0:
     resolution: {integrity: sha512-oahGvuMGQlPw/ivIYBjVSrWAfWLBeku5tpPE2fOPLi+WHffIWbuh2tCjhyQhTBPMf5E9jDEH4FOmTYgYwbKwtQ==}
@@ -5496,9 +5772,6 @@ packages:
 
   lodash.merge@4.6.2:
     resolution: {integrity: sha512-0KpjqXRVvrYyCsX1swR/XTK0va6VQkQM6MNo7PqW77ByjAhoARA8EfrP1N4+KlKj8YS0ZUCtRT/YUuhyYDujIQ==}
-
-  lodash@4.18.1:
-    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   loglevel@1.9.2:
     resolution: {integrity: sha512-HgMmCqIJSAKqo68l0rS2AanEWfkxaZ5wNiEFb5ggm08lDs9Xl2KxBlX3PTcaD2chBM1gXAYf491/M2Rv8Jwayg==}
@@ -6896,6 +7169,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   twoslash-protocol@0.3.9:
     resolution: {integrity: sha512-9/iwp+CXOnjFMPQuPL5PkuRbZnDoNpBvtJCLs9t8kDYkL3YHujbvnHfZA1i5fApDftVEdBw+T/4F+dH5kIzpYQ==}
@@ -7756,6 +8030,16 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@mdx-js/loader@3.1.1(webpack@5.112.2)':
+    dependencies:
+      '@mdx-js/mdx': 3.1.1
+      source-map: 0.7.6
+    optionalDependencies:
+      webpack: 5.112.2
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
+
   '@mdx-js/mdx@3.1.1':
     dependencies:
       '@types/estree': 1.0.9
@@ -7884,6 +8168,13 @@ snapshots:
       source-map: 0.7.6
     optionalDependencies:
       '@mdx-js/loader': 3.1.1(webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43)))
+      '@mdx-js/react': 3.1.0(@types/react@19.3.0)(react@19.3.1)
+
+  '@next/mdx@16.4.6(@mdx-js/loader@3.1.1(webpack@5.112.2))(@mdx-js/react@3.1.0(@types/react@19.3.0)(react@19.3.1))':
+    dependencies:
+      source-map: 0.7.6
+    optionalDependencies:
+      '@mdx-js/loader': 3.1.1(webpack@5.112.2)
       '@mdx-js/react': 3.1.0(@types/react@19.3.0)(react@19.3.1)
 
   '@next/swc-darwin-arm64@16.4.6':
@@ -9527,8 +9818,6 @@ snapshots:
   '@types/json5@0.0.29': {}
 
   '@types/katex@0.16.8': {}
-
-  '@types/lodash@4.17.25': {}
 
   '@types/mdast@4.0.4':
     dependencies:
@@ -11706,8 +11995,6 @@ snapshots:
 
   lodash.merge@4.6.2: {}
 
-  lodash@4.18.1: {}
-
   loglevel@1.9.2: {}
 
   longest-streak@3.1.0: {}
@@ -12300,6 +12587,15 @@ snapshots:
       esbuild: 0.25.8
       postcss: 8.5.26
       sharp: 0.35.5(@types/node@20.19.43)
+
+  minimizer-webpack-plugin@5.13.1(webpack@5.112.2):
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      jest-worker: 27.5.1
+      schema-utils: 4.8.1(webpack@5.112.2)
+      terser: 5.51.2
+      webpack: 5.112.2
+    optional: true
 
   minipass@7.1.3: {}
 
@@ -13266,6 +13562,16 @@ snapshots:
     optionalDependencies:
       webpack: 5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43))
 
+  schema-utils@4.8.1(webpack@5.112.2):
+    dependencies:
+      '@types/json-schema': 7.0.15
+      ajv: 8.20.0
+      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-keywords: 5.1.0(ajv@8.20.0)
+    optionalDependencies:
+      webpack: 5.112.2
+    optional: true
+
   scroll-into-view-if-needed@3.1.0:
     dependencies:
       compute-scroll-into-view: 3.1.1
@@ -13911,6 +14217,44 @@ snapshots:
   webidl-conversions@3.0.1: {}
 
   webpack-sources@3.6.0: {}
+
+  webpack@5.112.2:
+    dependencies:
+      '@types/estree': 1.0.9
+      '@types/json-schema': 7.0.15
+      '@webassemblyjs/ast': 1.14.1
+      '@webassemblyjs/wasm-edit': 1.14.1
+      '@webassemblyjs/wasm-parser': 1.14.1
+      browserslist: 4.29.5
+      chrome-trace-event: 1.0.4
+      enhanced-resolve: 5.26.0
+      es-module-lexer: 2.3.2
+      events: 3.3.0
+      graceful-fs: 4.2.11
+      mime-db: 1.54.0
+      minimizer-webpack-plugin: 5.13.1(webpack@5.112.2)
+      schema-utils: 4.8.1(webpack@5.112.2)
+      tapable: 2.3.3
+      watchpack: 2.6.3
+      webpack-sources: 3.6.0
+    transitivePeerDependencies:
+      - '@minify-html/node'
+      - '@napi-rs/image'
+      - '@swc/core'
+      - '@swc/css'
+      - '@swc/html'
+      - clean-css
+      - cssnano
+      - csso
+      - esbuild
+      - html-minifier-terser
+      - imagemin
+      - lightningcss
+      - postcss
+      - sharp
+      - svgo
+      - uglify-js
+    optional: true
 
   webpack@5.112.2(esbuild@0.25.8)(postcss@8.5.26)(sharp@0.35.5(@types/node@20.19.43)):
     dependencies:

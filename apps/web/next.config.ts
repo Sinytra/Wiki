@@ -1,15 +1,15 @@
 import { withSentryConfig } from '@sentry/nextjs/config';
-import createMDX from '@next/mdx';
 import createNextIntlPlugin from 'next-intl/plugin';
-import { type CodeHikeConfig } from 'codehike/mdx';
 import type { NextConfig } from 'next';
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
+import { baseNextConfig, legacyRedirects, withMdxConfig } from '@repo/next-config';
 
 const withNextIntl = createNextIntlPlugin('./src/components/i18n/request.tsx');
 
 const PREVIEWER_STUB_ALIAS = { '@repo/previewer': '@repo/previewer/stub' };
 
 const createNextConfig = (phase: string): NextConfig => ({
+  ...baseNextConfig,
   ...(phase !== PHASE_DEVELOPMENT_SERVER && {
     turbopack: {
       resolveAlias: PREVIEWER_STUB_ALIAS
@@ -19,9 +19,8 @@ const createNextConfig = (phase: string): NextConfig => ({
       return config;
     }
   }),
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
-  images: {
-    remotePatterns: [{ hostname: 'media.forgecdn.net' }, { hostname: 'cdn.modrinth.com' }]
+  typescript: {
+    tsconfigPath: phase === PHASE_DEVELOPMENT_SERVER ? 'tsconfig.dev.json' : 'tsconfig.json'
   },
   async rewrites() {
     return {
@@ -51,59 +50,22 @@ const createNextConfig = (phase: string): NextConfig => ({
         destination: '/blog/:path',
         permanent: true
       },
-      {
-        source: '/:lang/mod/:project',
-        destination: '/:lang/project/:project/latest',
-        permanent: true
-      },
-      {
-        source: '/:lang/project/:project',
-        destination: '/:lang/project/:project/latest',
-        permanent: true
-      },
-      {
-        source: '/:lang/mod/:project/docs/:path*',
-        destination: '/:lang/project/:project/latest/docs/:path*',
-        permanent: true
-      },
-      {
-        source: '/:lang/project/:project/docs/:path*',
-        destination: '/:lang/project/:project/latest/docs/:path*',
-        permanent: true
-      },
+      ...legacyRedirects,
       ...JSON.parse(process.env.REDIRECTS || '[]')
     ];
   },
-  transpilePackages: ['@repo/ui', '@repo/service', '@sinytra/wiki-api-types'],
-  serverExternalPackages: ['@sinytra/wiki-wasm'],
   outputFileTracingIncludes: {
     '/\\[locale\\]': ['../../blogs/*.mdx'],
     '/blog': ['../../blogs/*.mdx'],
     '/blog/\\[slug\\]': ['../../blogs/*.mdx']
   },
-  experimental: {
-    optimizePackageImports: ['shiki', 'date-fns', 'country-flag-icons', 'codehike', 'lucide-react']
-  },
-  assetPrefix: process.env.STATIC_ASSETS_URL,
-  agentRules: false
-});
-
-const chConfig: CodeHikeConfig = {
-  components: { code: 'CodeHikeCode' }
-};
-
-const withMDX = createMDX({
-  options: {
-    remarkPlugins: [['remark-gfm'], ['remark-codehike', chConfig]],
-    rehypePlugins: [['rehype-slug']],
-    recmaPlugins: [['recma-codehike', chConfig]]
-  }
+  assetPrefix: process.env.STATIC_ASSETS_URL
 });
 
 export default function nextConfig(phase: string) {
-  return withSentryConfig(withNextIntl(withMDX(createNextConfig(phase))), {
+  return withSentryConfig(withNextIntl(withMdxConfig(createNextConfig(phase))), {
     silent: !process.env.CI,
-    widenClientFileUpload: true,
+    widenClientFileUpload: !!process.env.SENTRY_AUTH_TOKEN,
     telemetry: false,
     applicationKey: 'moddedwiki',
     bundleSizeOptimizations: {

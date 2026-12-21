@@ -17,8 +17,12 @@ import {
   TreeResponse
 } from '@sinytra/wiki-api-types';
 import localContent from './localContent';
-import { pick } from 'lodash';
 import { docsIndexSlug, itemAssetLocation, parsePage } from '@sinytra/wiki-wasm';
+
+function pickKeys<T extends Record<string, unknown>>(obj: T, keys: string | string[] | null | undefined): T {
+  const selected = Array.isArray(keys) ? keys : keys ? [keys] : [];
+  return Object.fromEntries(selected.filter((key) => key in obj).map((key) => [key, obj[key]])) as T;
+}
 
 function findDocsFiles(entry: FileTreeEntry): FileTreeEntry[] {
   return entry.type === 'file' ? [entry] : entry.children.flatMap(findDocsFiles);
@@ -172,7 +176,7 @@ async function getProjectContentPage(ref: string, ctx: ProjectContext): Promise<
       if (page) {
         const src = await localDocs.getProjectSource(ctx.id);
         const properties = await localContent.getLocalItemProperties(src!);
-        const filteredProps = pick(properties, page.frontmatter.id);
+        const filteredProps = pickKeys(properties, page.frontmatter.id);
 
         if (src) {
           page.frontmatter.infobox = await localContent.constructInfobox(src, page.frontmatter, ctx);

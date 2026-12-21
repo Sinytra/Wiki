@@ -12,14 +12,12 @@
   "dependencies": {
     "@repo/shared": "workspace:*",
     "@sinytra/wiki-wasm": "^0.1.149",
-    "lodash": "^4.18.1",
     "next": "^16.4.6"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@sinytra/wiki-api-types": "^0.1.28",
-    "@types/lodash": "^4.17.25",
     "@types/node": "^20.19.43",
     "eslint": "^9.39.5"
   }

@@ -43,6 +43,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@repo/ui', '@repo/service'],
   serverExternalPackages: ['@sinytra/wiki-wasm'],
   experimental: {
+    globalNotFound: true,
     optimizePackageImports: ['shiki']
   },
   assetPrefix: process.env.STATIC_ASSETS_URL,
