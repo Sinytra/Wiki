@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "主页占位符",
-    "subtitle": "由于API限制，本地环境中暂时无法获取 CurseForge 项目的元数据。",
-    "replace": "别担心！我们将会在文档部署后将该占位符替换为项目真正的描述信息。"
-  },
   "DocsSearchBar": {
     "placeholder": "搜索维基内容…",
     "no_results": "未找到结果！",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "嵌入式视频暂不可用",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

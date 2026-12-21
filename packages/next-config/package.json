@@ -9,7 +9,7 @@
   "dependencies": {
     "@next/mdx": "^16.4.6",
     "codehike": "^1.1.0",
-    "next": "^16.4.6"
+    "next": "catalog:"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

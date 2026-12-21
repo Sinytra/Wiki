@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "Platzhalter für Homepage",
-    "subtitle": "Aufgrund von API-Beschränkungen sind Projektmetadaten für CurseForge-Projekte in lokalen Umgebungen nicht verfügbar.",
-    "replace": "Keine Sorge! Wir ersetzen diesen Platzhalter durch die tatsächliche Projektbeschreibung, sobald das Projekt auf der Live-Wiki-Website veröffentlicht wird."
-  },
   "DocsSearchBar": {
     "placeholder": "Wiki-Inhalte durchsuchen...",
     "no_results": "Keine Ergebnisse gefunden!",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Einreichen",
     "success": "Cache-Tag erfolgreich ungültig gemacht"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Videoeinbettung nicht verfügbar",
-    "description": "Für das Abspielen eingebetteter Videos ist die Zustimmung zu Cookies erforderlich.",
-    "accept": "YouTube-Einbettungen erlauben",
-    "watch": "Auf YouTube ansehen"
   },
   "ManageCookiesButton": {
     "text": "Cookie-Einstellungen verwalten"

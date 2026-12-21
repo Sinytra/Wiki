@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "Заполнитель главной страницы",
-    "subtitle": "Из-за ограничений API метаданные проекта недоступны для проектов CurseForge в локальной среде.",
-    "replace": "Не переживайте! Мы заменим этот заполнитель на реальное описание проекта после публикации на сайте вики."
-  },
   "DocsSearchBar": {
     "placeholder": "Искать по содержимому вики…",
     "no_results": "Ничего не нашлось!",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Video embed unavailable",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

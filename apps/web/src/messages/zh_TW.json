@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "首頁預留位置",
-    "subtitle": "由於 API 限制，在本機環境中無法取得 CurseForge 專案的中繼資料。",
-    "replace": "別擔心！部署到線上 Wiki 網站後，我們會將這個預留位置替換為專案的實際描述。"
-  },
   "DocsSearchBar": {
     "placeholder": "搜尋 Wiki 內容...",
     "no_results": "找不到結果！",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Video embed unavailable",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

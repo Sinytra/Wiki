@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "Заповнювач головної сторінки",
-    "subtitle": "Через обмеження API метадані проєктів CurseForge недоступні в локальних середовищах.",
-    "replace": "Не хвилюйтеся! Ми замінимо цей заповнювач на реальний опис проєкту після публікації на сайті вікі."
-  },
   "DocsSearchBar": {
     "placeholder": "Шукати вміст вікі...",
     "no_results": "Результатів не знайдено!",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Video embed unavailable",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

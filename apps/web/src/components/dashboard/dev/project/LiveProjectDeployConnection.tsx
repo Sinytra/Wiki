@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useContext, useEffect, useRef } from 'react';
+import { startTransition, useContext, useEffect } from 'react';
 import { LocaleLink, useRouter } from '@repo/shared/navigation';
 import { toast } from 'sonner';
 import { Button } from '@repo/ui/components/button';
@@ -14,7 +14,6 @@ interface Props {
 }
 
 export default function LiveProjectDeployConnection({ id }: Props) {
-  const initialized = useRef(false);
   const router = useRouter();
   const { setConnected } = useContext(DevProjectSidebarContext)!;
   const t = useTranslations('LiveProjectDeployConnection');
@@ -72,8 +71,6 @@ export default function LiveProjectDeployConnection({ id }: Props) {
         console.error('Error receiving SSE message', e);
       }
     });
-
-    initialized.current = true;
 
     return () => {
       resolver = null;

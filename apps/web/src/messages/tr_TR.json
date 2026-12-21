@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "Ana sayfa yer tutucusu",
-    "subtitle": "API kısıtlamaları nedeniyle yerel ortamlardaki CurseForge projeleri için proje metadata'ları mevcut değildir.",
-    "replace": "Merak etme! Bu yer tutucuyu, canlıvwiki web sitesinde dağıtıldığında projenin gerçek açıklamasıyla değiştireceğiz."
-  },
   "DocsSearchBar": {
     "placeholder": "Viki içeriği ara...",
     "no_results": "Sonuç bulunamadı!",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Video embed unavailable",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

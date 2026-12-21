@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "Pemegang tempat laman utama",
-    "subtitle": "Disebabkan oleh sekatan API, metadata projek tidak tersedia untuk projek CurseForge dalam persekitaran tempatan.",
-    "replace": "Jangan risau! Kami akan menggantikan ruang letak ini dengan penerangan sebenar projek sebaik sahaja digunakan di tapak web wiki langsung."
-  },
   "DocsSearchBar": {
     "placeholder": "Cari kandungan wiki...",
     "no_results": "Tiada hasil carian ditemui!",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Serah",
     "success": "Tag cache berjaya dibatalkan"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Benaman video tidak tersedia",
-    "description": "Persetujuan kuki diperlukan untuk memainkan video terbenam.",
-    "accept": "Benarkan pembenaman YouTube",
-    "watch": "Tonton di Youtube"
   },
   "ManageCookiesButton": {
     "text": "Urus pilihan kuki"

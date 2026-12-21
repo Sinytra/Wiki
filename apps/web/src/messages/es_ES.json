@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "Homepage placeholder",
-    "subtitle": "Due to API restrictions, project metadata is not available for CurseForge projects in local environments.",
-    "replace": "Don't worry! We'll replace this placeholder with the project's actual description once deployed on the live wiki website."
-  },
   "DocsSearchBar": {
     "placeholder": "Buscar contenido de la wiki...",
     "no_results": "¡No se encontraron resultados!",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Video embed unavailable",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

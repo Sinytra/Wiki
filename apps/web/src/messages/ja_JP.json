@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "ホームページのプレースホルダー",
-    "subtitle": "API の制限により、ローカル環境の CursForge プロジェクトではプロジェクトのメタデータを使用できません。",
-    "replace": "ご安心ください。このプレースホルダーは、ライブウィキウェブサイトにデプロイされた後、プロジェクトの実際の説明に置き換えられます。"
-  },
   "DocsSearchBar": {
     "placeholder": "Wikiのコンテンツを検索…",
     "no_results": "何も見つかりませんでした！",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Video embed unavailable",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

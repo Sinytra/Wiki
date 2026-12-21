@@ -445,11 +445,6 @@
   "ProjectContentPage": {
     "title": "Content"
   },
-  "DocsHomepagePlaceholder": {
-    "title": "홈페이지 힌트",
-    "subtitle": "API제한에 의해, 프로젝트 메타데이터는 로컬 CurseForge프로젝트에서 사용할 수 없습니다.",
-    "replace": "걱정하지 마세요! 라이브 위키 웹사이트에 배포되면 실제 설명이 보일 거예요."
-  },
   "DocsSearchBar": {
     "placeholder": "위키 콘텐츠 검색하기...",
     "no_results": "검색 결과가 없습니다!",
@@ -1061,12 +1056,6 @@
     },
     "submit": "Submit",
     "success": "Cache tag invalidated successfully"
-  },
-  "VideoEmbedPlaceholder": {
-    "title": "Video embed unavailable",
-    "description": "Cookie consent is required to play embedded videos.",
-    "accept": "Allow YouTube embeds",
-    "watch": "Watch on Youtube"
   },
   "ManageCookiesButton": {
     "text": "Manage cookie preferences"

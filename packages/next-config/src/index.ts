@@ -50,11 +50,12 @@ export const baseNextConfig = {
 } satisfies NextConfig;
 
 export function withMdxConfig(config: NextConfig): NextConfig {
-  return createMDX({
+  const withMDX = createMDX({
     options: {
       remarkPlugins: [['remark-gfm'], ['remark-codehike', chConfig]],
       rehypePlugins: [['rehype-slug']],
       recmaPlugins: [['recma-codehike', chConfig]]
     }
-  })(config);
+  }) as (config: NextConfig) => NextConfig;
+  return withMDX(config);
 }
