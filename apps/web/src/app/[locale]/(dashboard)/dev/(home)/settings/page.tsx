@@ -24,6 +24,7 @@ import { authApi } from '@repo/service/server';
 import { UserProfile } from '@sinytra/wiki-api-types';
 import AdminBadge from '@repo/ui/components/badge/AdminBadge';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
+import ImageWithFallback from '@/components/util/ImageWithFallback';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,7 +35,7 @@ function UserProfileInfo({ user }: { user: UserProfile }) {
   return (
     <div className="flex w-full flex-row gap-4 rounded-sm border border-tertiary bg-primary-alt p-4">
       <div>
-        <img src={user.avatar_url ?? undefined} width={84} height={84} className="rounded-sm" alt="avatar" />
+        <ImageWithFallback src={user.avatar_url} width={84} height={84} className="rounded-sm" alt="avatar" />
       </div>
 
       <div className="flex w-full flex-col">
@@ -52,7 +53,15 @@ function UserProfileInfo({ user }: { user: UserProfile }) {
   );
 }
 
-function UserSettingsCategory({ title, className, children }: { title: string; className?: string; children?: ReactNode }) {
+function UserSettingsCategory({
+  title,
+  className,
+  children
+}: {
+  title: string;
+  className?: string;
+  children?: ReactNode;
+}) {
   return (
     <div className={cn('flex flex-col gap-4', className)}>
       <div className="text-lg text-primary-alt">{title}</div>
@@ -108,7 +117,6 @@ function UserSettings({ user }: { user: UserProfile }) {
 }
 
 export default async function DevSettingsPage() {
-
   const profile = handleApiCall(await authApi.getUserProfile());
   const t = await getTranslations('UserSettings');
 

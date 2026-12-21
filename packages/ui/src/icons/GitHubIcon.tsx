@@ -1,4 +1,12 @@
-export default function GitHubIcon({ width, height, className }: { width?: any; height?: any; className?: string }) {
+export default function GitHubIcon({
+  width,
+  height,
+  className
+}: {
+  width?: number | string;
+  height?: number | string;
+  className?: string;
+}) {
   return (
     <svg
       role="img"

@@ -16,7 +16,7 @@ import { matter } from 'vfile-matter';
 import { compile, run } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
 import { formatMarkdownError, MarkdownError } from './exception';
-import { DocsEntryMetadata } from './metadata';
+import { DocsEntryMetadata, RawFrontmatter } from './metadata';
 import { rehypeSanitizeTree, TreeSanitizerOptions } from './plugins/sanitize/treeSanitizer';
 import { rehypeSafeMarkdownAttributes } from './plugins/sanitize/esSanitizer';
 import { rehypeSanitizeStyles } from './plugins/sanitize/styleSanitizer';
@@ -34,7 +34,7 @@ import { describeMarkdown, remarkDescribeMarkdown } from './describe';
 import lucide from './lucide';
 
 export interface DocumentationMarkdown {
-  content: ReactElement<any>;
+  content: ReactElement;
   metadata: DocsEntryMetadata;
   description?: string;
 }
@@ -44,7 +44,7 @@ export interface StringDocumentationMarkdown {
   metadata: DocsEntryMetadata;
 }
 
-export type ComponentPatcher = (components: Record<string, any>) => Record<string, any>;
+export type ComponentPatcher = (components: Record<string, unknown>) => Record<string, unknown>;
 
 async function renderCommonMarkdown(content: string): Promise<StringDocumentationMarkdown> {
   const file = await unified()
@@ -67,12 +67,12 @@ async function renderCommonMarkdown(content: string): Promise<StringDocumentatio
 
 async function renderDocumentationMarkdown(
   source: string,
-  includeComponents: Record<string, any>,
+  includeComponents: Record<string, unknown>,
   inline: boolean,
   patcher?: ComponentPatcher
 ): Promise<DocumentationMarkdown> {
   const icons = await lucide.collectIcons(source);
-  let components: Record<string, any> = {
+  let components: Record<string, unknown> = {
     ...icons,
     ...includeComponents
   };
@@ -127,18 +127,19 @@ async function renderDocumentationMarkdown(
       ...runtime,
       baseUrl: import.meta.url
     });
+    const renderContent = MDXContent as (props: { components: Record<string, unknown> }) => ReactElement;
 
     return {
-      content: MDXContent({ components }),
+      content: renderContent({ components }),
       metadata,
       description
     };
-  } catch (error: any) {
+  } catch (error) {
     throw new MarkdownError('MDX compilation failed', formatMarkdownError(error));
   }
 }
 
-function readFrontmatter(source: string): any {
+function readFrontmatter(source: string): RawFrontmatter {
   const vfile = new VFile(source);
   matter(vfile, { strip: true });
   return vfile.data.matter ?? {};

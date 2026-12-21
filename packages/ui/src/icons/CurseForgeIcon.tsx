@@ -3,8 +3,8 @@ export default function CurseForgeIcon({
   height,
   className
 }: {
-  width?: any;
-  height?: any;
+  width?: number | string;
+  height?: number | string;
   className?: string;
 }) {
   return (

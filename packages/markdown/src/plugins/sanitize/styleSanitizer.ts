@@ -28,9 +28,12 @@ export function rehypeSanitizeStyles(options: StyleSanitizerOptions = {}) {
       }
     });
 
-    visit(tree, ['mdxJsxFlowElement', 'mdxJsxTextElement'], (node: any) => {
+    visit(tree, ['mdxJsxFlowElement', 'mdxJsxTextElement'], (node) => {
+      if (node.type !== 'mdxJsxFlowElement' && node.type !== 'mdxJsxTextElement') {
+        return;
+      }
       const attributes: MdxJsxAttribute[] = (node.attributes ?? []).filter(
-        (attribute: MdxJsxAttribute) => attribute.type === 'mdxJsxAttribute' && attribute.name === 'style'
+        (attribute): attribute is MdxJsxAttribute => attribute.type === 'mdxJsxAttribute' && attribute.name === 'style'
       );
 
       for (const attribute of attributes) {

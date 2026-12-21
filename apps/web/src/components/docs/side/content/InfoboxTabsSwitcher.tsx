@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cn } from '@repo/ui/lib/utils';
 import { InfoboxTab } from '@sinytra/wiki-api-types';
 import { AssetLocation } from '@repo/shared/assets';
+import AssetDisplay from '@/components/docs/shared/asset/AssetDisplay';
 
 const MAX_TABS_LIST_HEIGHT = 128; // h-32
 
@@ -38,7 +39,7 @@ function TabIcon({ asset }: { asset: AssetLocation | null | undefined }) {
     return null;
   }
 
-  return <img className="mr-1 inline-block" src={asset.src} alt={asset.id} width={24} height={24} />;
+  return <AssetDisplay asset={asset} width={24} height={24} wrapper={{ className: 'mr-1 inline-block' }} />;
 }
 
 export default function InfoboxTabsSwitcher({ tabs, icons, children }: Props) {

@@ -17,7 +17,7 @@ export default function DevDocsVersionSelect({ versions }: { versions: ProjectVe
     parseAsString.withDefault(DEFAULT_DOCS_VERSION).withOptions({ shallow: false })
   );
 
-  const changeVersion = async (id: any) => {
+  const changeVersion = async (id: string) => {
     await setVersion(id);
   };
 

@@ -14,7 +14,7 @@ export interface TableRowData {
 
 export type TableRowLinker<T> = (data: T) => string;
 
-export const ordinalColumn: TableColumn<any> = {
+export const ordinalColumn: TableColumn<unknown> = {
   id: 'select',
   header: 'Num.',
   cell: (_, i) => <div className="text-center">{i + 1}</div>,

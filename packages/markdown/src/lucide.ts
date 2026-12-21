@@ -15,14 +15,14 @@ function findIconNames(source: string): string[] {
   return [...names];
 }
 
-async function collectIcons(source: string): Promise<Record<string, any>> {
+async function collectIcons(source: string): Promise<Record<string, unknown>> {
   const names = findIconNames(source);
   if (names.length === 0) {
     return {};
   }
 
   const lucide = await loadLucide();
-  const icons: Record<string, any> = {};
+  const icons: Record<string, unknown> = {};
   for (const name of names) {
     const icon = (lucide as Record<string, unknown>)[name];
     if (icon != null) {

@@ -67,7 +67,7 @@ function MobileProjectHeader({ id, project }: { id: string; project: PlatformPro
   return (
     <div className="flex flex-row gap-4 sm:hidden">
       <div className="flex size-12 shrink-0 sm:size-24">
-        <img className="rounded-md" src={project.icon_url} alt="Project icon" />
+        <ImageWithFallback className="rounded-md" src={project.icon_url} alt="Project icon" width={48} height={48} />
       </div>
       <div className="flex flex-col">
         <div>

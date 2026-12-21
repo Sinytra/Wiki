@@ -3,7 +3,7 @@ import { promises as fs, readdirSync } from 'fs';
 import { DEFAULT_LOCALE, DOCS_METADATA_FILE_NAME } from '@repo/shared/constants';
 import metadata, { ValidationError } from './localMetadata';
 import { FileTree } from '@repo/shared/types/service';
-import { ProjectPlatforms } from '@repo/shared/types/platform';
+import { ProjectPlatform, ProjectPlatforms } from '@repo/shared/types/platform';
 import localFiles from './localFiles';
 import env from '@repo/shared/env';
 import { buildDocsTree, localizedPath, pagePath, translationsDir, TreeIssue } from '@sinytra/wiki-wasm';
@@ -63,7 +63,7 @@ async function computeLocalDocumentationSources(paths: string): Promise<LocalDoc
           id: data.id,
           modid: data.modid ?? null,
           platforms: {
-            [data.platform as any]: data.slug, // TODO
+            [data.platform as ProjectPlatform]: data.slug, // TODO
             ...data.platforms
           },
           path: root,

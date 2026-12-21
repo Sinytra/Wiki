@@ -6,8 +6,8 @@ export default function CurseForgeColorIcon({
   height,
   className
 }: {
-  width?: any;
-  height?: any;
+  width?: number | string;
+  height?: number | string;
   className?: string;
 }) {
   return <CurseForgeIcon className={cn(className, 'text-brand-curseforge')} width={width} height={height} />;

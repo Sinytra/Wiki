@@ -54,7 +54,7 @@ export default function DataTableClient<T>({ cols, rows, data, versions, expanda
     }));
   };
 
-  const LinkableTableRow = ({ i, ...props }: any) => {
+  const LinkableTableRow = ({ i, ...props }: React.ComponentProps<typeof TableRow> & { i: number }) => {
     if (links && i < links.length) {
       return (
         <TableRow

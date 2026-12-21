@@ -20,7 +20,7 @@ export default function DataTablePagination({ pages, pageRangeDisplayed }: Prope
   const [page, setPage] = useQueryState('page', parseAsInteger.withDefault(1).withOptions({ shallow: false }));
   const transition = usePageDataReloadTransition(true);
 
-  const handlePageClick = async (event: any) => {
+  const handlePageClick = async (event: { selected: number }) => {
     if (event.selected + 1 != page) {
       transition(() => {
         setPage(event.selected + 1);

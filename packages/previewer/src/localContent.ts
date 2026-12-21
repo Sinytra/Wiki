@@ -38,8 +38,9 @@ async function getLocalItemProperties(src: LocalDocumentationSource): Promise<It
     const props = await localFiles.readFileContents(src, propsPath);
     const parsed = JSON.parse(props.content);
     return parsed as ItemProperties;
-  } catch (e: any) {
-    if (e.code != 'ENOENT') {
+  } catch (e) {
+    const code = typeof e === 'object' && e !== null && 'code' in e ? e.code : undefined;
+    if (code !== 'ENOENT') {
       console.error('Error reading item properties file', e);
     }
   }

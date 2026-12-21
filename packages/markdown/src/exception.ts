@@ -10,10 +10,10 @@ export class MarkdownError extends Error {
   }
 }
 
-export function formatMarkdownError(error: any): string {
+export function formatMarkdownError(error: unknown): string {
   if (error instanceof VFileMessage) {
     return error.name + ': ' + error.message;
   }
 
-  return error.toString();
+  return error instanceof Error ? error.toString() : String(error);
 }

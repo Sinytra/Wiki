@@ -10,6 +10,7 @@ import builtinRecipeTypes from '@/lib/project/builtin/builtinRecipeTypes';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import env from '@repo/shared/env';
 import InteractiveComponentPlaceholder from '@/components/docs/InteractiveComponentPlaceholder';
+import AssetDisplay from '@/components/docs/shared/asset/AssetDisplay';
 
 interface Properties {
   recipe: ResolvedGameRecipe;
@@ -61,7 +62,7 @@ async function RecipeBody({
   return (
     <HoverContextProvider>
       <div className="relative shrink-0">
-        <img src={background?.src} alt={background?.id} className="sharpRendering min-w-fit shrink-0" />
+        {background && <AssetDisplay asset={background} className="sharpRendering min-w-fit shrink-0" />}
 
         {...recipe.inputs.map(async (input, i) => {
           const s = slot(input.slot, true);
