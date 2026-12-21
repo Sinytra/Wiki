@@ -1,5 +1,3 @@
-'use client';
-
 import * as React from 'react';
 import ReportPageButton from '@/components/docs/layout/ReportPageButton';
 import EditPageButton from '@/components/docs/layout/EditPageButton';

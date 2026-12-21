@@ -1,5 +1,3 @@
-'use client';
-
 import { LinkIcon } from 'lucide-react';
 import { cn } from '@repo/ui/lib/utils';
 import { ComponentPropsWithoutRef } from 'react';

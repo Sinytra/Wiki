@@ -2,6 +2,7 @@ import { cn } from '@repo/ui/lib/utils';
 import CommunityDocsBadge from '@/components/docs/CommunityDocsBadge';
 import DocsEntryTabs from '@/components/docs/tabs/DocsEntryTabs';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import LocalBadge from '@repo/ui/components/badge/LocalBadge';
 
@@ -30,7 +31,9 @@ export default function DocsContentTitle({ project, children, titleClassName, sh
           {project?.is_community && <CommunityDocsBadge />}
           {showHistory && (
             <ClientLocaleProvider keys={['DocsEntryTabs']}>
-              <DocsEntryTabs />
+              <NuqsAdapter>
+                <DocsEntryTabs />
+              </NuqsAdapter>
             </ClientLocaleProvider>
           )}
         </div>

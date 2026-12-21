@@ -1,5 +1,3 @@
-'use client';
-
 import { ReactNode } from 'react';
 import DocsTOCSidebarBase from '@/components/docs/side/DocsTOCSidebarBase';
 import { FileHeading } from '@repo/markdown';

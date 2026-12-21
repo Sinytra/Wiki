@@ -28,7 +28,7 @@ export default function VideoEmbedPlaceholder({ id, children }: { id: string; ch
 
   return (
     <div className={cn('video-embed relative flex rounded-sm border border-tertiary bg-primary-alt text-center')}>
-      <img src={thumbnailSrc} alt="thumbnail" width={560} />
+      <img src={thumbnailSrc} alt="thumbnail" width={560} loading="lazy" decoding="async" />
 
       <div className={'absolute-center flex h-full w-full flex-col items-center justify-center gap-5 bg-primary/80'}>
         <TvMinimalPlayIcon className="size-12 text-secondary-alt" strokeWidth={1.5} />

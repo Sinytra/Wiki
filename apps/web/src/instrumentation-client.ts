@@ -1,8 +1,13 @@
-import posthog from 'posthog-js';
-import * as Sentry from '@sentry/nextjs';
+import { captureRouterTransitionStart, init, thirdPartyErrorFilterIntegration } from '@sentry/nextjs';
 
-if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
-  posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY, {
+async function initPostHog() {
+  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  if (!key) {
+    return;
+  }
+
+  const { default: posthog } = await import('posthog-js');
+  posthog.init(key, {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
     defaults: '2025-05-24',
     rageclick: false,
@@ -11,12 +16,13 @@ if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
   });
 }
 
-Sentry.init({
+void initPostHog();
+
+init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
   integrations: [
-    Sentry.replayIntegration(),
-    Sentry.thirdPartyErrorFilterIntegration({
+    thirdPartyErrorFilterIntegration({
       filterKeys: ['moddedwiki'],
       behaviour: 'drop-error-if-exclusively-contains-third-party-frames'
     })
@@ -26,10 +32,8 @@ Sentry.init({
   ignoreErrors: [/\bGM[._]\w+/],
 
   tracesSampleRate: 0.1,
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1.0,
 
   debug: false
 });
 
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+export const onRouterTransitionStart = captureRouterTransitionStart;

@@ -1,5 +1,3 @@
-'use client';
-
 import { HelpCircleIcon, HomeIcon, LockKeyholeIcon, PencilRulerIcon, ScrollTextIcon, ShieldIcon } from 'lucide-react';
 import SidebarNavLink from '@/components/navigation/link/SidebarNavLink';
 import CollapsibleDocsTreeBase from '@/components/docs/CollapsibleDocsTreeBase';

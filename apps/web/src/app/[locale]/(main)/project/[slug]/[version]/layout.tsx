@@ -1,4 +1,6 @@
 import { ReactNode } from 'react';
+import 'katex/dist/katex.min.css';
+import '../../../../../styles/katex.css';
 import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
 import DocsLayoutClient from '@/components/docs/layout/DocsLayoutClient';

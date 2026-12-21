@@ -73,7 +73,7 @@ function MobileDocsSubNavProjectTitle({
 }) {
   return (
     <div className="flex flex-col items-center gap-2 overflow-hidden">
-      <img src={platformProject.icon_url} alt="Logo" className="mb-2 size-12 rounded-sm" />
+      <img src={platformProject.icon_url} alt="Logo" className="mb-2 size-12 rounded-sm" loading="lazy" decoding="async" />
       <span className="overflow-hidden text-base font-medium text-ellipsis whitespace-nowrap text-primary">
         {project.name}
       </span>

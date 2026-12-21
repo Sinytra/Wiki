@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import './styles/globals.css';
-import 'katex/dist/katex.min.css';
-import './styles/katex.css';
 import { ReactNode } from 'react';
 import { getProcessURL } from '@/lib/utils';
 import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';

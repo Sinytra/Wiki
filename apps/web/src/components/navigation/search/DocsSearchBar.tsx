@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@repo/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 import { NavLink } from '@/components/navigation/link/NavLink';
-import { wikiSearchClient, WikiSearchResult, WikiSearchResults } from '@repo/service/client';
+import type { WikiSearchResult, WikiSearchResults } from '@repo/service/client';
 import { SearchContext } from '@/components/navigation/search/SearchContext';
 import SearchResultBadge from '@/components/navigation/search/SearchResultBadge';
 import SearchResultTitle from '@/components/navigation/search/SearchResultTitle';
@@ -131,6 +131,7 @@ export default function DocsSearchBar({ locale }: { locale: string }) {
       }
     }, 500);
 
+    const { default: wikiSearchClient } = await import('@repo/service/client/search');
     const res = await wikiSearchClient.searchWiki(query, locale, local && project ? project.id : null);
     setResults(res);
 

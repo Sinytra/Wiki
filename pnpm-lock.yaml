@@ -170,9 +170,6 @@ importers:
       date-fns:
         specifier: ^3.6.0
         version: 3.6.0
-      deepmerge:
-        specifier: ^4.3.1
-        version: 4.3.1
       directory-tree:
         specifier: ^3.6.0
         version: 3.6.0
@@ -465,9 +462,6 @@ importers:
       date-fns:
         specifier: ^3.6.0
         version: 3.6.0
-      deepmerge:
-        specifier: ^4.3.1
-        version: 4.3.1
       directory-tree:
         specifier: ^3.6.0
         version: 3.6.0
@@ -489,9 +483,6 @@ importers:
       katex:
         specifier: ^0.19.1
         version: 0.19.1
-      lodash:
-        specifier: ^4.18.1
-        version: 4.18.1
       lucide-react:
         specifier: ^1.33.0
         version: 1.33.0(react@19.3.1)
@@ -646,9 +637,6 @@ importers:
       '@types/js-cookie':
         specifier: ^3.0.6
         version: 3.0.6
-      '@types/lodash':
-        specifier: ^4.17.25
-        version: 4.17.25
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
@@ -1057,9 +1045,6 @@ importers:
       date-fns:
         specifier: ^3.6.0
         version: 3.6.0
-      lodash:
-        specifier: ^4.18.1
-        version: 4.18.1
       lucide-react:
         specifier: ^1.33.0
         version: 1.33.0(react@19.3.1)
@@ -1109,9 +1094,6 @@ importers:
       '@sinytra/wiki-api-types':
         specifier: ^0.1.28
         version: 0.1.28
-      '@types/lodash':
-        specifier: ^4.17.25
-        version: 4.17.25
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0
@@ -4443,10 +4425,6 @@ packages:
 
   deep-is@0.1.4:
     resolution: {integrity: sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==}
-
-  deepmerge@4.3.1:
-    resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
-    engines: {node: '>=0.10.0'}
 
   define-data-property@1.1.4:
     resolution: {integrity: sha512-rBMvIzlpA8v6E+SJZoo++HAYqsLrkg7MSfIinMPFhmkorw7X+dOXVJQs+QT69zGkzMyfDnIMN2Wid1+NbL3T+A==}
@@ -10407,8 +10385,6 @@ snapshots:
   deep-extend@0.6.0: {}
 
   deep-is@0.1.4: {}
-
-  deepmerge@4.3.1: {}
 
   define-data-property@1.1.4:
     dependencies:

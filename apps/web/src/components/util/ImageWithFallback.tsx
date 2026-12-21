@@ -1,8 +1,7 @@
-'use client';
-
-import { ComponentPropsWithoutRef, HTMLAttributes, ReactNode, useState } from 'react';
+import { ComponentPropsWithoutRef, HTMLAttributes, ReactNode } from 'react';
 import { BoxIcon } from 'lucide-react';
 import { cn } from '@repo/ui/lib/utils';
+import ImageWithFallbackImage from '@/components/util/ImageWithFallbackImage';
 
 type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt'> & {
   wrapper?: HTMLAttributes<HTMLDivElement>;
@@ -39,8 +38,6 @@ export default function ImageWithFallback({
   ),
   ...rest
 }: Props) {
-  const [error, setError] = useState(false);
-
   return (
     <span
       title={title}
@@ -48,18 +45,19 @@ export default function ImageWithFallback({
       {...wrapper}
       className={cn('shrink-0 overflow-hidden', wrapper?.className)}
     >
-      {src && !error && (
-        <img
+      {src ? (
+        <ImageWithFallbackImage
           src={src}
-          alt={alt || ''}
+          alt={alt}
           width={width}
           height={height}
           className={className}
-          onError={() => setError(true)}
+          fallback={Fallback}
           {...rest}
         />
+      ) : (
+        Fallback
       )}
-      {(!src || error) && Fallback}
     </span>
   );
 }

@@ -1,5 +1,3 @@
-'use client';
-
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@repo/ui/components/tooltip';
 import { cn } from '@repo/ui/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from '@repo/ui/components/popover';

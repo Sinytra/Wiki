@@ -1,5 +1,3 @@
-'use client';
-
 import { AssetLocation } from '@repo/shared/assets';
 import { ImgHTMLAttributes } from 'react';
 import resourceLocation from '@repo/shared/resourceLocation';

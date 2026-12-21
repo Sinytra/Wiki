@@ -2,7 +2,6 @@ import { ReactNode } from 'react';
 import Script from 'next/script';
 import { Inter } from 'next/font/google';
 import { cn } from '@repo/ui/lib/utils';
-import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import NavProgressBar from '@repo/ui/navigation/NavProgressBar';
 import AppearanceSync from '@/components/navigation/appearance/AppearanceSync';
 import AppearanceScript from '@/components/navigation/appearance/AppearanceScript';
@@ -49,9 +48,7 @@ export default function RootDocument({
       </head>
       <body className={cn(inter.className, 'flex min-h-screen flex-col bg-primary text-primary')}>
         <AppearanceSync />
-        <NavProgressBar>
-          <NuqsAdapter>{children}</NuqsAdapter>
-        </NavProgressBar>
+        <NavProgressBar>{children}</NavProgressBar>
         {scripts
           .filter((s) => s.src)
           .map(({ inline: _inline, ...attrs }, i) => (

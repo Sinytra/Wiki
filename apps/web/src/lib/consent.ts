@@ -6,6 +6,9 @@ import cookies from '@/lib/cookies';
 
 interface TcData {
   gdprApplies?: boolean;
+  purpose?: {
+    consents?: Record<string, boolean>;
+  };
 }
 
 type TcfApi = (command: string, version: number, callback: (data: TcData, success: boolean) => void) => void;

@@ -1,20 +1,50 @@
 'use client';
 
-import { SearchResult, WikiSearchResult, WikiSearchResults } from './types';
-import { SearchClient as TypesenseSearchClient, DocumentSchema, SearchResponse, SearchParams } from 'typesense';
+import type { SearchResult, WikiSearchResult, WikiSearchResults } from './types';
+import type { DocumentSchema, SearchResponse, SearchParams, SearchClient as TypesenseSearchClient } from 'typesense';
 import type { SearchResponseHit } from 'typesense/lib/Typesense/Documents';
-import {
-  ObjectNotFound,
-  RequestMalformed,
-  RequestUnauthorized,
-  ServerError,
-  TypesenseError
-} from 'typesense/lib/Typesense/Errors';
 import { getDocsLink, getInternalWikiLink, getWikiProjectLink } from '@repo/shared/gameContent';
 import { DEFAULT_DOCS_VERSION } from '@repo/shared/constants';
 import { AssetLocation } from '@repo/shared/assets';
 import { ProjectContext } from '@repo/shared/types/service';
 import commonService from '../../shared/commonService';
+
+type TypesenseErrorModule = typeof import('typesense/lib/Typesense/Errors');
+
+interface SearchRuntime {
+  client: TypesenseSearchClient;
+  errors: TypesenseErrorModule;
+}
+
+let runtimePromise: Promise<SearchRuntime | null> | null = null;
+
+function getRuntime(): Promise<SearchRuntime | null> {
+  runtimePromise ??= createRuntime();
+  return runtimePromise;
+}
+
+async function createRuntime(): Promise<SearchRuntime | null> {
+  const endpoint = process.env.NEXT_PUBLIC_SEARCH_ENDPOINT;
+  const apiKey = process.env.NEXT_PUBLIC_SEARCH_API_KEY;
+
+  if (!endpoint || !apiKey) {
+    return null;
+  }
+
+  const [typesense, errors] = await Promise.all([import('typesense'), import('typesense/lib/Typesense/Errors')]);
+
+  const client = new typesense.SearchClient({
+    nodes: [{ url: endpoint }],
+    apiKey,
+    connectionTimeoutSeconds: 2,
+    timeoutSeconds: 5,
+    numRetries: 3,
+    retryIntervalSeconds: 1,
+    cacheSearchResultsForSeconds: 120
+  });
+
+  return { client, errors };
+}
 
 async function searchWiki(query: string, locale: string, projectId: string | null): Promise<WikiSearchResults> {
   try {
@@ -34,23 +64,15 @@ async function searchWikiInternal(
   locale: string,
   projectId: string | null
 ): Promise<WikiSearchResults | null> {
-  const endpoint = process.env.NEXT_PUBLIC_SEARCH_ENDPOINT;
   const collectionName = process.env.NEXT_PUBLIC_SEARCH_COLLECTION;
-  const apiKey = process.env.NEXT_PUBLIC_SEARCH_API_KEY;
-
-  if (!endpoint || !collectionName || !apiKey) {
+  if (!collectionName) {
     return { total: 0, hits: [] };
   }
 
-  const client = new TypesenseSearchClient({
-    nodes: [{ url: endpoint }],
-    apiKey,
-    connectionTimeoutSeconds: 2,
-    timeoutSeconds: 5,
-    numRetries: 3,
-    retryIntervalSeconds: 1,
-    cacheSearchResultsForSeconds: 120
-  });
+  const runtime = await getRuntime();
+  if (!runtime) {
+    return { total: 0, hits: [] };
+  }
 
   const searchParameters: SearchParams<SearchResult> = {
     q: query,
@@ -64,7 +86,7 @@ async function searchWikiInternal(
     page: 1
   };
 
-  const res = await searchInCollection<SearchResult>(client, collectionName, searchParameters);
+  const res = await searchInCollection<SearchResult>(runtime.client, runtime.errors, collectionName, searchParameters);
   if (!res) {
     return null;
   }
@@ -92,21 +114,22 @@ async function searchWikiInternal(
 
 async function searchInCollection<T extends DocumentSchema>(
   client: TypesenseSearchClient,
+  errors: TypesenseErrorModule,
   collectionName: string,
   params: SearchParams<T>
 ): Promise<SearchResponse<T> | null> {
   try {
     return await client.collections<T>(collectionName).documents().search(params, {});
   } catch (err) {
-    if (err instanceof RequestMalformed) {
+    if (err instanceof errors.RequestMalformed) {
       console.error('Bad search params:', err.httpBody);
-    } else if (err instanceof RequestUnauthorized) {
+    } else if (err instanceof errors.RequestUnauthorized) {
       console.error('Auth failed — check apiKey');
-    } else if (err instanceof ObjectNotFound) {
+    } else if (err instanceof errors.ObjectNotFound) {
       console.error('Collection does not exist');
-    } else if (err instanceof ServerError) {
+    } else if (err instanceof errors.ServerError) {
       console.error('Typesense server error', err.httpStatus);
-    } else if (err instanceof TypesenseError) {
+    } else if (err instanceof errors.TypesenseError) {
       console.error('Typesense error', err.httpStatus, err.httpBody);
     } else {
       throw err;

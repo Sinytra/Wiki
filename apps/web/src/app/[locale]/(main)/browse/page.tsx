@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import BrowseFilterPanel from '@/components/navigation/browse/BrowseFilterPanel';
 import BrowseSortDropdown from '@/components/navigation/browse/BrowseSortDropdown';
 import { parseAsInteger, parseAsString } from 'nuqs/server';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import CollapsibleDocsTreeBase from '@/components/docs/CollapsibleDocsTreeBase';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { Metadata } from 'next';
@@ -51,39 +52,41 @@ export default function BrowsePage(props: Properties) {
   const page = parseAsInteger.withDefault(1).parseServerSide(searchParams.page);
 
   return (
-    <div className="page-wrapper-ext flex w-full flex-col gap-2 sm:gap-4 md:flex-row md:justify-center">
-      <aside
-        className={`mb-2 w-full shrink-0 rounded-sm border border-tertiary bg-primary-alt px-1 md:mb-0 md:h-[calc(100vh_-_8rem)] md:w-64 md:p-1.5 md:pt-2`}
-      >
-        <CollapsibleDocsTreeBase title={t('sidebar.title')} defaultOpen={false}>
-          <ClientLocaleProvider keys={['BrowsePage', 'SearchProjectTypes']}>
-            <BrowseFilterPanel />
-          </ClientLocaleProvider>
-        </CollapsibleDocsTreeBase>
-      </aside>
-
-      <div className="flex w-full flex-col gap-2 sm:max-w-[60rem]">
-        <div
-          className={`mb-2 flex w-full flex-col flex-wrap items-end justify-between gap-4 border-b border-secondary pb-4 sm:flex-row sm:items-start`}
+    <NuqsAdapter>
+      <div className="page-wrapper-ext flex w-full flex-col gap-2 sm:gap-4 md:flex-row md:justify-center">
+        <aside
+          className={`mb-2 w-full shrink-0 rounded-sm border border-tertiary bg-primary-alt px-1 md:mb-0 md:h-[calc(100vh_-_8rem)] md:w-64 md:p-1.5 md:pt-2`}
         >
-          <ProjectSearch placeholder={t('search')} />
-          <ClientLocaleProvider keys={['BrowsePage', 'SearchProjectTypes']}>
-            <BrowseSortDropdown />
+          <CollapsibleDocsTreeBase title={t('sidebar.title')} defaultOpen={false}>
+            <ClientLocaleProvider keys={['BrowsePage', 'SearchProjectTypes']}>
+              <BrowseFilterPanel />
+            </ClientLocaleProvider>
+          </CollapsibleDocsTreeBase>
+        </aside>
+
+        <div className="flex w-full flex-col gap-2 sm:max-w-[60rem]">
+          <div
+            className={`mb-2 flex w-full flex-col flex-wrap items-end justify-between gap-4 border-b border-secondary pb-4 sm:flex-row sm:items-start`}
+          >
+            <ProjectSearch placeholder={t('search')} />
+            <ClientLocaleProvider keys={['BrowsePage', 'SearchProjectTypes']}>
+              <BrowseSortDropdown />
+            </ClientLocaleProvider>
+          </div>
+
+          <ClientLocaleProvider keys={['ModVersionRange']}>
+            <Suspense
+              fallback={
+                <div className="my-3 flex w-full justify-center">
+                  <LoadingContent />
+                </div>
+              }
+            >
+              <BrowseProjectList query={query} page={page} types={types} sort={sort} />
+            </Suspense>
           </ClientLocaleProvider>
         </div>
-
-        <ClientLocaleProvider keys={['ModVersionRange']}>
-          <Suspense
-            fallback={
-              <div className="my-3 flex w-full justify-center">
-                <LoadingContent />
-              </div>
-            }
-          >
-            <BrowseProjectList query={query} page={page} types={types} sort={sort} />
-          </Suspense>
-        </ClientLocaleProvider>
       </div>
-    </div>
+    </NuqsAdapter>
   );
 }

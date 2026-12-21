@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { ArrowLeftIcon, FileTextIcon, GlobeIcon, HouseIcon, LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
 import { useContext, useEffect, useRef, useState } from 'react';
-import { wikiSearchClient, WikiSearchResult, WikiSearchResults } from '@repo/service/client';
+import type { WikiSearchResult, WikiSearchResults } from '@repo/service/client';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { useDebouncedCallback } from 'use-debounce';
 import { CSSTransition } from 'react-transition-group';
@@ -107,6 +107,7 @@ function SearchScreen({ locale }: { locale: string }) {
       }
     }, 500);
 
+    const { default: wikiSearchClient } = await import('@repo/service/client/search');
     const res = await wikiSearchClient.searchWiki(query, locale, local && project ? project.id : null);
     setResults(res);
 

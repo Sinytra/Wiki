@@ -82,7 +82,7 @@ const createNextConfig = (phase: string): NextConfig => ({
     '/blog/\\[slug\\]': ['../../blogs/*.mdx']
   },
   experimental: {
-    optimizePackageImports: ['shiki']
+    optimizePackageImports: ['shiki', 'date-fns', 'country-flag-icons', 'codehike', 'lucide-react']
   },
   assetPrefix: process.env.STATIC_ASSETS_URL,
   agentRules: false

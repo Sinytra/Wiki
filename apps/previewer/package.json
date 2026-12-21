@@ -42,7 +42,6 @@
     "concurrently": "^9.2.5",
     "country-flag-icons": "^1.6.20",
     "date-fns": "^3.6.0",
-    "deepmerge": "^4.3.1",
     "directory-tree": "^3.6.0",
     "github-slugger": "^2.0.0",
     "hast-util-heading-rank": "^3.0.0",
