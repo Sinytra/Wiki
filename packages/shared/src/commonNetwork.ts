@@ -61,17 +61,13 @@ export interface RequestOptions {
   parameters?: ApiRouteParameters;
   cache?: boolean | NextFetchRequestConfig;
   headers?: HeadersInit;
-  body?: any;
+  body?: unknown;
   userAuth?: boolean;
   includeCredentials?: boolean;
 }
 
 export type ApiCallResult<T = never> =
-  | ApiSuccessResponse<T>
-  | ApiRedirectResponse
-  | ApiErrorResponse
-  | ApiUnknownErrorResponse
-  | ApiCallException;
+  ApiSuccessResponse<T> | ApiRedirectResponse | ApiErrorResponse | ApiUnknownErrorResponse | ApiCallException;
 
 async function resolveApiCall<T = never>(callback: () => Promise<Response>): Promise<ApiCallResult<T>> {
   let resp: Response;
@@ -157,9 +153,7 @@ function createPostFetchOptions(options?: RequestOptions) {
 function createFetchOptions(options?: RequestOptions): RequestInit {
   const useCache = options?.cache === true || typeof options?.cache === 'object';
   const disableCache = options?.cache === false;
-  const headers: any = {
-    ...options?.headers
-  };
+  const headers = new Headers(options?.headers);
 
   return {
     method: options?.method,

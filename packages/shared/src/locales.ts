@@ -1,4 +1,5 @@
 import { CN, CZ, DE, ES, FR, HU, IT, JP, KR, MY, PL, RU, SE, TR, TW, UA, US } from 'country-flag-icons/react/3x2';
+import type { ComponentType } from 'react';
 
 export type PathPrefixMap = Record<string, string>;
 
@@ -16,7 +17,7 @@ export interface Language {
   /** Crowdin language id */
   crowdin?: string;
   /** Language icon */
-  icon: any;
+  icon: ComponentType<{ width?: number | string; className?: string }>;
   /** Right To Left spelling **/
   rtl?: boolean;
 }

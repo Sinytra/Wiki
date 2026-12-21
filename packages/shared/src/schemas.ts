@@ -42,7 +42,7 @@ export const ruleProjectReportSchema = z.object({
 
 export const createAccessKeySchema = z.object({
   name: requiredString,
-  days_valid: z.coerce.number<any>().min(0).max(365).optional()
+  days_valid: z.coerce.number().min(0).max(365).optional()
 });
 
 export const revalidateCacheSchema = z.object({

@@ -22,7 +22,7 @@ export interface PlatformProject {
 
   platform: ProjectPlatform;
   project_url: string;
-  extra?: any;
+  extra?: PlatformProjectExtra;
   type: ProjectType;
   // For local preview CF projects
   is_placeholder?: boolean;
@@ -37,4 +37,8 @@ export interface PlatformProjectLicense {
 export interface PlatformProjectAuthor {
   name: string;
   url: string;
+}
+
+export interface PlatformProjectExtra {
+  authors?: PlatformProjectAuthor[];
 }

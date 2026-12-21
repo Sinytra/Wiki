@@ -8,13 +8,14 @@ import { ApiCallResult, ApiRouteParameters } from '@repo/shared/commonNetwork';
 async function reportPageRenderFailure(
   project: ProjectData,
   path: string,
-  error: any,
+  error: unknown,
   version: string | null,
   locale: string | null
 ) {
   if (project.local) return;
 
-  const details = error instanceof MarkdownError ? error.details : error.toString();
+  const details =
+    error instanceof MarkdownError ? error.details : error instanceof Error ? error.message : String(error);
 
   await addProjectIssue(
     project.id,

@@ -1,16 +1,12 @@
-export function requireEnvVar(envVar: string): string {
-  const value = process.env[envVar];
-  if (value === null || value === undefined) {
-    throw new Error(`Missing environment variable ${envVar}`);
-  }
-  return value;
-}
-
 export function assertEnvVar(key: string, value: string | undefined): string {
   if (value === null || value === undefined) {
     throw new Error(`Missing environment variable ${key}`);
   }
   return value;
+}
+
+export function requireEnvVar(envVar: string): string {
+  return assertEnvVar(envVar, process.env[envVar]);
 }
 
 export type ParameterProcessor = (key: string, value: string) => string | undefined | null;

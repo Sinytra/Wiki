@@ -7,7 +7,7 @@ import { requestCache } from './requestCache';
 import { assetKey, contextKey, contextValueKey, docsPageKey, platformProjectKey, searchProjectsKey } from './cacheKeys';
 
 type AsyncMethodKey<T> = {
-  [K in keyof T]: T[K] extends (...args: any[]) => Promise<any> ? K : never;
+  [K in keyof T]: T[K] extends (...args: never[]) => Promise<unknown> ? K : never;
 }[keyof T];
 
 export function createService(providers: ServiceProviderFactory[]) {
@@ -32,11 +32,14 @@ export function createService(providers: ServiceProviderFactory[]) {
     return (...args) => proxyServiceCall((p) => callback(p, ...args));
   }
 
-  async function getAssetUncached(location: string, ctx: ProjectContext | null): Promise<AssetLocation | null> {
+  async function resolveAsset(
+    location: string,
+    ctx: ProjectContext | null,
+    item: boolean
+  ): Promise<AssetLocation | null> {
     const resource = resourceLocation.parse(location);
     if (!resource) return null;
 
-    // For builtin assets
     const builtin = commonService.getBuiltinAsset(location, resource, ctx);
     if (builtin != null) {
       return builtin;
@@ -46,24 +49,9 @@ export function createService(providers: ServiceProviderFactory[]) {
       return null;
     }
 
-    return proxyServiceCall<'getAsset'>((p) => p.getAsset(resource, ctx));
-  }
-
-  async function getItemAssetUncached(location: string, ctx: ProjectContext | null): Promise<AssetLocation | null> {
-    const resource = resourceLocation.parse(location);
-    if (!resource) return null;
-
-    // For builtin assets
-    const builtin = commonService.getBuiltinAsset(location, resource, ctx);
-    if (builtin != null) {
-      return builtin;
-    }
-
-    if (ctx == null) {
-      return null;
-    }
-
-    return proxyServiceCall<'getItemAsset'>((p) => p.getItemAsset(resource, ctx));
+    return item
+      ? proxyServiceCall<'getItemAsset'>((p) => p.getItemAsset(resource, ctx))
+      : proxyServiceCall<'getAsset'>((p) => p.getAsset(resource, ctx));
   }
 
   const getProject = requestCache(
@@ -79,8 +67,14 @@ export function createService(providers: ServiceProviderFactory[]) {
     platformProjectKey
   );
 
-  const getAsset = requestCache(getAssetUncached, assetKey);
-  const getItemAsset = requestCache(getItemAssetUncached, assetKey);
+  const getAsset = requestCache(
+    (location: string, ctx: ProjectContext | null) => resolveAsset(location, ctx, false),
+    assetKey
+  );
+  const getItemAsset = requestCache(
+    (location: string, ctx: ProjectContext | null) => resolveAsset(location, ctx, true),
+    assetKey
+  );
 
   const getDocsPage = requestCache(
     createProxy<'getDocsPage'>((p, path, optional, ctx) => p.getDocsPage(path, optional || false, ctx)),

@@ -1,8 +1,7 @@
 import { PlatformProject, PlatformProjectAuthor, ProjectPlatformProvider } from './universal';
 import env from '@repo/shared/env';
 import { AVAILABLE_PROJECT_TYPES } from '@repo/shared/types/service';
-import { ProjectNotFoundError } from './exception';
-import { time } from '@repo/shared/constants';
+import { fetchCachedJson } from './fetch';
 import { ProjectType } from '@sinytra/wiki-api-types';
 
 const userAgent: string = 'Sinytra/modded-wiki/1.0.0' + (env.isPreview() ? '/local' : '');
@@ -98,47 +97,27 @@ async function getProjectAuthors(source: PlatformProject): Promise<PlatformProje
 }
 
 async function getModrinthProject(slug: string): Promise<ModrinthProject> {
-  return fetchModrinthApiExperimental<ModrinthProject>(`/project/${slug}`, slug);
+  return fetchModrinthApi<ModrinthProject>(`/project/${slug}`, slug);
 }
 
 async function getProjectOrganization(slug: string): Promise<ModrinthOrganization> {
-  return fetchModrinthApiExperimental(`/project/${slug}/organization`, slug);
+  return fetchModrinthApi(`/project/${slug}/organization`, slug);
 }
 
 async function getProjectMembers(slug: string): Promise<ModrinthMember[]> {
-  return fetchModrinthApiExperimental(`/project/${slug}/members`, slug);
+  return fetchModrinthApi(`/project/${slug}/members`, slug);
 }
 
-async function fetchModrinthApiExperimental<T>(path: string, projectSlug: string, headers?: any): Promise<T> {
-  return fetchModrinthApiInternal(modrinthApiBaseUrlV3, projectSlug, path, headers);
-}
-
-async function fetchModrinthApiInternal<T>(
-  basePath: string,
-  projectSlug: string,
-  path: string,
-  headers?: any
-): Promise<T> {
-  const response = await fetch(basePath + path, {
-    headers: {
-      'User-Agent': userAgent,
-      ...headers
-    },
-    cache: 'force-cache',
-    next: {
-      tags: [`modrinth:${projectSlug}`],
-      revalidate: time.ONE_MONTH
-    }
+async function fetchModrinthApi<T>(path: string, projectSlug: string, headers?: Record<string, string>): Promise<T> {
+  return fetchCachedJson<T>({
+    baseUrl: modrinthApiBaseUrlV3,
+    path,
+    platform: 'modrinth',
+    projectSlug,
+    errorPrefix: 'Failed to fetch Modrinth API',
+    headers: { 'User-Agent': userAgent, ...headers },
+    notFoundIsProjectNotFound: true
   });
-  if (!response.ok) {
-    const msg = `Failed to fetch Modrinth API: ${response.status}`;
-    if (response.status === 404) {
-      throw new ProjectNotFoundError(msg);
-    }
-    throw new Error(msg);
-  }
-  const body = await response.json();
-  return body as T;
 }
 
 function getOrganizationURL(org: ModrinthOrganization) {

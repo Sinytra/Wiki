@@ -1,7 +1,7 @@
 import { PlatformProject, PlatformProjectAuthor, ProjectPlatformProvider } from './universal';
 import env from '@repo/shared/env';
 import { ProjectNotFoundError } from './exception';
-import { time } from '@repo/shared/constants';
+import { fetchCachedJson } from './fetch';
 import { ProjectType } from '@sinytra/wiki-api-types';
 
 const curseForgeApiBaseUrlV1: string = 'https://api.curseforge.com/v1';
@@ -56,6 +56,10 @@ interface CurseForgeAuthor {
   id: number;
   name: string;
   url: string;
+}
+
+interface CurseForgeDescriptionResponse {
+  data: string;
 }
 
 interface PaginatedResults<T> {
@@ -121,7 +125,7 @@ async function getProject(slug: string): Promise<PlatformProject> {
 }
 
 async function getProjectAuthors(source: PlatformProject): Promise<PlatformProjectAuthor[]> {
-  return (source.extra?.authors as PlatformProjectAuthor[]) ?? [];
+  return source.extra?.authors ?? [];
 }
 
 function getProjectURL(slugOrId: string, type: ProjectType): string {
@@ -136,19 +140,17 @@ function getProjectURL(slugOrId: string, type: ProjectType): string {
 async function getCurseForgeProject(slug: string): Promise<CurseForgeProject> {
   if (isNumeric(slug)) {
     try {
-      const results = (await fetchCurseForgeApiInternal(`/mods/${slug}`, slug)) as {
-        data: CurseForgeProject;
-      };
+      const results = await fetchCurseForgeApiInternal<{ data: CurseForgeProject }>(`/mods/${slug}`, slug);
       return results.data;
     } catch (error) {
       console.error('Error fetching project by ID', slug, error);
     }
   }
 
-  const results = (await fetchCurseForgeApiInternal(
+  const results = await fetchCurseForgeApiInternal<PaginatedResults<CurseForgeProject>>(
     `/mods/search?gameId=${minecraftGameId}&slug=${slug}`,
     slug
-  )) as PaginatedResults<CurseForgeProject>;
+  );
   if (results.pagination.resultCount === 1 && results.data.length === 1) {
     return results.data[0]!;
   }
@@ -161,31 +163,30 @@ async function getCurseForgeProject(slug: string): Promise<CurseForgeProject> {
 }
 
 async function getProjectDescription(id: number): Promise<string> {
-  const result = (await fetchCurseForgeApiInternal(`/mods/${id}/description`, id.toString())) as any;
+  const result = await fetchCurseForgeApiInternal<CurseForgeDescriptionResponse>(
+    `/mods/${id}/description`,
+    id.toString()
+  );
   return result.data;
 }
 
-async function fetchCurseForgeApiInternal<T>(path: string, projectSlug: string, headers?: any): Promise<T> {
+async function fetchCurseForgeApiInternal<T>(
+  path: string,
+  projectSlug: string,
+  headers?: Record<string, string>
+): Promise<T> {
   if (!process.env.CF_API_KEY) {
     throw new Error('Missing CurseForge API (CF_API_KEY)');
   }
 
-  const response = await fetch(curseForgeApiBaseUrlV1 + path, {
-    headers: {
-      'x-api-key': process.env.CF_API_KEY,
-      ...headers
-    },
-    cache: 'force-cache',
-    next: {
-      tags: [`curseforge:${projectSlug}`],
-      revalidate: time.ONE_MONTH
-    }
+  return fetchCachedJson<T>({
+    baseUrl: curseForgeApiBaseUrlV1,
+    path,
+    platform: 'curseforge',
+    projectSlug,
+    errorPrefix: 'Failed to fetch CurseForge API',
+    headers: { 'x-api-key': process.env.CF_API_KEY, ...headers }
   });
-  if (!response.ok) {
-    throw new Error(`Failed to fetch CurseForge API: ${response.status}`);
-  }
-  const body = await response.json();
-  return body as T;
 }
 
 function isNumeric(str: string) {

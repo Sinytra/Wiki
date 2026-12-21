@@ -19,12 +19,10 @@ async function sendDataRequest(path: string, options?: RequestOptions) {
 }
 
 async function sendSimpleRequest(path: string, options?: RequestOptions) {
-  const headers: any = {
-    ...options?.headers,
-    Authorization: `Bearer ${env.getBackendSecretApiKey()}`
-  };
+  const headers = new Headers(options?.headers);
+  headers.set('Authorization', `Bearer ${env.getBackendSecretApiKey()}`);
   if (options?.userAuth === true || options?.userAuth === undefined) {
-    headers.cookie = (await cookies()).toString();
+    headers.set('cookie', (await cookies()).toString());
   }
 
   return commonNetwork.sendSimpleRequest(path, { ...options, headers });

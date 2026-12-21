@@ -30,8 +30,8 @@ async function getMostPopularProjectIDs(): Promise<string[]> {
         revalidate: time.ONE_MONTH
       }
     });
-    const json = await resp.json();
-    return json.results.map((r: any) => r[0] as string);
+    const json = (await resp.json()) as { results?: unknown[][] };
+    return (json.results ?? []).map((row) => row[0] as string);
   } catch (e) {
     console.error(e);
   }

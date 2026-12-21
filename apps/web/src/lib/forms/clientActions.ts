@@ -24,10 +24,10 @@ function getCanVerifyMr<T>(response: ApiCallResult<T>): boolean | undefined {
   return undefined;
 }
 
-async function handleRegisterProjectFormClient(
-  data: z.infer<typeof projectRegisterSchema>
-): Promise<ProjectFormActionResult<ProjectCreatedResponse>> {
-  const response = await projectApiClient.registerProject(data);
+async function handleProjectFormClient<T>(
+  request: () => Promise<ApiCallResult<T>>
+): Promise<ProjectFormActionResult<T>> {
+  const response = await request();
   const canVerifyMr = getCanVerifyMr(response);
 
   return {
@@ -36,16 +36,12 @@ async function handleRegisterProjectFormClient(
   };
 }
 
-async function handleEditProjectFormClient(
-  data: z.infer<typeof projectUpdateSourceSchema>
-): Promise<ProjectFormActionResult<MessageResponse>> {
-  const response = await projectApiClient.updateProject(data);
-  const canVerifyMr = getCanVerifyMr(response);
+function handleRegisterProjectFormClient(data: z.infer<typeof projectRegisterSchema>) {
+  return handleProjectFormClient<ProjectCreatedResponse>(() => projectApiClient.registerProject(data));
+}
 
-  return {
-    ...asFormResponse(response),
-    ...(canVerifyMr !== undefined ? { can_verify_mr: canVerifyMr } : {})
-  };
+function handleEditProjectFormClient(data: z.infer<typeof projectUpdateSourceSchema>) {
+  return handleProjectFormClient<MessageResponse>(() => projectApiClient.updateProject(data));
 }
 
 async function handleUpdateGameDataFormClient(data: z.infer<typeof updateGameDataSchema>): Promise<FormActionResult> {
