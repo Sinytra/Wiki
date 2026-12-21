@@ -1,8 +1,7 @@
 import DocsEntryPage from '@/components/docs/body/DocsEntryPage';
 import { Metadata } from 'next';
 import { DocsRouteParams } from '@repo/shared/types/routes';
-import { pageTranslations, projectPageMetadata } from '@/lib/seo';
-import markdown from '@repo/markdown';
+import { projectEntryMetadata, resolvePageDescription } from '@/lib/docs/metadata';
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
 import DocsInnerLayoutClient from '@/components/docs/layout/DocsInnerLayoutClient';
@@ -36,38 +35,23 @@ export async function generateMetadata(props: { params: Promise<DocsRouteParams>
   if (!page || !platformProject) {
     return {};
   }
-  const { frontmatter } = page;
-
-  const descriptionPromise = (async () => {
-    try {
-      const rendered = await renderDocsPage(path, false, ctx);
-      return rendered?.content.description;
-    } catch {
-      return markdown.describeMarkdown(page.content);
-    }
-  })();
+  const descriptionPromise = resolvePageDescription(() => renderDocsPage(path, false, ctx), page.content);
 
   const [iconUrl, description] = await Promise.all([
-    frontmatter.icon ? service.assets.get(frontmatter.icon, ctx) : Promise.resolve(null),
+    page.frontmatter.icon ? service.assets.get(page.frontmatter.icon, ctx) : Promise.resolve(null),
     descriptionPromise
   ]);
 
-  return {
-    ...(frontmatter.title ? { title: frontmatter.title } : {}),
-    ...projectPageMetadata(project, params, {
-      path: (prefix) => docsPagePath({ ...params, locale: prefix }, path),
-      description,
-      image: { path: path.join('/') },
-      markdown: true,
-      translations: pageTranslations(project, page)
-    }),
-    other: {
-      docs_source_mod: platformProject.name,
-      docs_source_icon: platformProject.icon_url,
-      // @ts-expect-error optional
-      docs_icon: iconUrl ? iconUrl.src : undefined
-    }
-  };
+  return projectEntryMetadata({
+    project,
+    platformProject,
+    params,
+    page,
+    path: (prefix) => docsPagePath({ ...params, locale: prefix }, path),
+    description,
+    image: { path: path.join('/') },
+    iconUrl
+  });
 }
 
 export default async function ProjectDocsPage(props: {

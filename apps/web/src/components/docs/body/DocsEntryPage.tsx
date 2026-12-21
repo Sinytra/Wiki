@@ -1,10 +1,11 @@
 import DocsMarkdownContent from '@/components/docs/body/DocsMarkdownContent';
 import TabSwitchedDocsContent from '@/components/docs/tabs/TabSwitchedDocsContent';
-import DocsChangelogPage from '@/components/docs/body/DocsChangelogPage';
+import ChangelogList from '@/components/docs/shared/ChangelogList';
 import DocsContentTitle from '@/components/docs/layout/DocsContentTitle';
 import { RenderedDocsPage } from '@repo/shared/types/service';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import { ReactNode } from 'react';
+import { getTranslations } from 'next-intl/server';
 import ImageZoomProvider from '@/components/docs/shared/zoom/ImageZoomProvider';
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export default async function DocsEntryPage({ project, page, showHistory, isIndexPage, rightSidebar }: Props) {
+  const t = await getTranslations('DocsChangelogPage');
   const mainContent = (
     <ImageZoomProvider>
       <DocsMarkdownContent>
@@ -38,7 +40,9 @@ export default async function DocsEntryPage({ project, page, showHistory, isInde
       ) : (
         <TabSwitchedDocsContent
           main={mainContent}
-          history={page.frontmatter.history ? <DocsChangelogPage changelog={page.frontmatter.history} /> : null}
+          history={
+            page.frontmatter.history ? <ChangelogList title={t('title')} changelog={page.frontmatter.history} /> : null
+          }
         />
       )}
     </div>

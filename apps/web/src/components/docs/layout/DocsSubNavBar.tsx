@@ -9,7 +9,7 @@ import { useParams } from 'next/navigation';
 import DocsVersionSelector from '@/components/docs/versions/DocsVersionSelector';
 import * as React from 'react';
 import LanguageSelect from '@/components/navigation/LanguageSelect';
-import SubMobileNav from '@/components/navigation/header/SubMobileNav';
+import MobileNav from '@/components/navigation/header/MobileNav';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 
@@ -49,35 +49,26 @@ function SubPage({
 
 function DocsSubNavProjectTitle({
   project,
-  platformProject
+  platformProject,
+  mobile
 }: {
   project: ProjectData;
   platformProject: PlatformProject;
+  mobile?: boolean;
 }) {
   return (
-    <div className="flex flex-row items-center gap-2 overflow-hidden">
-      <ImageWithFallback src={platformProject.icon_url} alt="Logo" className="h-6 rounded-sm" width={24} height={24} />
+    <div className={cn('flex overflow-hidden', mobile ? 'flex-col items-center gap-2' : 'flex-row items-center gap-2')}>
+      <ImageWithFallback
+        src={platformProject.icon_url}
+        alt="Logo"
+        className={cn('rounded-sm', mobile ? 'mb-2 size-12' : 'h-6')}
+        width={mobile ? 48 : 24}
+        height={mobile ? 48 : 24}
+      />
       <span className="overflow-hidden text-base font-medium text-ellipsis whitespace-nowrap text-primary">
         {project.name}
       </span>
-    </div>
-  );
-}
-
-function MobileDocsSubNavProjectTitle({
-  project,
-  platformProject
-}: {
-  project: ProjectData;
-  platformProject: PlatformProject;
-}) {
-  return (
-    <div className="flex flex-col items-center gap-2 overflow-hidden">
-      <img src={platformProject.icon_url} alt="Logo" className="mb-2 size-12 rounded-sm" loading="lazy" decoding="async" />
-      <span className="overflow-hidden text-base font-medium text-ellipsis whitespace-nowrap text-primary">
-        {project.name}
-      </span>
-      <blockquote className="line-clamp-2 text-sm text-secondary">{platformProject.summary}</blockquote>
+      {mobile && <blockquote className="line-clamp-2 text-sm text-secondary">{platformProject.summary}</blockquote>}
     </div>
   );
 }
@@ -129,13 +120,17 @@ export default function DocsSubNavBar({
             <DocsSubNavBarLinks project={project} locale={locale} version={version} />
           </div>
 
-          <SubMobileNav>
+          <MobileNav
+            menu="project-nav"
+            className="pointer-events-auto! sm:hidden"
+            screenClassName="top-nav-height-ext bg-primary-alt"
+          >
             <div className="flex flex-col gap-8">
-              <MobileDocsSubNavProjectTitle project={project} platformProject={platformProject} />
+              <DocsSubNavProjectTitle mobile project={project} platformProject={platformProject} />
 
               <DocsSubNavBarLinks project={project} locale={locale} version={version} />
             </div>
-          </SubMobileNav>
+          </MobileNav>
         </div>
       </div>
     </div>

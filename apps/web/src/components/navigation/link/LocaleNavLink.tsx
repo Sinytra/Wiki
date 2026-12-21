@@ -1,17 +1,7 @@
-import { ComponentPropsWithoutRef, forwardRef } from 'react';
+import { ComponentPropsWithoutRef } from 'react';
 import { LocaleLink as NextLink } from '@repo/shared/navigation';
+import { createPrefetchlessLink } from './PrefetchlessLink';
 
-// https://github.com/vercel/next.js/discussions/24009#discussioncomment-8267656
-export const LocaleNavLink = forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<typeof NextLink>>(
-  function LinkWithRef(
-    {
-      // Turn next/link prefetching off by default.
-      // @see https://github.com/vercel/next.js/discussions/24009
-      prefetch = false,
-      ...rest
-    },
-    ref
-  ) {
-    return <NextLink prefetch={prefetch} {...rest} ref={ref} />;
-  }
-);
+type LocaleNavLinkProps = ComponentPropsWithoutRef<typeof NextLink>;
+
+export const LocaleNavLink = createPrefetchlessLink<LocaleNavLinkProps>(NextLink);

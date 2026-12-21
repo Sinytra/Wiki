@@ -3,11 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { ArrowLeftIcon, GlobeIcon, HouseIcon, SearchIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
-import { useContext, useEffect, useRef, useState } from 'react';
-import type { WikiSearchResults } from '@repo/service/client';
-import { useDebouncedCallback } from 'use-debounce';
+import { useContext, useEffect, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
-import { SearchContext } from '@/components/navigation/search/SearchContext';
+import useWikiSearch from '@/components/navigation/search/useWikiSearch';
 import { cn } from '@repo/ui/lib/utils';
 import {
   LoadingSearchState,
@@ -20,57 +18,12 @@ function SearchScreen({ locale }: { locale: string }) {
   const t = useTranslations('DocsSearchBar');
 
   const nodeRef = useRef(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [results, setResults] = useState<WikiSearchResults | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
-  const { project } = useContext(SearchContext)!;
   const { open, setOpen } = useContext(MobileNavContext)!;
-  const [local, setLocal] = useState<boolean>(project != null);
+  const { project, searchQuery, results, loading, local, setLocal, handleSearch, reset } = useWikiSearch(locale);
 
   useEffect(() => {
-    setSearchQuery('');
-    setResults(null);
-    setLoading(false);
+    reset();
   }, [open]);
-
-  const debouncedSearch = useDebouncedCallback(async (query) => {
-    let pending = true;
-
-    setTimeout(() => {
-      if (searchQuery && pending) {
-        setLoading(true);
-      }
-    }, 500);
-
-    const { default: wikiSearchClient } = await import('@repo/service/client/search');
-    const res = await wikiSearchClient.searchWiki(query, locale, local && project ? project.id : null);
-    setResults(res);
-
-    pending = false;
-    setLoading(false);
-  }, 200);
-  const handleSearch = (query: string) => {
-    setSearchQuery(query);
-
-    if (!query || query.length === 0) {
-      setResults(null);
-      setLoading(false);
-      return;
-    }
-
-    return debouncedSearch(query);
-  };
-
-  useEffect(() => {
-    setLocal(project != null);
-  }, [project]);
-
-  useEffect(() => {
-    if (searchQuery.length > 0) {
-      debouncedSearch(searchQuery);
-    }
-    debouncedSearch.flush();
-  }, [local]);
 
   const ScopeIcon = local ? HouseIcon : GlobeIcon;
 

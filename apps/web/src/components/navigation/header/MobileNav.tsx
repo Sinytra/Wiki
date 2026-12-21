@@ -5,16 +5,23 @@ import MobileNavScreen from '@/components/navigation/header/MobileNavScreen';
 import { useContext, type ReactNode } from 'react';
 import { MobileNavContext } from '@/components/docs/side/MobileNavContext';
 
-export default function MobileNav({ children }: { children: ReactNode }) {
+export default function MobileNav({
+  menu = 'site-nav',
+  className = 'sm:hidden',
+  screenClassName = 'top-nav-height bg-primary',
+  children
+}: {
+  menu?: 'site-nav' | 'project-nav';
+  className?: string;
+  screenClassName?: string;
+  children: ReactNode;
+}) {
   const { open, setOpen } = useContext(MobileNavContext)!;
 
   return (
-    <div className="sm:hidden">
-      <MobileNavHamburger
-        active={open === 'site-nav'}
-        setOpen={() => setOpen(open !== 'site-nav' ? 'site-nav' : 'none')}
-      />
-      <MobileNavScreen className="top-nav-height bg-primary" isVisible={open === 'site-nav'}>
+    <div className={className}>
+      <MobileNavHamburger active={open === menu} setOpen={() => setOpen(open !== menu ? menu : 'none')} />
+      <MobileNavScreen className={screenClassName} isVisible={open === menu}>
         {children}
       </MobileNavScreen>
     </div>

@@ -1,6 +1,5 @@
 import * as React from 'react';
-import ReportPageButton from '@/components/docs/layout/ReportPageButton';
-import EditPageButton from '@/components/docs/layout/EditPageButton';
+import { DocsPageActions } from '@/components/docs/layout/DocsPageFooter';
 import env from '@repo/shared/env';
 import { cn } from '@repo/ui/lib/utils';
 
@@ -22,12 +21,15 @@ export default function DocsContentPageToolsFooter({ project, id, local, editUrl
     >
       <hr className="mb-1" />
 
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-row flex-wrap justify-between gap-2">
-          <ReportPageButton full local={local} type="content" project={project} path={[id]} preview={env.isPreview()} />
-          <EditPageButton editUrl={editUrl} />
-        </div>
-      </div>
+      <DocsPageActions
+        full
+        type="content"
+        project={project}
+        path={[id]}
+        preview={env.isPreview()}
+        local={local}
+        editUrl={editUrl}
+      />
     </footer>
   );
 }

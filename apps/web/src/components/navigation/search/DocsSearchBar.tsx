@@ -1,13 +1,11 @@
 'use client';
 
-import { useDebouncedCallback } from 'use-debounce';
-import { useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { GlobeIcon, HouseIcon, SearchIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@repo/ui/lib/utils';
 import { useTranslations } from 'next-intl';
-import type { WikiSearchResults } from '@repo/service/client';
-import { SearchContext } from '@/components/navigation/search/SearchContext';
+import useWikiSearch from '@/components/navigation/search/useWikiSearch';
 import {
   LoadingSearchState,
   NoSearchResults,
@@ -51,52 +49,20 @@ function SearchOverlayFooter({
 
 export default function DocsSearchBar({ locale }: { locale: string }) {
   const t = useTranslations('DocsSearchBar');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [results, setResults] = useState<WikiSearchResults | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
-  const { project } = useContext(SearchContext)!;
-  const [local, setLocal] = useState<boolean>(project != null);
-
-  const debouncedSearch = useDebouncedCallback(async (query) => {
-    let pending = true;
-
-    setTimeout(() => {
-      if (searchQuery && pending) {
-        setLoading(true);
-      }
-    }, 500);
-
-    const { default: wikiSearchClient } = await import('@repo/service/client/search');
-    const res = await wikiSearchClient.searchWiki(query, locale, local && project ? project.id : null);
-    setResults(res);
-
-    pending = false;
-    setLoading(false);
-  }, 200);
-  const handleSearch = (query: string) => {
-    setSearchQuery(query);
-
-    if (!query || query.length === 0) {
-      setResults(null);
-      setLoading(false);
-      return;
-    }
-
-    return debouncedSearch(query);
-  };
+  const { project, searchQuery, results, loading, local, setLocal, handleSearch, clearResults, reset } =
+    useWikiSearch(locale);
 
   // Reset when unfocused
   const [focused, setFocused] = useState(false);
   const onFocus = () => {
     setFocused(true);
-    setResults(null);
+    clearResults();
 
     lockScroll();
   };
   const onBlur = () => {
     setFocused(false);
-    setLoading(false);
-    setSearchQuery('');
+    reset();
 
     unlockScroll();
   };
@@ -112,17 +78,6 @@ export default function DocsSearchBar({ locale }: { locale: string }) {
       e.currentTarget.blur();
     }
   };
-
-  useEffect(() => {
-    setLocal(project != null);
-  }, [project]);
-
-  useEffect(() => {
-    if (searchQuery.length > 0) {
-      debouncedSearch(searchQuery);
-    }
-    debouncedSearch.flush();
-  }, [local]);
 
   // Reset state on route change
   const inputRef = useRef<HTMLInputElement>(null);

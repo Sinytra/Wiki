@@ -4,7 +4,8 @@ import InfoboxTabs from './InfoboxTabs';
 import InfoboxInvSlot from './InfoboxInvSlot';
 import ContentProperties from '@/components/docs/side/content/ContentProperties';
 import { ResolvedItemProperties } from '@/lib/project/game/properties';
-import ProjectLink from '@/components/navigation/paths/ProjectLink';
+import PageLink from '@/components/docs/PageLink';
+import navigation from '@/lib/discovery/navigation';
 import MarkdownPropertyValue from './MarkdownPropertyValue';
 
 export interface Props {
@@ -20,7 +21,7 @@ export default async function ContentInfobox({ project, frontmatter, metadata, c
   const providedProps: ResolvedItemProperties = {
     source_mod: {
       type: 'single',
-      value: <ProjectLink project={project} />
+      value: <PageLink href={navigation.getProjectLink(project.id)}>{project.name}</PageLink>
     }
   };
   if (frontmatter.type != null) {

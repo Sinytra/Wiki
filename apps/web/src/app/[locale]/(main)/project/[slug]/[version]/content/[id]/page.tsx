@@ -5,12 +5,11 @@ import { getTranslations } from 'next-intl/server';
 import DocsContentTOCSidebar from '@/components/docs/side/content/DocsContentTOCSidebar';
 import DocsContentMetaSidebar from '@/components/docs/side/content/DocsContentMetaSidebar';
 import { Metadata } from 'next';
-import { pageTranslations, projectPageMetadata } from '@/lib/seo';
-import markdown from '@repo/markdown';
+import { projectEntryMetadata, resolvePageDescription } from '@/lib/docs/metadata';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { ContentFileTree, ProjectContentContext, RenderedDocsPage } from '@repo/shared/types/service';
 import TogglableContent from '@/components/docs/content/TogglableContent';
-import ContentChangelog from '@/components/docs/content/ContentChangelog';
+import ChangelogList from '@/components/docs/shared/ChangelogList';
 import ContentListFooter from '@/components/docs/ContentListFooter';
 import DocsContentPageToolsFooter from '@/components/docs/layout/DocsContentPageToolsFooter';
 import issuesApi from '@repo/shared/api/issuesApi';
@@ -49,42 +48,27 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!page || !platformProject) {
     return {};
   }
-  const { frontmatter } = page;
-
-  const descriptionPromise = (async () => {
-    try {
-      const rendered = await renderProjectContentPage(id, ctx);
-      return rendered?.content.description;
-    } catch {
-      return markdown.describeMarkdown(page.content);
-    }
-  })();
+  const descriptionPromise = resolvePageDescription(() => renderProjectContentPage(id, ctx), page.content);
 
   const [iconUrl, description] = await Promise.all([
-    frontmatter.icon
-      ? service.assets.get(frontmatter.icon, ctx)
-      : frontmatter.id?.[0]
-        ? service.assets.getItem(frontmatter.id[0], ctx)
+    page.frontmatter.icon
+      ? service.assets.get(page.frontmatter.icon, ctx)
+      : page.frontmatter.id?.[0]
+        ? service.assets.getItem(page.frontmatter.id[0], ctx)
         : Promise.resolve(null),
     descriptionPromise
   ]);
 
-  return {
-    ...(frontmatter.title ? { title: frontmatter.title } : {}),
-    ...projectPageMetadata(project, params, {
-      path: (prefix) => contentPagePath({ ...params, locale: prefix }, id),
-      description,
-      image: { id },
-      markdown: true,
-      translations: pageTranslations(project, page)
-    }),
-    other: {
-      docs_source_mod: platformProject.name,
-      docs_source_icon: platformProject.icon_url,
-      // @ts-expect-error optional
-      docs_icon: iconUrl ? iconUrl.src : undefined
-    }
-  };
+  return projectEntryMetadata({
+    project,
+    platformProject,
+    params,
+    page,
+    path: (prefix) => contentPagePath({ ...params, locale: prefix }, id),
+    description,
+    image: { id },
+    iconUrl
+  });
 }
 
 export default async function ContentEntryPage(props: Props) {
@@ -151,7 +135,7 @@ export default async function ContentEntryPage(props: Props) {
 
           {page.frontmatter.history && (
             <TogglableContent title={u('toggle')} className="mb-6">
-              <ContentChangelog changelog={page.frontmatter.history} />
+              <ChangelogList changelog={page.frontmatter.history} />
             </TogglableContent>
           )}
 
