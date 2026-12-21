@@ -11,13 +11,13 @@
   },
   "dependencies": {
     "@repo/shared": "workspace:*",
-    "@sinytra/wiki-wasm": "^0.1.149",
-    "next": "^16.4.6"
+    "@sinytra/wiki-wasm": "catalog:",
+    "next": "catalog:"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@sinytra/wiki-api-types": "^0.1.28",
+    "@sinytra/wiki-api-types": "catalog:",
     "@types/node": "^20.19.43",
     "eslint": "^9.39.5"
   }

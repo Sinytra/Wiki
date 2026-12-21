@@ -27,7 +27,7 @@
     "@types/node": "^20.19.43",
     "@types/react": "19.3.0",
     "eslint": "^9.39.5",
-    "next": "^16.4.6",
+    "next": "catalog:",
     "typescript": "^5.9.3"
   }
 }

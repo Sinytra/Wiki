@@ -28,7 +28,7 @@
     "@bprogress/next": "^3.2.12",
     "@repo/markdown": "workspace:*",
     "country-flag-icons": "^1.6.20",
-    "next": "^16.4.6",
+    "next": "catalog:",
     "next-intl": "^4.13.7",
     "react": "19.3.1",
     "zod": "^4.3.6"
@@ -36,7 +36,7 @@
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@sinytra/wiki-api-types": "^0.1.28",
+    "@sinytra/wiki-api-types": "catalog:",
     "@types/node": "^20.19.43",
     "@types/react": "19.3.0",
     "eslint": "^9.39.5"
