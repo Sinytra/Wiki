@@ -23,11 +23,14 @@ export async function handleUpdateProjectSettingsForm(id: string, rawData: unkno
 }
 
 export async function handlePublishProject(id: string): Promise<FormActionResult> {
-  await devProjectApi.removeProjectFlag(id, 'unpublished');
   const response = await devProjectApi.updateProject(id, {
     visibility: 'public'
   });
+  if (!response.success) {
+    return asFormResponse(response);
+  }
 
+  await devProjectApi.removeProjectFlag(id, 'unpublished');
   browseApi.invalidateBrowseSearch();
 
   return asFormResponse(response);
