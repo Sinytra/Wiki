@@ -10,7 +10,7 @@ import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import LocalSearchSetter from '@/components/navigation/search/LocalSearchSetter';
 import { projectBasePath, projectLlmsTxtPath } from '@/lib/discovery/navigation';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import { projectPageMetadata } from '@/lib/seo';
+import { projectPageMetadata, projectWikiMetadata } from '@/lib/seo';
 
 export const fetchCache = 'default-cache';
 
@@ -37,14 +37,16 @@ export async function generateMetadata(props: { params: Promise<ProjectRoutePara
     return {};
   }
 
+  const { wikiTitle, overviewTitle, description } = await projectWikiMetadata(project, platformProject);
+
   return {
     title: {
-      default: platformProject.name,
-      template: `%s - ${platformProject.name}`
+      default: overviewTitle,
+      template: `%s - ${wikiTitle}`
     },
     ...projectPageMetadata(project, params, {
       path: (prefix) => projectBasePath({ ...params, locale: prefix }),
-      description: platformProject.summary
+      description
     })
   };
 }

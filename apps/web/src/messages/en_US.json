@@ -440,6 +440,18 @@
       "default": "Wiki content <link>partially made available</link> under the <license></license> license."
     }
   },
+  "ProjectMetadata": {
+    "official": {
+      "wiki": "Official {project} Wiki",
+      "overview": "{project} - Official Wiki",
+      "description": "The official {project} wiki. {summary}"
+    },
+    "community": {
+      "wiki": "{project} Wiki",
+      "overview": "{project} - Community Wiki",
+      "description": "The community-maintained {project} wiki. {summary}"
+    }
+  },
   "ProjectDocsHomepage": {
     "title": "Home"
   },
@@ -939,6 +951,7 @@
     "invalid_resloc": "Invalid Resource Location",
     "invalid_version_branch": "Version branch does not exist",
     "missing_platform_project": "Missing platform project",
+    "platform_project_not_public": "This project isn't publicly available on CurseForge or Modrinth yet. Please try again once it has been approved.",
     "no_page_title": "Page is missing title",
     "missing_required_attribute": "Page is missing a required metadata attribute",
     "invalid_frontmatter": "Invalid page frontmatter",

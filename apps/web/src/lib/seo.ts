@@ -1,7 +1,9 @@
 import { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import locales, { DEFAULT_LOCALE_CODE } from '@repo/shared/locales';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
 import { ProjectData, ProjectPage } from '@sinytra/wiki-api-types';
+import { PlatformProject } from '@repo/shared/platforms';
 import { rawPagePath } from '@/lib/discovery/rawPage';
 import { getProcessURL } from '@/lib/utils';
 
@@ -82,6 +84,17 @@ export function projectPageMetadata(
     image: projectOgImage(params, image),
     ...options
   });
+}
+
+export async function projectWikiMetadata(project: ProjectData, { name, summary }: PlatformProject) {
+  const t = await getTranslations('ProjectMetadata');
+  const kind = project.is_community ? 'community' : 'official';
+
+  return {
+    wikiTitle: t(`${kind}.wiki`, { project: name }),
+    overviewTitle: t(`${kind}.overview`, { project: name }),
+    description: t(`${kind}.description`, { project: name, summary })
+  };
 }
 
 export function pageTranslations(project: ProjectData, page: ProjectPage | null | undefined): string[] {

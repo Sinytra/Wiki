@@ -8,7 +8,7 @@ import env from '@repo/shared/env';
 import { RenderedDocsHomepage, renderHomepage } from '@/components/docs/DocsHomepage';
 import { Metadata } from 'next';
 import { docsHomepagePath } from '@/lib/discovery/navigation';
-import { pageTranslations, projectPageMetadata } from '@/lib/seo';
+import { pageTranslations, projectPageMetadata, projectWikiMetadata } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -22,17 +22,23 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const params = await props.params;
   const { slug, version, locale } = params;
 
-  const [project, t, indexPage] = await Promise.all([
+  const [project, indexPage] = await Promise.all([
     service.project.get({ id: slug, version, locale }),
-    getTranslations('ProjectDocsHomepage'),
     service.docs.getIndexPage({ id: slug, version, locale })
   ]);
   if (!project) {
     return {};
   }
 
+  const platformProject = await service.project.platform(project);
+  if (!platformProject) {
+    return {};
+  }
+
+  const { wikiTitle } = await projectWikiMetadata(project, platformProject);
+
   return {
-    title: t('title'),
+    title: { absolute: wikiTitle },
     ...projectPageMetadata(project, params, {
       path: (prefix) => docsHomepagePath({ ...params, locale: prefix }),
       markdown: true,
