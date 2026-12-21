@@ -15,7 +15,7 @@ interface Properties {
   name: string;
   body?: ReactNode;
   tag?: string | null;
-  children?: any;
+  children?: ReactNode;
 }
 
 export default function TooltipImg(props: Properties) {

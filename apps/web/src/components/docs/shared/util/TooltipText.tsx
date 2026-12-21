@@ -1,8 +1,9 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@repo/ui/components/tooltip';
 import { cn } from '@repo/ui/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from '@repo/ui/components/popover';
+import type { ReactNode } from 'react';
 
-export default function TooltipText({ hint, children }: { hint: any; children: any }) {
+export default function TooltipText({ hint, children }: { hint: ReactNode; children: ReactNode }) {
   return (
     <span className="inline-block">
       <span className="sm:hidden">

@@ -1,6 +1,12 @@
-import { ReactNode } from 'react';
+import { ReactNode, type ComponentType } from 'react';
 
-export function IconRow({ icon: Icon, children }: { icon?: any; children: any }) {
+export function IconRow({
+  icon: Icon,
+  children
+}: {
+  icon?: ComponentType<{ className?: string }>;
+  children: ReactNode;
+}) {
   return (
     <div className="inline-flex items-center gap-2 whitespace-nowrap">
       {Icon && <Icon className="h-4 w-4" />}
@@ -9,7 +15,15 @@ export function IconRow({ icon: Icon, children }: { icon?: any; children: any })
   );
 }
 
-export default function MetadataRowKey({ title, icon, children }: { title: string; icon?: any; children?: ReactNode }) {
+export default function MetadataRowKey({
+  title,
+  icon,
+  children
+}: {
+  title: string;
+  icon?: ComponentType<{ className?: string }>;
+  children?: ReactNode;
+}) {
   return (
     <div className="inline-flex items-start justify-between">
       <IconRow icon={icon}>{title}</IconRow>

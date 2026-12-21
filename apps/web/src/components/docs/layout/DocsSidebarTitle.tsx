@@ -1,4 +1,5 @@
 import { cn } from '@repo/ui/lib/utils';
+import type { ReactNode } from 'react';
 
 export default function DocsSidebarTitle({
   children,
@@ -6,8 +7,8 @@ export default function DocsSidebarTitle({
   offset,
   noSeparator
 }: {
-  children?: any;
-  extra?: any;
+  children?: ReactNode;
+  extra?: ReactNode;
   offset?: boolean;
   noSeparator?: boolean;
 }) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import ToggleChevron from '@repo/ui/util/ToggleChevron';
 import { cn } from '@repo/ui/lib/utils';
 
@@ -11,7 +11,7 @@ export default function TogglableContent({
 }: {
   title: string;
   className?: string;
-  children?: any;
+  children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
 

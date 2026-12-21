@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useContext } from 'react';
+import { ReactNode, useContext, type ComponentType } from 'react';
 import { CompassIcon, SearchIcon, XIcon } from 'lucide-react';
 import { cn } from '@repo/ui/lib/utils';
 import { Button } from '@repo/ui/components/button';
@@ -17,7 +17,7 @@ export function FloatingNavButton({
   setOpen,
   className
 }: {
-  icon: any;
+  icon: ComponentType<{ className?: string }>;
   open: boolean;
   setOpen: (open: boolean) => void;
   className?: string;

@@ -1,4 +1,5 @@
 import { cn } from '@repo/ui/lib/utils';
+import type { ComponentType, ReactNode } from 'react';
 
 export default function DetailCategory({
   icon: Icon,
@@ -6,10 +7,10 @@ export default function DetailCategory({
   innerClass,
   children
 }: {
-  icon: any;
+  icon: ComponentType<{ className?: string }>;
   className?: string;
   innerClass?: string;
-  children?: any;
+  children?: ReactNode;
 }) {
   return (
     <div className={cn('flex items-center space-x-2 text-secondary', className)}>

@@ -1,9 +1,9 @@
 'use client';
 
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState, type ComponentType, type ReactNode } from 'react';
 import DocsSidebarTitle from '@/components/docs/layout/DocsSidebarTitle';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@repo/ui/components/collapsible';
-import { usePathname } from '@/lib/locales/routing';
+import { usePathname } from '@repo/shared/navigation';
 import { ChevronDownIcon } from 'lucide-react';
 
 export default function CollapsibleDocsTreeBase({
@@ -13,9 +13,9 @@ export default function CollapsibleDocsTreeBase({
   children
 }: {
   title: string;
-  icon?: any;
+  icon?: ComponentType<{ className?: string }>;
   defaultOpen?: boolean;
-  children: any;
+  children: ReactNode;
 }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(true);

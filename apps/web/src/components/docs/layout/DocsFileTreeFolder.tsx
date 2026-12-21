@@ -4,15 +4,15 @@ import { ChevronDown } from 'lucide-react';
 import * as React from 'react';
 import { ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { cn } from '@repo/ui/lib/utils';
-import { usePathname } from '@/lib/locales/routing';
+import { usePathname } from '@repo/shared/navigation';
 import { LeftSidebarContext } from '@/components/docs/side/LeftSidebarContext';
 
 interface DocsFileTreeFolderProps {
-  name: any;
+  name: string;
   path: string;
   icon?: ReactNode;
   level: number;
-  children: any;
+  children: ReactNode;
 }
 
 export default function DocsFileTreeFolder({ name, path, icon, level, children }: DocsFileTreeFolderProps) {

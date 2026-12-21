@@ -2,7 +2,7 @@ import { cn } from '@repo/ui/lib/utils';
 import { ComponentPropsWithoutRef } from 'react';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
-import { LocaleLink } from '@/lib/locales/routing';
+import { LocaleLink } from '@repo/shared/navigation';
 
 type LinkProps = ComponentPropsWithoutRef<typeof LocaleLink> & {
   local?: boolean;

@@ -6,7 +6,7 @@ import { useContext } from 'react';
 import { useTranslations } from 'next-intl';
 import { DropdownMenuItem } from '@repo/ui/components/dropdown-menu';
 import { DropdownMenuContext } from '@/components/util/ContextDropdownMenu';
-import GenericDeleteModal from '@/components/modal/GenericDeleteModal';
+import { GenericDeleteModal } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';
 
 interface Properties {

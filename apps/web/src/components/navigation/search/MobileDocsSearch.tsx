@@ -1,85 +1,20 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ArrowLeftIcon, FileTextIcon, GlobeIcon, HouseIcon, LoaderCircleIcon, SearchIcon } from 'lucide-react';
+import { ArrowLeftIcon, GlobeIcon, HouseIcon, SearchIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
 import { useContext, useEffect, useRef, useState } from 'react';
-import type { WikiSearchResult, WikiSearchResults } from '@repo/service/client';
-import ImageWithFallback from '@/components/util/ImageWithFallback';
+import type { WikiSearchResults } from '@repo/service/client';
 import { useDebouncedCallback } from 'use-debounce';
 import { CSSTransition } from 'react-transition-group';
-import { NavLink } from '@/components/navigation/link/NavLink';
 import { SearchContext } from '@/components/navigation/search/SearchContext';
 import { cn } from '@repo/ui/lib/utils';
-import SearchResultBadge from '@/components/navigation/search/SearchResultBadge';
-import SearchResultTitle from '@/components/navigation/search/SearchResultTitle';
+import {
+  LoadingSearchState,
+  NoSearchResults,
+  SearchResultWidget
+} from '@/components/navigation/search/SearchResultWidget';
 import { MobileNavContext } from '@/components/docs/side/MobileNavContext';
-
-// TODO Deduplicate with DocsSearchBar
-function SearchResultWidget({ result }: { result: WikiSearchResult }) {
-  const t = useTranslations('ProjectTypes');
-  const u = useTranslations('SearchResultType');
-
-  return (
-    <NavLink
-      href={result.href}
-      className={`z-50 flex cursor-pointer flex-row gap-2 rounded-xs border border-secondary bg-primary-alt px-1 py-1.5 text-primary`}
-    >
-      <div className="size-[48px] shrink-0 overflow-hidden rounded-xs p-1">
-        <ImageWithFallback
-          src={result.icon_asset?.src}
-          width={48}
-          height={48}
-          alt={result.project_id}
-          fbIcon={FileTextIcon}
-          fixedSize
-        />
-      </div>
-      <div
-        className={`flex w-full flex-col justify-between overflow-hidden py-0.5 text-ellipsis [&_span]:overflow-hidden [&_span]:text-ellipsis`}
-      >
-        <SearchResultTitle result={result} />
-        {result.entry_type == 'project' ? (
-          <span className="text-secondary">
-            <span className="text-secondary">{t(result.project_type)}</span>
-          </span>
-        ) : (
-          <div className="flex flex-col gap-1">
-            <span className="text-md text-secondary">{result.project_name}</span>
-          </div>
-        )}
-      </div>
-      <div className="mx-1">
-        <SearchResultBadge variant={result.entry_type}>{u(result.entry_type)}</SearchResultBadge>
-      </div>
-    </NavLink>
-  );
-}
-
-function LoadingSearchState() {
-  const t = useTranslations('DocsSearchBar');
-
-  return (
-    <div
-      className={`z-50 flex h-16 flex-row items-center justify-center gap-2 rounded-xs border border-secondary bg-primary-alt px-1 py-1.5 text-secondary`}
-    >
-      <LoaderCircleIcon className="mr-2 h-5 w-5 animate-spin" />
-      {t('loading')}
-    </div>
-  );
-}
-
-function NoSearchResults() {
-  const t = useTranslations('DocsSearchBar');
-
-  return (
-    <div
-      className={`z-50 flex h-16 flex-row items-center justify-center gap-2 rounded-xs border border-secondary bg-primary-alt px-1 py-1.5 text-secondary`}
-    >
-      {t('no_results')}
-    </div>
-  );
-}
 
 function SearchScreen({ locale }: { locale: string }) {
   const t = useTranslations('DocsSearchBar');
@@ -174,16 +109,16 @@ function SearchScreen({ locale }: { locale: string }) {
               autoFocus
             />
           </div>
-          {loading && <LoadingSearchState />}
+          {loading && <LoadingSearchState mobile />}
 
           {!loading &&
             results &&
             (results.hits.length > 0 ? (
               <div className="slim-scrollbar flex h-[90vh] flex-col gap-2 overflow-y-auto">
-                {...results.hits.map((r) => <SearchResultWidget key={r.id} result={r} />)}
+                {...results.hits.map((r) => <SearchResultWidget key={r.id} result={r} mobile />)}
               </div>
             ) : (
-              <NoSearchResults />
+              <NoSearchResults mobile />
             ))}
         </div>
       </div>

@@ -2,7 +2,7 @@ import { Button } from '@repo/ui/components/button';
 import { TrashIcon } from 'lucide-react';
 import * as React from 'react';
 import { useTranslations } from 'next-intl';
-import GenericDeleteModal from '@/components/modal/GenericDeleteModal';
+import { GenericDeleteModal } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';
 
 interface Properties {

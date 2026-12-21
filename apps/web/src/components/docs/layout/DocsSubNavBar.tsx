@@ -3,7 +3,7 @@
 import { PlatformProject } from '@repo/shared/platforms';
 import { Button } from '@repo/ui/components/button';
 import { BookMarkedIcon, BoxIcon, HomeIcon } from 'lucide-react';
-import { LocaleLink, usePathname } from '@/lib/locales/routing';
+import { LocaleLink, usePathname } from '@repo/shared/navigation';
 import { cn } from '@repo/ui/lib/utils';
 import { useParams } from 'next/navigation';
 import DocsVersionSelector from '@/components/docs/versions/DocsVersionSelector';
@@ -20,7 +20,7 @@ function SubPage({
   disabled
 }: {
   title: string;
-  icon: any;
+  icon: React.ComponentType<{ className?: string }>;
   path: string;
   disabled?: boolean;
 }) {

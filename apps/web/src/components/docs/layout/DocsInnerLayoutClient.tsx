@@ -4,6 +4,7 @@ import { ProjectData } from '@sinytra/wiki-api-types';
 import { cn } from '@repo/ui/lib/utils';
 import DocsGuideFloatingNav from '@/components/docs/layout/DocsGuideFloatingNav';
 import FooterPlacements from '@/components/util/FooterPlacements';
+import type { ReactNode } from 'react';
 
 interface Props {
   title: string;
@@ -11,10 +12,10 @@ interface Props {
   version: string;
   locale: string;
   tree: FileTree;
-  children: any;
+  children: ReactNode;
 
-  rightSidebar?: any;
-  footer: any;
+  rightSidebar?: ReactNode;
+  footer: ReactNode;
 }
 
 export default function DocsInnerLayoutClient({ project, version, rightSidebar, footer, tree, children }: Props) {

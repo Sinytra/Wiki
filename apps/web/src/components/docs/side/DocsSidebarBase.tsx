@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@repo/ui/lib/utils';
-import { forwardRef, ReactNode, useContext } from 'react';
+import { forwardRef, ReactNode, useContext, type Ref } from 'react';
 import { MobileNavContext, NavMenuType } from '@/components/docs/side/MobileNavContext';
 import { XIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
@@ -11,7 +11,7 @@ export interface DocsSidebarBaseProps {
   className?: string;
   innerClassName?: string;
   tagName?: string;
-  children?: any;
+  children?: ReactNode;
   solid?: boolean;
   type: 'left' | 'right';
   placement?: ReactNode;
@@ -45,12 +45,19 @@ const DocsSidebarBase = forwardRef<HTMLElement, DocsSidebarBaseProps>(function D
   { title, className, innerClassName, tagName, children, type, solid, placement }: DocsSidebarBaseProps,
   ref
 ) {
-  const ContentDiv = tagName || ('div' as any);
-
   const { open, setOpen } = useContext(MobileNavContext)!;
   const isMenu = type === 'left';
   const menuType: NavMenuType = type === 'left' ? 'file-tree' : 'none';
   const styles = variants[type];
+
+  const contentClass = cn(
+    'mx-auto scrollbar-none h-full w-full max-w-lg space-y-2 overflow-y-auto overscroll-contain p-4',
+    'border-tertiary lg:border-0! mobile:rounded-t-sm mobile:border mobile:border-b-0',
+    'pt-4 pb-24',
+    styles.inner,
+    placement && 'wide-layout:flex wide-layout:flex-col wide-layout:gap-6',
+    innerClassName
+  );
 
   const content = (
     <>
@@ -70,6 +77,15 @@ const DocsSidebarBase = forwardRef<HTMLElement, DocsSidebarBaseProps>(function D
     </>
   );
 
+  const innerContent = placement ? (
+    <>
+      <div className="space-y-2">{content}</div>
+      {placement}
+    </>
+  ) : (
+    content
+  );
+
   return (
     <>
       <div
@@ -87,26 +103,15 @@ const DocsSidebarBase = forwardRef<HTMLElement, DocsSidebarBaseProps>(function D
           placement && 'mb-4'
         )}
       >
-        <ContentDiv
-          ref={ref}
-          className={cn(
-            'mx-auto scrollbar-none h-full w-full max-w-lg space-y-2 overflow-y-auto overscroll-contain p-4',
-            'border-tertiary lg:border-0! mobile:rounded-t-sm mobile:border mobile:border-b-0',
-            'pt-4 pb-24',
-            styles.inner,
-            placement && 'wide-layout:flex wide-layout:flex-col wide-layout:gap-6',
-            innerClassName
-          )}
-        >
-          {placement ? (
-            <>
-              <div className="space-y-2">{content}</div>
-              {placement}
-            </>
-          ) : (
-            content
-          )}
-        </ContentDiv>
+        {tagName === 'nav' ? (
+          <nav ref={ref as Ref<HTMLElement>} className={contentClass}>
+            {innerContent}
+          </nav>
+        ) : (
+          <div ref={ref as Ref<HTMLDivElement>} className={contentClass}>
+            {innerContent}
+          </div>
+        )}
       </aside>
     </>
   );

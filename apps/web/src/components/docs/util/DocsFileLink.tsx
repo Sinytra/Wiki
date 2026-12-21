@@ -1,10 +1,11 @@
 'use client';
 
 import { cn } from '@repo/ui/lib/utils';
-import { usePathname } from '@/lib/locales/routing';
+import { usePathname } from '@repo/shared/navigation';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
+import type { ReactNode } from 'react';
 
-export default function DocsFileLink({ href, children }: { href: string; children: any }) {
+export default function DocsFileLink({ href, children }: { href: string; children: ReactNode }) {
   const path = usePathname();
   const active = path === href;
 

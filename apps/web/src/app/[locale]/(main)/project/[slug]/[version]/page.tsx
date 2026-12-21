@@ -1,17 +1,13 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
-import platforms, { PlatformProject } from '@repo/shared/platforms';
-import projectInfo, { ResolvedLicense } from '@/lib/project/projectInfo';
-import { ProjectCategories } from '@/lib/project/projectTypes';
+import platforms from '@repo/shared/platforms';
+import projectInfo from '@/lib/project/projectInfo';
 import {
   BookMarkedIcon,
   BookOpenIcon,
   BookOpenTextIcon,
   BoxIcon,
   CodeIcon,
-  CopyrightIcon,
-  HelpCircleIcon,
   LinkIcon,
   MapIcon,
   PencilRulerIcon,
@@ -19,20 +15,27 @@ import {
   TagIcon
 } from 'lucide-react';
 import ExpandableDescription from '@/components/docs/layout/ExpandableDescription';
+import {
+  AvailableVersions,
+  ExternalLink,
+  LicenseBadge,
+  ProjectLicenseBody,
+  ProjectTags,
+  Section,
+  SubpageLink
+} from '@/components/docs/project/ProjectHomepageSections';
 import CurseForgeColorIcon from '@repo/ui/icons/CurseForgeColorIcon';
 import ModrinthIcon from '@repo/ui/icons/ModrinthIcon';
 import GitHubIcon from '@repo/ui/icons/GitHubIcon';
-import { cn } from '@repo/ui/lib/utils';
 import PageLink from '@/components/docs/PageLink';
 import DiscordIcon from '@repo/ui/icons/DiscordIcon';
-import { useTranslations } from 'next-intl';
 import { DEFAULT_WIKI_LICENSE } from '@repo/shared/constants';
-import TooltipText from '@/components/docs/shared/util/TooltipText';
 import DocsSubpageTitle from '@/components/docs/layout/DocsSubpageTitle';
 import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
 import DocsHomepage from '@/components/docs/DocsHomepage';
+import type { ReactNode } from 'react';
 
 export async function generateMetadata(props: { params: Promise<ProjectRouteParams> }): Promise<Metadata> {
   const { slug, version, locale } = await props.params;
@@ -60,160 +63,9 @@ interface PageProps {
   params: Promise<ProjectRouteParams>;
 }
 
-function Section({
-  title,
-  icon: Icon,
-  children,
-  className
-}: {
-  title: string;
-  icon: any;
-  children?: any;
-  className?: string;
-}) {
-  return (
-    <div className="mb-2 flex flex-col gap-4">
-      <h2 className="flex flex-row items-center gap-2 border-b border-secondary pb-2 text-xl">
-        <Icon className="h-5 w-5" />
-        {title}
-      </h2>
-      <div className={className}>{children}</div>
-    </div>
-  );
-}
-
-function SubpageLink({ title, icon: Icon, desc, href }: { title: string; icon: any; desc: string; href: string }) {
-  return (
-    <a href={`latest/${href}`}>
-      <div className="flex w-fit min-w-[17rem] flex-col gap-2 rounded-sm border border-tertiary bg-primary-alt/50 p-3 hover:bg-secondary/20">
-        <div className="flex flex-row items-center gap-3 text-lg">
-          <Icon className="h-5 w-5" />
-          {title}
-        </div>
-        <span className="text-sm text-secondary">{desc}</span>
-      </div>
-    </a>
-  );
-}
-
-function ExternalLink({
-  text,
-  icon: Icon,
-  href,
-  className
-}: {
-  text: string;
-  icon: any;
-  href: string;
-  className?: string;
-}) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer">
-      <div
-        className={cn(
-          `flex max-w-48 min-w-36 cursor-pointer flex-row items-center justify-center gap-2 rounded-sm border bg-gradient-to-b p-2 hover:to-60% sm:p-3`,
-          className
-        )}
-      >
-        <Icon className="size-4 shrink-0 sm:size-5" />
-        {text}
-      </div>
-    </a>
-  );
-}
-
-function AvailableVersions({ versions }: { versions: string[] }) {
-  return (
-    <TooltipText
-      hint={
-        <ul>
-          {...versions
-            .reverse()
-            .slice(1)
-            .map((s, i) => <li key={i}>{s}</li>)}
-        </ul>
-      }
-    >
-      {versions.length} game versions
-    </TooltipText>
-  );
-}
-
-function ProjectTags({ project }: { project: PlatformProject }) {
-  const categories = useTranslations('ProjectCategories');
-
-  return (
-    <div className="space-x-2">
-      {project.categories
-        .filter((t) => ProjectCategories[t] !== undefined)
-        .map((tag) => (
-          <span key={tag} className="rounded-md bg-secondary px-2 py-1 text-xs text-secondary-alt">
-            {categories(tag as any)}
-          </span>
-        ))}
-    </div>
-  );
-}
-
-function LicenseBadge({ name, icon: Icon, children }: { name: string; icon: any; children?: any }) {
-  return (
-    <div className="flex max-w-84 min-w-72 flex-col gap-2 rounded-sm border border-secondary/50 bg-primary-alt p-4">
-      <div className="flex flex-row items-center gap-3 text-base font-medium">
-        <Icon className="size-5 shrink-0" />
-        <span>{name}</span>
-      </div>
-
-      <hr className="mb-1" />
-
-      {children}
-    </div>
-  );
-}
-
-function ProjectLicenseBody({ license }: { license: ResolvedLicense | undefined | null }) {
-  const t = useTranslations('ProjectHomepage');
-
-  // None / unknown license
-  if (!license) {
-    return (
-      <p className="m-auto flex flex-row items-center gap-2 text-secondary">
-        <HelpCircleIcon className="size-4" />
-        {t('license.unknown')}
-      </p>
-    );
-  }
-
-  // All Rights Reserved
-  if (license.isDefaultArrLicense) {
-    return (
-      <div className="m-auto flex flex-row items-center gap-2">
-        <CopyrightIcon className="mb-0.5 w-4" />
-        <PageLink href="https://choosealicense.com/no-permission" target="_blank">
-          {t('license.arr')}
-        </PageLink>
-      </div>
-    );
-  }
-
-  const Wrapper = license.url
-    ? ({ children }: any) => (
-        <PageLink href={license.url!} className="text-center" target="_blank">
-          {children}
-        </PageLink>
-      )
-    : ({ children }: any) => children;
-
-  return (
-    <div className="m-auto flex flex-row items-center gap-2 text-center">
-      <Wrapper>{license.name}</Wrapper>
-    </div>
-  );
-}
-
 export default async function ProjectHomepage(props: PageProps) {
   const { slug, version, locale } = await props.params;
   const ctx = { id: slug, version, locale };
-  setContextLocale(locale);
   const [t, project] = await Promise.all([getTranslations('ProjectHomepage'), service.project.get(ctx)]);
   if (!project) {
     return notFound();
@@ -358,7 +210,7 @@ export default async function ProjectHomepage(props: PageProps) {
         <LicenseBadge name={t('license.wiki')} icon={BookOpenTextIcon}>
           <span className="text-center text-base">
             {t.rich('license.default', {
-              link: (chunks: any) => (
+              link: (chunks: ReactNode) => (
                 <PageLink href="/about/tos#copyright-policy" className="!text-base" target="_blank">
                   {chunks}
                 </PageLink>

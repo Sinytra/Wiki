@@ -1,6 +1,13 @@
-import { ReactElement } from 'react';
+import { ReactNode } from 'react';
 import { Alert, AlertDescription, AlertTitle, AlertVariant } from '@repo/ui/components/alert';
-import { InfoIcon, LightbulbIcon, MessageSquareWarningIcon, OctagonAlertIcon, TriangleAlertIcon } from 'lucide-react';
+import {
+  InfoIcon,
+  LightbulbIcon,
+  MessageSquareWarningIcon,
+  OctagonAlertIcon,
+  TriangleAlertIcon,
+  type LucideIcon
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import ToggleChevron from '@repo/ui/util/ToggleChevron';
 import { cn } from '@repo/ui/lib/utils';
@@ -19,10 +26,10 @@ interface Props {
   title?: string;
   collapsible?: boolean;
   collapsed?: boolean;
-  children?: ReactElement<any>;
+  children?: ReactNode;
 }
 
-const icons: { [key in AlertVariant]: any } = {
+const icons: { [key in AlertVariant]: LucideIcon } = {
   warning: TriangleAlertIcon,
   note: InfoIcon,
   tip: LightbulbIcon,

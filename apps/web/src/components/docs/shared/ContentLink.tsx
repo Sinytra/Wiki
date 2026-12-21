@@ -3,7 +3,7 @@ import { getContentLink } from '@repo/shared/gameContent';
 import { ComponentPropsWithoutRef } from 'react';
 import { ProjectContext } from '@repo/shared/types/service';
 import { DEFAULT_DOCS_VERSION, DEFAULT_LOCALE } from '@repo/shared/constants';
-import { LocaleLink } from '@/lib/locales/routing';
+import { LocaleLink } from '@repo/shared/navigation';
 
 type LinkProps = ComponentPropsWithoutRef<typeof LocaleLink> & {
   id: string;

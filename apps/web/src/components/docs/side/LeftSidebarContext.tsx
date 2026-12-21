@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useState } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 
 export interface LeftSidebarContext {
   folderStates: Record<number, string>;
@@ -12,7 +12,7 @@ export interface LeftSidebarContext {
 
 export const LeftSidebarContext = createContext<LeftSidebarContext | null>(null);
 
-export default function LeftSidebarContextProvider({ children }: { children: any }) {
+export default function LeftSidebarContextProvider({ children }: { children: ReactNode }) {
   const [folderStates, setFolderStates] = useState<Record<number, string>>({});
   const [scrollPos, setScrollPos] = useState<number>(0);
 

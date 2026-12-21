@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { cn } from '@repo/ui/lib/utils';
 
-export default function ExpandableDescription({ children }: { children?: any }) {
+export default function ExpandableDescription({ children }: { children?: ReactNode }) {
   const [expanded, setExpanded] = useState(false);
 
   return (

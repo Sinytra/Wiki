@@ -16,11 +16,12 @@ import {
   DialogTrigger
 } from '@repo/ui/components/dialog';
 import { useTranslations } from 'next-intl';
-import { useRouter } from '@/lib/locales/routing';
-import { FormRootError, useAction } from '@repo/forms/client';
-import type { FormActionResult } from '@repo/forms';
+import { useRouter } from '@repo/shared/navigation';
+import { FormActionResult } from '../index';
+import { useAction } from './useAction';
+import FormRootError from './FormRootError';
 
-interface Properties {
+export interface GenericDeleteModalProps {
   trigger: ReactNode;
   localeNamespace: string;
   formAction: () => Promise<FormActionResult>;
@@ -34,7 +35,7 @@ export default function GenericDeleteModal({
   formAction,
   redirectTo,
   onOpenChange
-}: Properties) {
+}: GenericDeleteModalProps) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const t = useTranslations(localeNamespace as never) as unknown as ReturnType<typeof useTranslations>;

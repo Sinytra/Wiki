@@ -11,11 +11,11 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
 };
 
 export default function ItemAssetDisplay({ asset, width, height, alt, title, noTitle, ...props }: Props) {
-  const imgRef = useRef(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [src, setSrc] = useState(asset.src);
 
   useEffect(() => {
-    const img = imgRef.current as any;
+    const img = imgRef.current;
     if (!img) return;
 
     const handleError = () => {

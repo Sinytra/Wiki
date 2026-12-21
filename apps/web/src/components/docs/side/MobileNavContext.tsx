@@ -1,7 +1,7 @@
 'use client';
 
-import { createContext, useEffect, useState } from 'react';
-import { usePathname } from '@/lib/locales/routing';
+import { createContext, useEffect, useState, type ReactNode } from 'react';
+import { usePathname } from '@repo/shared/navigation';
 
 export type NavMenuType = 'file-tree' | 'search' | 'project-nav' | 'site-nav' | 'none';
 
@@ -14,7 +14,7 @@ export interface MobileNavContext {
 
 export const MobileNavContext = createContext<MobileNavContext | null>(null);
 
-export default function MobileNavContextProvider({ children }: { children: any }) {
+export default function MobileNavContextProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState<NavMenuType>('none');
   const [hidden, setHidden] = useState(false);

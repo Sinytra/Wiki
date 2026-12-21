@@ -1,4 +1,3 @@
-import { setContextLocale } from '@/lib/locales/routing';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
 import { Button } from '@repo/ui/components/button';
 import { DoorOpenIcon, TrashIcon } from 'lucide-react';
@@ -13,7 +12,7 @@ import * as React from 'react';
 import { getGitHubAvatarUrl } from '@repo/shared/util';
 import AddProjectMemberForm from '@/components/dashboard/dev/modal/AddProjectMemberForm';
 import { handleAddProjectMember, handleRemoveProjectMember } from '@/lib/forms/projectActions';
-import GenericDeleteModal from '@/components/modal/GenericDeleteModal';
+import { GenericDeleteModal } from '@repo/forms/client';
 import navigation from '@/lib/discovery/navigation';
 import FormWrapper from '@/components/modal/FormWrapper';
 
@@ -74,7 +73,6 @@ function ProjectMemberWidget({
 
 export default async function DevProjectMembersPage(props: Properties) {
   const params = await props.params;
-  setContextLocale(params.locale);
   const t = await getTranslations('DevProjectMembersPage');
   const data = handleApiCall(await devProjectApi.getProjectMembers(params.project));
 

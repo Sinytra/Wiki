@@ -8,6 +8,7 @@ import ItemAsset from '@/components/docs/shared/asset/ItemAsset';
 import { ProjectContext } from '@repo/shared/types/service';
 import env from '@repo/shared/env';
 import InteractiveComponentPlaceholder from '@/components/docs/InteractiveComponentPlaceholder';
+import type { ReactNode } from 'react';
 
 interface Props {
   id: string;
@@ -32,7 +33,7 @@ export default async function RecipeUsage({ id, ctx }: Props) {
 
   const sorted = usage.sort((a, b) => (a.name && b.name ? a.name.localeCompare(b.name) : 0));
   const rendered = sorted.map((item) => {
-    const Wrapper = ({ children }: { children: any }) =>
+    const Wrapper = ({ children }: { children: ReactNode }) =>
       item.page_ref != null ? (
         <PageLink href={getResolvedItemLink(ctx, item)!}>{children}</PageLink>
       ) : (

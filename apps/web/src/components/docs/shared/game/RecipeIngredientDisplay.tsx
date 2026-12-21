@@ -17,23 +17,31 @@ export default function RecipeIngredientDisplay({
   ctx: ProjectContext;
 }) {
   const href = getResolvedItemLink(ctx, item);
-  const ContentDiv: any = href != null ? NavLink : 'div';
+  const content = (
+    <>
+      <div className="mx-1">
+        <RotatingItemDisplaySlot noTooltip noLink src={[item]} tag={tag} />
+      </div>
+      <span className={cn('font-medium text-ellipsis text-primary-alt', href && 'underline')}>
+        {item.name || (
+          <span className="block max-w-[8rem] overflow-hidden text-ellipsis">
+            {resourceLocation.extractPath(item.id)}
+          </span>
+        )}
+      </span>
+    </>
+  );
 
   return (
     <div className="inline-flex items-center">
       <span>{count}x</span>
-      <ContentDiv href={href} className="inline-flex items-center">
-        <div className="mx-1">
-          <RotatingItemDisplaySlot noTooltip noLink src={[item]} tag={tag} />
-        </div>
-        <span className={cn('font-medium text-ellipsis text-primary-alt', href && 'underline')}>
-          {item.name || (
-            <span className="block max-w-[8rem] overflow-hidden text-ellipsis">
-              {resourceLocation.extractPath(item.id)}
-            </span>
-          )}
-        </span>
-      </ContentDiv>
+      {href != null ? (
+        <NavLink href={href} className="inline-flex items-center">
+          {content}
+        </NavLink>
+      ) : (
+        <div className="inline-flex items-center">{content}</div>
+      )}
     </div>
   );
 }

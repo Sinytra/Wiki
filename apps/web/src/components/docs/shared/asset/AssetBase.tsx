@@ -1,4 +1,4 @@
-import type { ImgHTMLAttributes } from 'react';
+import type { ImgHTMLAttributes, ReactNode } from 'react';
 import service from '@/lib/service';
 import { AssetLocation } from '@repo/shared/assets';
 import { ProjectContext } from '@repo/shared/types/service';
@@ -7,7 +7,7 @@ interface AssetProps {
   ctx: ProjectContext | null;
   location: string;
   item?: boolean;
-  display: (props: { asset: AssetLocation }) => any;
+  display: (props: { asset: AssetLocation }) => ReactNode;
 }
 
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & AssetProps;

@@ -14,7 +14,7 @@ export default function ExpandableCategory({
   name: string;
   defaultOpen: boolean;
   className?: string;
-  children: any;
+  children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
 

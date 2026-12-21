@@ -1,83 +1,18 @@
 'use client';
 
 import { useDebouncedCallback } from 'use-debounce';
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import ImageWithFallback from '@/components/util/ImageWithFallback';
-import { FileTextIcon, GlobeIcon, HouseIcon, LoaderCircleIcon, SearchIcon } from 'lucide-react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { GlobeIcon, HouseIcon, SearchIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@repo/ui/lib/utils';
 import { useTranslations } from 'next-intl';
-import { NavLink } from '@/components/navigation/link/NavLink';
-import type { WikiSearchResult, WikiSearchResults } from '@repo/service/client';
+import type { WikiSearchResults } from '@repo/service/client';
 import { SearchContext } from '@/components/navigation/search/SearchContext';
-import SearchResultBadge from '@/components/navigation/search/SearchResultBadge';
-import SearchResultTitle from '@/components/navigation/search/SearchResultTitle';
-
-function SearchResultWidget({ result }: { result: WikiSearchResult }) {
-  const t = useTranslations('ProjectTypes');
-  const u = useTranslations('SearchResultType');
-
-  return (
-    <NavLink
-      href={result.href}
-      className={cn(
-        'z-50 flex cursor-pointer flex-row gap-2 bg-primary-alt px-1 py-1.5 text-primary',
-        'first:rounded-t-sm last:rounded-b-sm hover:bg-secondary'
-      )}
-    >
-      <div className="size-[48px] shrink-0 overflow-hidden rounded-xs p-1">
-        <ImageWithFallback
-          src={result.icon_asset?.src}
-          width={48}
-          height={48}
-          alt={result.project_id}
-          fbIcon={FileTextIcon}
-          fixedSize
-        />
-      </div>
-      <div
-        className={`flex w-full flex-col justify-between overflow-hidden py-0.5 text-ellipsis [&_span]:overflow-hidden [&_span]:text-ellipsis`}
-      >
-        <SearchResultTitle result={result} />
-        {result.entry_type == 'project' ? (
-          <span className="text-secondary">{t(result.project_type)}</span>
-        ) : (
-          <div className="flex flex-row gap-2">
-            <span className="text-md text-secondary">{result.project_name}</span>
-          </div>
-        )}
-      </div>
-      <div className="mx-1">
-        <SearchResultBadge variant={result.entry_type}>{u(result.entry_type)}</SearchResultBadge>
-      </div>
-    </NavLink>
-  );
-}
-
-function NoSearchResults() {
-  const t = useTranslations('DocsSearchBar');
-
-  return (
-    <div
-      className={`z-50 flex h-16 flex-row items-center justify-center gap-2 bg-primary-alt px-1 py-1.5 font-light text-secondary first:rounded-t-sm last:rounded-b-sm`}
-    >
-      {t('no_results')}
-    </div>
-  );
-}
-
-function LoadingSearchState() {
-  const t = useTranslations('DocsSearchBar');
-
-  return (
-    <div
-      className={`z-50 flex h-16 flex-row items-center justify-center gap-2 bg-primary-alt px-1 py-1.5 font-light text-secondary first:rounded-t-sm last:rounded-b-sm`}
-    >
-      <LoaderCircleIcon className="mr-2 h-5 w-5 animate-spin" />
-      {t('loading')}
-    </div>
-  );
-}
+import {
+  LoadingSearchState,
+  NoSearchResults,
+  SearchResultWidget
+} from '@/components/navigation/search/SearchResultWidget';
 
 function SearchOverlayFooter({
   canChangeScope,
@@ -99,16 +34,16 @@ function SearchOverlayFooter({
     >
       <div className="text-sm font-light">
         {t.rich('results', {
-          highlight: (chunks: any) => <span className="font-normal">{chunks}</span>,
+          highlight: (chunks: ReactNode) => <span className="font-normal">{chunks}</span>,
           count: visible,
           total
         })}
       </div>
       <div className="flex flex-row items-center gap-2">
         {canChangeScope && (
-          <span className="text-sm">{t.rich('switch', { kbd: (chunks: any) => <kbd>{chunks}</kbd> })}</span>
+          <span className="text-sm">{t.rich('switch', { kbd: (chunks: ReactNode) => <kbd>{chunks}</kbd> })}</span>
         )}
-        <span className="text-sm">{t.rich('close', { kbd: (chunks: any) => <kbd>{chunks}</kbd> })}</span>
+        <span className="text-sm">{t.rich('close', { kbd: (chunks: ReactNode) => <kbd>{chunks}</kbd> })}</span>
       </div>
     </div>
   );
@@ -167,14 +102,14 @@ export default function DocsSearchBar({ locale }: { locale: string }) {
   };
 
   // Close on ESC pressed
-  const onKeyDown = (e: any) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (project != null && e.key === 'Tab') {
       e.preventDefault();
       setLocal(!local);
     }
 
     if (e.key === 'Escape') {
-      e.target.blur();
+      e.currentTarget.blur();
     }
   };
 

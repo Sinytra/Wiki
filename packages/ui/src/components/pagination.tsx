@@ -32,7 +32,7 @@ type PaginationLinkProps = {
   React.ComponentProps<'a'>;
 
 const PaginationLink = ({ className, isActive, size = 'icon', ...props }: PaginationLinkProps) => (
-  //@ts-expect-error
+  // @ts-expect-error Next.js Link is incompatible with anchor element props
   <Link
     prefetch={false}
     aria-current={isActive ? 'page' : undefined}

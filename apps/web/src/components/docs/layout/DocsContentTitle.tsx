@@ -5,11 +5,12 @@ import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import LocalBadge from '@repo/ui/components/badge/LocalBadge';
+import type { ReactNode } from 'react';
 
 interface Props {
   project?: ProjectData;
   showHistory?: boolean;
-  children?: any;
+  children?: ReactNode;
   titleClassName?: string;
   className?: string;
 }
