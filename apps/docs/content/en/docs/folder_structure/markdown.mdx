@@ -29,7 +29,12 @@ For example:
 
 <!-- Works with plain img tags as well! -->
 <img src="@examplemod:generator" />
+
+<!-- Uses your project's modid as the namespace -->
+![](@:generator)
 ```
+
+See [Project namespace](#project-namespace) for more information about the shortened form.
 
 ### Alerts
 
@@ -116,6 +121,53 @@ Click [here]($tutorials/getting_started) to read the first tutorial.
 
 <!-- Link to heading -->
 []($tutorials/getting_started#next)
+```
+
+### Link shorthands
+
+Links to content and documentation pages can be written in a shorter form that is easier to read in the source file.
+
+#### Links without text
+
+When a link has no custom text, you can put its target directly in the square brackets and leave out the parentheses.
+This works for all wiki page links.
+
+```md
+<!-- Equal to [](@examplemod:electric_furnace) -->
+[@examplemod:electric_furnace]
+
+<!-- Equal to [](+pickaxes#usage) -->
+[+pickaxes#usage]
+
+<!-- Equal to []($tutorials/getting_started) -->
+[$tutorials/getting_started]
+```
+
+To display the text as is instead of creating a link, escape the opening bracket:<br/>
+`\[@examplemod:electric_furnace]`.
+
+#### Project namespace
+
+You can leave out the namespace of your own project's items and assets, but keep the colon. The wiki will fill in the
+`modid` from your [project metadata](wiki_meta).
+
+```md
+<!-- Same as [](@examplemod:electric_furnace) -->
+[](@:electric_furnace)
+
+<!-- Custom link text -->
+Click [here](@:electric_furnace) to learn more.
+
+<!-- Images -->
+![](@:item/electric_furnace)
+```
+
+IDs without a colon (e.g. `@diamond`) still refer to the `minecraft` namespace.
+
+Both shorthands can be combined, letting you shorten `[](@examplemod:electric_furnace)` to just:
+
+```md
+[@:electric_furnace]
 ```
 
 ### Hover text

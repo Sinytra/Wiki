@@ -37,7 +37,7 @@ export default function AssetDisplay({
   const parsedHeight = parseNum(height);
   const resolvedWidth = item ? (parsedWidth ?? 32) : parsedWidth;
   const resolvedHeight = item ? (parsedHeight ?? 32) : parsedHeight;
-  const resolvedAlt = alt || asset.id;
+  const resolvedAlt = alt || resourceLocation.toDisplayString(asset.id);
   const resolvedTitle = noTitle ? undefined : title || resourceLocation.parse(asset.id)?.path;
 
   const itemFallback = item ? (

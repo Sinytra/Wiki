@@ -6,7 +6,12 @@ import { assetPaths } from '@sinytra/wiki-wasm';
 import { LocalDocumentationSource } from './localDocsPages';
 
 async function resolveAsset(source: LocalDocumentationSource, id: ResourceLocation): Promise<AssetLocation | null> {
-  const src = `/api/docs/${encodeURIComponent(source.id)}/asset/${encodeURIComponent(resourceLocation.toString(id))}`;
+  const namespace = id.namespace || source.modid;
+  if (!namespace) {
+    return null;
+  }
+  const location = resourceLocation.toString({ ...id, namespace });
+  const src = `/api/docs/${encodeURIComponent(source.id)}/asset/${encodeURIComponent(location)}`;
   return { src, id: resourceLocation.toString(id) };
 }
 

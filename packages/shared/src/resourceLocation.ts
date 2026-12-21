@@ -10,6 +10,10 @@ function extractPath(loc: string) {
   return parse(loc)?.path ?? loc;
 }
 
+function toDisplayString(loc: string): string {
+  return loc.startsWith(':') ? loc.substring(1) : loc;
+}
+
 function parse(loc: string): ResourceLocation | null {
   if (loc.length === 0) {
     return null;
@@ -23,6 +27,7 @@ function parse(loc: string): ResourceLocation | null {
 
 export default {
   toString,
+  toDisplayString,
   parse,
   extractPath
 };

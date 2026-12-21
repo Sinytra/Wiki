@@ -8,6 +8,7 @@ import { matter } from 'vfile-matter';
 import { EXIT, SKIP, visit } from 'unist-util-visit';
 import type { Nodes, Paragraph, Root } from 'mdast';
 import remarkHint from './plugins/hint';
+import remarkLinkShorthand from './plugins/linkShorthand';
 import remarkAlert from './plugins/alert';
 import { cleanFrontmatter } from './util';
 
@@ -40,6 +41,7 @@ export async function describeMarkdown(source: string, maxLength = 160): Promise
       .use(remarkGfm)
       .use(remarkMath)
       .use(remarkHint)
+      .use(remarkLinkShorthand)
       .use(remarkAlert, { componentName: 'Callout' });
 
     const file = new VFile(cleanFrontmatter(source));

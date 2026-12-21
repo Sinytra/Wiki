@@ -24,6 +24,7 @@ import { rehypeMarkdownHeadings } from './plugins/headings';
 import { remarkMdxDisableExplicitJsx } from './plugins/inlining';
 import { rehypeCollectLinks } from './plugins/collect';
 import remarkHint from './plugins/hint';
+import remarkLinkShorthand from './plugins/linkShorthand';
 import remarkHeadingAttributes from './plugins/headingAttributes';
 import remarkElementAttributes from './plugins/elementAttributes';
 import remarkFigures from './plugins/figures';
@@ -111,6 +112,7 @@ async function renderDocumentationMarkdown(
         remarkMath,
         [remarkMdxDisableExplicitJsx, knownComponents],
         remarkHint,
+        remarkLinkShorthand,
         remarkDescribeMarkdown,
         remarkHeadingAttributes,
         remarkElementAttributes,
@@ -155,6 +157,7 @@ async function readProcessedFrontmatter(source: string): Promise<DocsEntryMetada
     .use(remarkParse)
     .use(remarkMdx)
     .use(remarkMath)
+    .use(remarkLinkShorthand)
     .use(remarkHeadingAttributes)
     .use(remarkElementAttributes)
     .use(remarkRehype, { allowDangerousHtml: true })
