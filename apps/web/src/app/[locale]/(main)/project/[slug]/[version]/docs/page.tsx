@@ -25,9 +25,9 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   setContextLocale(locale);
 
   const [project, t, indexPage] = await Promise.all([
-    service.getProject({ id: slug, version, locale }),
+    service.project.get({ id: slug, version, locale }),
     getTranslations('ProjectDocsHomepage'),
-    service.getDocsIndexPage({ id: slug, version, locale })
+    service.docs.getIndexPage({ id: slug, version, locale })
   ]);
   if (!project) {
     return {};
@@ -49,14 +49,14 @@ export default async function ProjectDocsHomepage(props: PageProps) {
   setContextLocale(locale);
   const t = await getTranslations('ProjectDocsHomepage');
 
-  const project = await service.getProject(ctx);
+  const project = await service.project.get(ctx);
   if (!project) {
     return notFound();
   }
 
   const [projectData, platformProject] = await Promise.all([
-    service.getBackendLayout(ctx),
-    service.getPlatformProjectOrNull(project)
+    service.project.layout(ctx),
+    service.project.platform(project)
   ]);
   if (!projectData || !platformProject) {
     return notFound();

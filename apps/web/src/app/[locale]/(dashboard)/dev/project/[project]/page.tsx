@@ -28,8 +28,8 @@ import DevProjectSectionTitle from '@/components/dashboard/dev/project/DevProjec
 import ProjectGitRevision from '@/components/dashboard/dev/project/ProjectGitRevision';
 import { ProjectPlatform } from '@repo/shared/types/platform';
 import { DevProjectData } from '@sinytra/wiki-api-types';
-import { handleApiCall } from '@/lib/service/serviceUtil';
-import devProjectApi from '@/lib/service/api/devProjectApi';
+import { handleApiCall } from '@/lib/apiCall';
+import { devProjectApi } from '@repo/service/server';
 import { ProjectStatus } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import LiveProjectDeployConnection from '@/components/dashboard/dev/project/LiveProjectDeployConnection';

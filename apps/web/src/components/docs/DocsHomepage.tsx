@@ -1,4 +1,4 @@
-import service from '@/lib/service';
+import { renderDocsIndexPage } from '@/lib/docs/render';
 import issuesApi from '@repo/shared/api/issuesApi';
 import markdown, { DocsEntryMetadata } from '@repo/markdown';
 import { RenderedMarkdownContent } from '@/components/docs/body/MarkdownContent';
@@ -29,7 +29,7 @@ export async function renderHomepage(
   ctx: ProjectContext
 ): Promise<RenderedHomepage | null | undefined> {
   try {
-    const result = await service.renderDocsIndexPage(ctx);
+    const result = await renderDocsIndexPage(ctx);
     if (result) {
       const content = <DocsEntryPage project={project} page={result} isIndexPage />;
       return { content, metadata: result.content.metadata };

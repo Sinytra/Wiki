@@ -12,7 +12,7 @@ export default async function PrefabObtaining(ctx: ProjectContext | ProjectConte
 
 async function BoundPrefabObtaining({ ctx }: { ctx: ProjectContentContext }) {
   const t = await getTranslations('PrefabObtaining');
-  const recipes = await service.getContentRecipeObtaining(ctx.contentId, ctx);
+  const recipes = await service.content.getRecipeObtaining(ctx.contentId, ctx);
 
   return (
     <div>

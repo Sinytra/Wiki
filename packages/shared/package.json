@@ -17,6 +17,8 @@
     "./commonNetwork": "./src/commonNetwork.ts",
     "./platforms": "./src/platforms.ts",
     "./resourceLocation": "./src/resourceLocation.ts",
+    "./schemas": "./src/schemas.ts",
+    "./gameContent": "./src/gameContent.ts",
     "./types/*": "./src/types/*.ts",
     "./util": "./src/util.ts"
   },
@@ -25,7 +27,8 @@
     "@repo/markdown": "workspace:*",
     "country-flag-icons": "^1.6.20",
     "next": "^16.4.6",
-    "react": "19.3.1"
+    "react": "19.3.1",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

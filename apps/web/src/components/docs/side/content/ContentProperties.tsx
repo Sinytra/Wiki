@@ -1,7 +1,7 @@
 import { ItemProperties, PageLinks, ProjectContentContext, ProjectContext } from '@repo/shared/types/service';
 import Asset from '@/components/docs/shared/asset/Asset';
 import { useTranslations } from 'next-intl';
-import { getContentLink, getVanillaWikiLink } from '@/lib/project/game/content';
+import { getContentLink, getVanillaWikiLink } from '@repo/shared/gameContent';
 import PageLink from '@/components/docs/PageLink';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import { ResolvedItemProperties, ResolvedItemProperty, resolveItemProperties } from '@/lib/project/game/properties';

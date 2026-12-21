@@ -2,7 +2,7 @@ import PageLink from '@/components/docs/PageLink';
 import { ComponentPropsWithoutRef } from 'react';
 import { ProjectContext } from '@repo/shared/types/service';
 import { LocaleLink } from '@/lib/locales/routing';
-import { getDocsLink } from '@/lib/project/game/content';
+import { getDocsLink } from '@repo/shared/gameContent';
 
 type LinkProps = Omit<ComponentPropsWithoutRef<typeof LocaleLink>, 'href'> & {
   path: string;

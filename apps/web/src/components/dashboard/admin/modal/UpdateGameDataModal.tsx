@@ -14,7 +14,7 @@ import {
 } from '@repo/ui/components/dialog';
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { updateGameDataSchema } from '@/lib/forms/schemas';
+import { updateGameDataSchema } from '@repo/shared/schemas';
 import { useTranslations } from 'next-intl';
 import { cn } from '@repo/ui/lib/utils';
 import { RefreshCcwIcon } from 'lucide-react';

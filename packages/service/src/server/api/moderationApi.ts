@@ -1,7 +1,7 @@
 import network from '@repo/shared/network';
 import { ApiCallResult, ApiRouteParameters } from '@repo/shared/commonNetwork';
 import { z } from 'zod';
-import { projectReportSchema, ruleProjectReportSchema } from '@/lib/forms/schemas';
+import { projectReportSchema, ruleProjectReportSchema } from '@repo/shared/schemas';
 import { PaginatedData, ReportInfo } from '@sinytra/wiki-api-types';
 
 async function submitProjectReport(body: z.infer<typeof projectReportSchema>): Promise<ApiCallResult> {

@@ -13,7 +13,7 @@ interface AssetProps {
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & AssetProps;
 
 export default async function AssetBase({ location, ctx, item, display: Display, ...props }: Props) {
-  const resultAsset = item ? await service.getItemAsset(location, ctx) : await service.getAsset(location, ctx);
+  const resultAsset = item ? await service.assets.getItem(location, ctx) : await service.assets.get(location, ctx);
 
   return resultAsset ? (
     <Display asset={resultAsset} {...props} />

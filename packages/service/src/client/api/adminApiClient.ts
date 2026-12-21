@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { updateGameDataSchema } from '@/lib/forms/schemas';
+import { updateGameDataSchema } from '@repo/shared/schemas';
 import commonNetwork, { ApiCallResult } from '@repo/shared/commonNetwork';
 
 async function updateGameData(body: z.infer<typeof updateGameDataSchema>): Promise<ApiCallResult> {

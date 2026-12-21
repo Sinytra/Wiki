@@ -17,8 +17,8 @@ export async function GET(request: Request, props: Props) {
   let project;
   let page;
   try {
-    project = await service.getProject(ctx);
-    page = await service.getProjectContentPage(ref, ctx);
+    project = await service.project.get(ctx);
+    page = await service.content.getPage(ref, ctx);
   } catch (e) {
     return plainTextError(`Failed to read game content page '${ref}' of project '${slug}'.`, e);
   }

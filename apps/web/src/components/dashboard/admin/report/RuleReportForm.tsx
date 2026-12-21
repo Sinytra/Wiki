@@ -5,7 +5,7 @@ import * as React from 'react';
 import { useRef } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { ruleProjectReportSchema } from '@/lib/forms/schemas';
+import { ruleProjectReportSchema } from '@repo/shared/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';

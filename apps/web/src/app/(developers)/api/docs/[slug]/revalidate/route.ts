@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import cacheUtil from '@/lib/cacheUtil';
+import { cacheUtil } from '@repo/service/server';
 
 // Internal BE->FE route used to revalidate docs page cache for new deployments
 export async function POST(request: NextRequest, props: { params: Promise<{ slug: string }> }) {

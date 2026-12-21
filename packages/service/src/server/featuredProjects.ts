@@ -1,7 +1,7 @@
 import platforms, { IdentifiableProject, PlatformProject } from '@repo/shared/platforms';
 import { ProjectPlatform } from '@repo/shared/types/platform';
-import projectApi from '@/lib/service/api/projectApi';
-import posthog from '@/lib/service/external/posthog';
+import projectApi from './api/projectApi';
+import posthog from './external/posthog';
 import { ProjectType } from '@sinytra/wiki-api-types';
 
 export interface FeaturedProject {

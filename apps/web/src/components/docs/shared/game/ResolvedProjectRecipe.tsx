@@ -18,7 +18,7 @@ interface Properties {
 }
 
 async function createDisplayItem(item: ResolvedItem): Promise<DisplayItem> {
-  const asset = await service.getItemAsset(item.id, { id: item.project });
+  const asset = await service.assets.getItem(item.id, { id: item.project });
   return asset
     ? ({ ...item, asset } satisfies DisplayItem)
     : ({
@@ -44,7 +44,7 @@ async function RecipeBody({
   type: GameRecipeType;
   ctx: ProjectContext;
 }) {
-  const background = await service.getAsset(type.background, ctx);
+  const background = await service.assets.get(type.background, ctx);
   if (!background) {
     console.warn(`Missing background for recipe type ${type.id}: ${type.background}`);
   }
@@ -126,7 +126,7 @@ export default async function ResolvedProjectRecipe({ recipe, embedded, ctx }: P
     return <InteractiveComponentPlaceholder />;
   }
 
-  const recipeType = await service.getRecipeType(recipe.type, ctx);
+  const recipeType = await service.content.getRecipeType(recipe.type, ctx);
   if (!recipeType) {
     return null; // TODO
   }

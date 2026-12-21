@@ -15,7 +15,7 @@ export default async function BrowseProjectList({
   types: string | null;
   sort: string | null;
 }) {
-  const results = await service.searchProjects(query, page, types, sort);
+  const results = await service.search.projects(query, page, types, sort);
 
   const t = await getTranslations('BrowsePage');
 

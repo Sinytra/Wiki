@@ -1,7 +1,7 @@
 import service from '@/lib/service';
 import { getCanonicalLocalePrefix, pageTranslations } from '@/lib/seo';
 import { plainTextError, plainTextNotFound, rawPageResponse } from '@/lib/discovery/rawPage';
-import { constructPagePath } from '@/lib/service/serviceUtil';
+import { constructPagePath } from '@repo/service/server';
 import { DocsRouteParams } from '@repo/shared/types/routes';
 import { docsPagePath } from '@/lib/discovery/navigation';
 
@@ -17,8 +17,8 @@ export async function GET(request: Request, props: Props) {
   let project;
   let page;
   try {
-    project = await service.getProject(ctx);
-    page = await service.getDocsPage(path, false, ctx);
+    project = await service.project.get(ctx);
+    page = await service.docs.getPage(path, false, ctx);
   } catch (e) {
     return plainTextError(`Failed to read documentation page '${constructPagePath(path)}' of project '${slug}'.`, e);
   }

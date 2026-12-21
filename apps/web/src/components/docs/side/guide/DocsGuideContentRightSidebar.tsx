@@ -20,7 +20,7 @@ export default async function DocsGuideContentRightSidebar({
   placement
 }: ContentRightSidebarProps) {
   const t = await getTranslations('DocsContentRightSidebar');
-  const iconUrl = frontmatter.icon != null ? await service.getAsset(frontmatter.icon, ctx) : null;
+  const iconUrl = frontmatter.icon != null ? await service.assets.get(frontmatter.icon, ctx) : null;
 
   return (
     <DocsSidebarBase type="right" title={t('title')} className="shrink-0" placement={placement}>

@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_ENABLE_LOCAL_PREVIEW: 'true',
     NEXT_PUBLIC_BUILTIN_ASSET_SOURCES: 'https://r2.sinytra.org/'
   },
-  transpilePackages: ['@repo/ui'],
+  transpilePackages: ['@repo/ui', '@repo/service'],
   serverExternalPackages: ['@sinytra/wiki-wasm'],
   experimental: {
     optimizePackageImports: ['shiki']

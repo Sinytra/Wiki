@@ -16,7 +16,7 @@ import { Input } from '@repo/ui/components/input';
 import { Button } from '@repo/ui/components/button';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { projectUpdateSourceSchema } from '@/lib/forms/schemas';
+import { projectUpdateSourceSchema } from '@repo/shared/schemas';
 import * as React from 'react';
 import { useState } from 'react';
 import { toast } from 'sonner';

@@ -5,8 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import DevProjectItemsTable from '@/components/dashboard/dev/table/DevProjectItemsTable';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
 import * as React from 'react';
-import devProjectApi from '@/lib/service/api/devProjectApi';
-import { handleApiCall } from '@/lib/service/serviceUtil';
+import { devProjectApi } from '@repo/service/server';
+import { handleApiCall } from '@/lib/apiCall';
 
 type Properties = {
   params: Promise<{

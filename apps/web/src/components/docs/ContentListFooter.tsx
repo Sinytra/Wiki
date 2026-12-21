@@ -6,7 +6,7 @@ import { ContentFileTreeEntry, ProjectData } from '@sinytra/wiki-api-types';
 import { useTranslations } from 'next-intl';
 import { cn } from '@repo/ui/lib/utils';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
-import { getInternalWikiLink } from '@/lib/project/game/content';
+import { getInternalWikiLink } from '@repo/shared/gameContent';
 
 interface Props {
   currentId: string;

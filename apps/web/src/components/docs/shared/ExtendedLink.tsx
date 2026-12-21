@@ -1,7 +1,7 @@
 import { ComponentPropsWithoutRef } from 'react';
 import { PageLinks, ProjectContext } from '@repo/shared/types/service';
 import PageLink from '@/components/docs/PageLink';
-import { resolveLink, TargetLink } from '@/lib/project/game/content';
+import { resolveLink, TargetLink } from '@repo/shared/gameContent';
 import { useTranslations } from 'next-intl';
 
 type LinkProps = ComponentPropsWithoutRef<typeof PageLink> & {

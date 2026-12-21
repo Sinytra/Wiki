@@ -1,8 +1,8 @@
 import { AssetLocation } from '@repo/shared/assets';
-import { constructPagePath } from '@/lib/service/serviceUtil';
+import { constructPagePath } from './serviceUtil';
 import { ContentFileTree, ProjectContext, ServiceProvider, ServiceProviderFactory } from '@repo/shared/types/service';
 import resourceLocation, { DEFAULT_NAMESPACE } from '@repo/shared/resourceLocation';
-import browseApi from '@/lib/service/api/browseApi';
+import browseApi from './api/browseApi';
 import network from '@repo/shared/network';
 import { ApiRouteParameters, RequestOptions } from '@repo/shared/commonNetwork';
 import {
@@ -15,7 +15,7 @@ import {
   ResourceLocation,
   TreeResponse
 } from '@sinytra/wiki-api-types';
-import commonService from '@/lib/service/commonService';
+import commonService from '../shared/commonService';
 
 async function sendApiRequest(
   project: string,

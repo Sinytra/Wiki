@@ -22,7 +22,7 @@ import {
 } from '@repo/ui/components/dialog';
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { revalidateCacheSchema } from '@/lib/forms/schemas';
+import { revalidateCacheSchema } from '@repo/shared/schemas';
 import { Input } from '@repo/ui/components/input';
 import { useTranslations } from 'next-intl';
 import { cn } from '@repo/ui/lib/utils';

@@ -2,7 +2,7 @@
 
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@repo/ui/components/form';
 import * as React from 'react';
-import { addProjectMemberSchema } from '@/lib/forms/schemas';
+import { addProjectMemberSchema } from '@repo/shared/schemas';
 import { Input } from '@repo/ui/components/input';
 import { useTranslations } from 'next-intl';
 import { PlusIcon } from 'lucide-react';

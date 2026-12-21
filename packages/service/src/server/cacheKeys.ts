@@ -1,6 +1,6 @@
 import { IdentifiableProject } from '@repo/shared/platforms';
 import { ProjectContentContext, ProjectContext } from '@repo/shared/types/service';
-import { CacheKeyInput } from '@/lib/requestCache';
+import { CacheKeyInput } from './requestCache';
 
 function contextParts(ctx: ProjectContext): readonly unknown[] {
   return [ctx.id, ctx.version ?? null, ctx.locale ?? null];

@@ -1,10 +1,10 @@
 import { setContextLocale } from '@/lib/locales/routing';
-import adminApi from '@/lib/service/api/adminApi';
+import { adminApi } from '@repo/service/server';
 import { parseAsInteger, parseAsString } from 'nuqs/server';
 import { getTranslations } from 'next-intl/server';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
 import * as React from 'react';
-import { handleApiCall } from '@/lib/service/serviceUtil';
+import { handleApiCall } from '@/lib/apiCall';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { LocaleRouteParams, TableSearchParams } from '@repo/shared/types/routes';
 import AdminProjectsTable from '@/components/dashboard/admin/table/AdminProjectsTable';

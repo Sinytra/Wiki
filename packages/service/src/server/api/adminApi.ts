@@ -10,7 +10,7 @@ import {
 import network from '@repo/shared/network';
 import { ApiCallResult, ApiRouteParameters } from '@repo/shared/commonNetwork';
 import { z } from 'zod';
-import { createAccessKeySchema } from '@/lib/forms/schemas';
+import { createAccessKeySchema } from '@repo/shared/schemas';
 
 async function getSystemInfo(parameters: ApiRouteParameters): Promise<ApiCallResult<SystemInfoResponse>> {
   return network.resolveApiCall(() => network.sendSimpleRequest('system/info', { parameters }));

@@ -18,7 +18,7 @@ async function BoundProjectRecipe({ id, ctx }: Props) {
     return <InteractiveComponentPlaceholder />;
   }
 
-  const recipe = await service.getProjectRecipe(id, ctx);
+  const recipe = await service.content.getRecipe(id, ctx);
   if (!recipe) {
     return null;
   }

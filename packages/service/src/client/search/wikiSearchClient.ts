@@ -1,6 +1,6 @@
 'use client';
 
-import { SearchResult, WikiSearchResult, WikiSearchResults } from '@/lib/service/search';
+import { SearchResult, WikiSearchResult, WikiSearchResults } from './types';
 import { SearchClient as TypesenseSearchClient, DocumentSchema, SearchResponse, SearchParams } from 'typesense';
 import type { SearchResponseHit } from 'typesense/lib/Typesense/Documents';
 import {
@@ -10,11 +10,11 @@ import {
   ServerError,
   TypesenseError
 } from 'typesense/lib/Typesense/Errors';
-import { getDocsLink, getInternalWikiLink, getWikiProjectLink } from '@/lib/project/game/content';
+import { getDocsLink, getInternalWikiLink, getWikiProjectLink } from '@repo/shared/gameContent';
 import { DEFAULT_DOCS_VERSION } from '@repo/shared/constants';
 import { AssetLocation } from '@repo/shared/assets';
 import { ProjectContext } from '@repo/shared/types/service';
-import commonService from '@/lib/service/commonService';
+import commonService from '../../shared/commonService';
 
 async function searchWiki(query: string, locale: string, projectId: string | null): Promise<WikiSearchResults> {
   try {

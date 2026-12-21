@@ -1,5 +1,5 @@
 import RotatingItemDisplaySlot from '@/components/docs/shared/game/RotatingItemDisplaySlot';
-import { getResolvedItemLink } from '@/lib/project/game/content';
+import { getResolvedItemLink } from '@repo/shared/gameContent';
 import { cn } from '@repo/ui/lib/utils';
 import { DisplayItem, ProjectContext } from '@repo/shared/types/service';
 import { NavLink } from '@/components/navigation/link/NavLink';

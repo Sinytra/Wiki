@@ -8,20 +8,22 @@ import {
   removeProjectMemberSchema,
   revalidateCacheSchema,
   ruleProjectReportSchema
-} from '@/lib/forms/schemas';
-import cacheUtil from '@/lib/cacheUtil';
+} from '@repo/shared/schemas';
+import {
+  adminApi,
+  authApi,
+  browseApi,
+  cacheUtil,
+  devProjectApi,
+  moderationApi,
+  projectApi
+} from '@repo/service/server';
 import authSession from '@/lib/authSession';
 import { revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
-import authApi from '@/lib/service/api/authApi';
-import devProjectApi from '@/lib/service/api/devProjectApi';
-import projectApi from '@/lib/service/api/projectApi';
-import moderationApi from '@/lib/service/api/moderationApi';
-import adminApi from '@/lib/service/api/adminApi';
 import { CreateAccessKeyResponse } from '@sinytra/wiki-api-types';
 import forms, { asFormResponse, FormActionResult } from '@/lib/forms/forms';
 import { ProjectFlag } from '@sinytra/wiki-api-types';
-import browseApi from '@/lib/service/api/browseApi';
 
 export async function handleDeleteProjectForm(id: string): Promise<FormActionResult> {
   const response = await projectApi.deleteProject(id);

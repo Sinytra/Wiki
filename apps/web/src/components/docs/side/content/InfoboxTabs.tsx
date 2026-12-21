@@ -12,7 +12,7 @@ export interface Props {
 }
 
 async function TabDisplayAsset({ id, ctx }: { id: string; ctx: ProjectContext }) {
-  const icon = await service.getAsset(id, ctx);
+  const icon = await service.assets.get(id, ctx);
 
   return (
     <ImageWithFallback
@@ -41,7 +41,7 @@ export default async function InfoboxTabs({ tabs, ctx }: Props) {
     return <TabDisplay tab={tabs[0]} ctx={ctx} />;
   }
 
-  const icons = await Promise.all(tabs.map((tab) => (tab.display[0] ? service.getAsset(tab.display[0], ctx) : null)));
+  const icons = await Promise.all(tabs.map((tab) => (tab.display[0] ? service.assets.get(tab.display[0], ctx) : null)));
 
   return (
     <div className="flex flex-col">

@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@repo/ui/components/button';
 import { useTranslations } from 'next-intl';
-import { projectUpdateSchema } from '@/lib/forms/schemas';
+import { projectUpdateSchema } from '@repo/shared/schemas';
 import * as React from 'react';
 import { useRouter } from '@/lib/locales/routing';
 import { DevProjectData } from '@sinytra/wiki-api-types';

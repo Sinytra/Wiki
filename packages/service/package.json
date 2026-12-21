@@ -1,0 +1,28 @@
+{
+  "name": "@repo/service",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "exports": {
+    "./server": "./src/server/index.ts",
+    "./client": "./src/client/index.ts"
+  },
+  "dependencies": {
+    "@repo/shared": "workspace:*",
+    "next": "^16.4.6",
+    "normalize-url": "^8.1.1",
+    "react": "19.3.1",
+    "typesense": "^3.0.6",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@sinytra/wiki-api-types": "^0.1.28",
+    "@types/node": "^20.19.43",
+    "@types/react": "19.3.0",
+    "eslint": "^9.39.5"
+  }
+}

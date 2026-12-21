@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import devProjectApi, { DeployCredentials } from '@/lib/service/api/devProjectApi';
+import { devProjectApi, type DeployCredentials } from '@repo/service/server';
 
 const AUTH_PREFIX = /^(bearer|token)\s+/i;
 const JWT_SEGMENT_COUNT = 3;

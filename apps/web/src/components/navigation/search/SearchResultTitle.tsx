@@ -1,5 +1,5 @@
 import { ChevronRightIcon } from 'lucide-react';
-import { WikiSearchResult } from '@/lib/service/search';
+import { WikiSearchResult } from '@repo/service/client';
 
 export default function SearchResultTitle({ result }: { result: WikiSearchResult }) {
   if (!result.matched_heading) {

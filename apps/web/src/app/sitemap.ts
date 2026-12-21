@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { DEFAULT_DOCS_VERSION, DEFAULT_LOCALE } from '@repo/shared/constants';
-import projectApi from '@/lib/service/api/projectApi';
+import { projectApi } from '@repo/service/server';
 import locales, { DEFAULT_LOCALE_CODE, Language } from '@repo/shared/locales';
 import { LocalizedPath } from '@/lib/seo';
 

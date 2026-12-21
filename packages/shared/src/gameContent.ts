@@ -1,7 +1,7 @@
-import resourceLocation, { DEFAULT_NAMESPACE } from '@repo/shared/resourceLocation';
+import resourceLocation, { DEFAULT_NAMESPACE } from './resourceLocation';
 
-import { PageLinks, ProjectContext } from '@repo/shared/types/service';
-import { ProjectRouteParams } from '@repo/shared/types/routes';
+import { PageLinks, ProjectContext } from './types/service';
+import { ProjectRouteParams } from './types/routes';
 import { ResolvedItem, ResolvedLink, ResolvedLinkType } from '@sinytra/wiki-api-types';
 
 export type TargetLink = {

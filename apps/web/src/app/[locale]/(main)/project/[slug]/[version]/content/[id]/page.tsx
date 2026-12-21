@@ -21,6 +21,7 @@ import DocsFloatingNav from '@/components/docs/layout/DocsFloatingNav';
 import FooterPlacements from '@/components/util/FooterPlacements';
 import DocsRelatedPages from '@/components/docs/side/DocsRelatedPages';
 import ImageZoomProvider from '@/components/docs/shared/zoom/ImageZoomProvider';
+import { renderProjectContentPage } from '@/lib/docs/render';
 
 interface Props {
   params: Promise<{
@@ -37,14 +38,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const id = decodeURIComponent(encodedId);
   const ctx = { id: slug, version, locale, contentId: id } satisfies ProjectContentContext;
 
-  const project = await service.getProject(ctx);
+  const project = await service.project.get(ctx);
   if (!project) {
     return {};
   }
 
   const [page, platformProject] = await Promise.all([
-    service.getProjectContentPage(id, ctx),
-    service.getPlatformProjectOrNull(project)
+    service.content.getPage(id, ctx),
+    service.project.platform(project)
   ]);
   if (!page || !platformProject) {
     return {};
@@ -53,7 +54,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const descriptionPromise = (async () => {
     try {
-      const rendered = await service.renderProjectContentPage(id, ctx);
+      const rendered = await renderProjectContentPage(id, ctx);
       return rendered?.content.description;
     } catch {
       return markdown.describeMarkdown(page.content);
@@ -62,9 +63,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const [iconUrl, description] = await Promise.all([
     frontmatter.icon
-      ? service.getAsset(frontmatter.icon, ctx)
+      ? service.assets.get(frontmatter.icon, ctx)
       : frontmatter.id?.[0]
-        ? service.getItemAsset(frontmatter.id[0], ctx)
+        ? service.assets.getItem(frontmatter.id[0], ctx)
         : Promise.resolve(null),
     descriptionPromise
   ]);
@@ -100,7 +101,7 @@ export default async function ContentEntryPage(props: Props) {
   } satisfies ProjectContentContext;
 
   const [project, t, u] = await Promise.all([
-    service.getProject(ctx),
+    service.project.get(ctx),
     getTranslations('DocsContentRightSidebar'),
     getTranslations('ContentChangelog')
   ]);
@@ -111,7 +112,7 @@ export default async function ContentEntryPage(props: Props) {
   let page: RenderedDocsPage | null;
   let contents: ContentFileTree | null;
   try {
-    [page, contents] = await Promise.all([service.renderProjectContentPage(ref, ctx), service.getProjectContents(ctx)]);
+    [page, contents] = await Promise.all([renderProjectContentPage(ref, ctx), service.content.getTree(ctx)]);
   } catch (e) {
     console.error('FATAL error rendering content page', e);
 

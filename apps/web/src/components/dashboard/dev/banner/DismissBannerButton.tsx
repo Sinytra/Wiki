@@ -4,7 +4,7 @@ import { XIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
 import { FormActionResult, useFormHandlingAction } from '@/lib/forms/forms';
 import { useForm } from 'react-hook-form';
-import { emptySchema } from '@/lib/forms/schemas';
+import { emptySchema } from '@repo/shared/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from '@/lib/locales/routing';
 import { z } from 'zod';

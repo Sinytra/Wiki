@@ -1,6 +1,6 @@
 import network from '@repo/shared/network';
 import { ApiCallResult, ApiRouteParameters } from '@repo/shared/commonNetwork';
-import cacheUtil from '@/lib/cacheUtil';
+import cacheUtil from '../cacheUtil';
 import {
   DeploymentInfo,
   PaginatedData,
@@ -10,7 +10,7 @@ import {
   UserProjectsResponse
 } from '@sinytra/wiki-api-types';
 import { z } from 'zod';
-import { addProjectMemberSchema, projectUpdateSchema, removeProjectMemberSchema } from '@/lib/forms/schemas';
+import { addProjectMemberSchema, projectUpdateSchema, removeProjectMemberSchema } from '@repo/shared/schemas';
 import {
   DevProjectVersions,
   ProjectContentPages,

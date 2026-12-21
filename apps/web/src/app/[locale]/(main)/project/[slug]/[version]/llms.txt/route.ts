@@ -63,12 +63,12 @@ export async function GET(_request: Request, props: Props) {
   let project, projectData, indexPage;
   let platformProject: PlatformProject | null = null;
   try {
-    project = await service.getProject(ctx);
+    project = await service.project.get(ctx);
     if (project) {
       [projectData, platformProject, indexPage] = await Promise.all([
-        service.getBackendLayout(ctx),
-        service.getPlatformProjectOrNull(project),
-        service.getDocsIndexPage(ctx)
+        service.project.layout(ctx),
+        service.project.platform(project),
+        service.docs.getIndexPage(ctx)
       ]);
     }
   } catch (e) {

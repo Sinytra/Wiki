@@ -7,8 +7,8 @@ import { AlertCircleIcon, ShieldCheckIcon, TriangleAlertIcon } from 'lucide-reac
 import DevProjectSectionTitle from '@/components/dashboard/dev/project/DevProjectSectionTitle';
 import { cn } from '@repo/ui/lib/utils';
 import ProjectIssuesList from '@/components/dashboard/dev/project/ProjectIssuesList';
-import { handleApiCall } from '@/lib/service/serviceUtil';
-import devProjectApi from '@/lib/service/api/devProjectApi';
+import { handleApiCall } from '@/lib/apiCall';
+import { devProjectApi } from '@repo/service/server';
 import { ProjectIssueInfo, ProjectIssueLevel } from '@sinytra/wiki-api-types';
 
 type ProjectIssueStats = { [key in ProjectIssueLevel]?: number };

@@ -23,7 +23,7 @@ import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { Textarea } from '@repo/ui/components/textarea';
 import { flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
-import { projectReportSchema } from '@/lib/forms/schemas';
+import { projectReportSchema } from '@repo/shared/schemas';
 import FormSubmitButton from '@repo/ui/components/forms/FormSubmitButton';
 import { ReportType } from '@sinytra/wiki-api-types';
 

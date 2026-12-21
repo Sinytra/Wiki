@@ -19,8 +19,8 @@ import DeleteAccountForm from '@/components/dashboard/dev/settings/DeleteAccount
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
-import { handleApiCall } from '@/lib/service/serviceUtil';
-import authApi from '@/lib/service/api/authApi';
+import { handleApiCall } from '@/lib/apiCall';
+import { authApi } from '@repo/service/server';
 import { UserProfile } from '@sinytra/wiki-api-types';
 import AdminBadge from '@repo/ui/components/badge/AdminBadge';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';

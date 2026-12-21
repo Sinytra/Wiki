@@ -12,8 +12,8 @@ export async function GET(request: Request, props: { params: Promise<ProjectRout
   let project;
   let page;
   try {
-    project = await service.getProject(ctx);
-    page = await service.getDocsIndexPage(ctx);
+    project = await service.project.get(ctx);
+    page = await service.docs.getIndexPage(ctx);
   } catch (e) {
     return plainTextError(`Failed to read the documentation homepage of project '${slug}'.`, e);
   }

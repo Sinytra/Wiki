@@ -8,7 +8,7 @@ import { ContentFileTree, ProjectContext } from '@repo/shared/types/service';
 import { ContentFileTreeEntry } from '@sinytra/wiki-api-types';
 import { useTranslations } from 'next-intl';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import { getInternalWikiLink } from '@/lib/project/game/content';
+import { getInternalWikiLink } from '@repo/shared/gameContent';
 import { Fragment } from 'react';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -25,7 +25,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   setContextLocale(locale);
 
   const [project, t] = await Promise.all([
-    service.getProject({ id: slug, version, locale }),
+    service.project.get({ id: slug, version, locale }),
     getTranslations('ProjectContentPage')
   ]);
   if (!project) {
@@ -131,14 +131,14 @@ export default async function ProjectPage(props: Props) {
   const ctx = { id: slug, version, locale };
   setContextLocale(locale);
 
-  const [project, t] = await Promise.all([service.getProject(ctx), getTranslations('ProjectContentPage')]);
+  const [project, t] = await Promise.all([service.project.get(ctx), getTranslations('ProjectContentPage')]);
   if (!project) {
     return notFound();
   }
 
   const [platformProject, contents] = await Promise.all([
-    service.getPlatformProjectOrNull(project),
-    service.getProjectContents(ctx)
+    service.project.platform(project),
+    service.content.getTree(ctx)
   ]);
   if (!platformProject) {
     return notFound();

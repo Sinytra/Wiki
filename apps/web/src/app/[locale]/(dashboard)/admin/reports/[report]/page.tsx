@@ -1,6 +1,6 @@
 import { setContextLocale } from '@/lib/locales/routing';
-import { handleApiCall } from '@/lib/service/serviceUtil';
-import moderationApi from '@/lib/service/api/moderationApi';
+import { handleApiCall } from '@/lib/apiCall';
+import { moderationApi } from '@repo/service/server';
 import { getTranslations } from 'next-intl/server';
 import { BreadcrumbLink, BreadcrumbPage } from '@repo/ui/components/breadcrumb';
 import DevBreadcrumb from '@/components/dashboard/dev/navigation/DevBreadcrumb';

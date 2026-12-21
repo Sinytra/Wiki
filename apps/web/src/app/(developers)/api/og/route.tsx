@@ -48,9 +48,9 @@ async function createInlineImage(url?: string | null): Promise<string | null> {
 
 async function getPageIcon(frontmatter: Frontmatter, ctx: ProjectContext): Promise<string | null> {
   const asset = frontmatter.icon
-    ? await service.getAsset(frontmatter.icon, ctx)
+    ? await service.assets.get(frontmatter.icon, ctx)
     : frontmatter.id?.[0]
-      ? await service.getItemAsset(frontmatter.id[0], ctx)
+      ? await service.assets.getItem(frontmatter.id[0], ctx)
       : null;
   return createInlineImage(asset?.src);
 }
@@ -66,11 +66,11 @@ export async function GET(req: NextRequest) {
   const version = searchParams.get('version') || DEFAULT_DOCS_VERSION;
   const ctx: ProjectContext = { id: slug, version, locale };
 
-  const project = await service.getProject(ctx);
+  const project = await service.project.get(ctx);
   if (!project) {
     return NextResponse.json({ error: 'Project not found' }, { status: 404 });
   }
-  const platformProject = await service.getPlatformProjectOrNull(project);
+  const platformProject = await service.project.platform(project);
   if (!platformProject) {
     return NextResponse.json({ error: 'Platform project not found' }, { status: 404 });
   }
@@ -93,9 +93,7 @@ export async function GET(req: NextRequest) {
   }
 
   // Docs or content page
-  const page = id
-    ? await service.getProjectContentPage(id, ctx)
-    : await service.getDocsPage(path!.split('/'), false, ctx);
+  const page = id ? await service.content.getPage(id, ctx) : await service.docs.getPage(path!.split('/'), false, ctx);
   if (!page) {
     return NextResponse.json({ error: 'Page not found' }, { status: 404 });
   }

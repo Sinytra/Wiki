@@ -4,8 +4,8 @@ import { setContextLocale } from '@/lib/locales/routing';
 import platforms from '@repo/shared/platforms';
 import DevProjectSidebarContextProvider from '@/components/dashboard/dev/navigation/DevProjectSidebarContextProvider';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
-import { handleApiCall } from '@/lib/service/serviceUtil';
-import devProjectApi from '@/lib/service/api/devProjectApi';
+import { handleApiCall } from '@/lib/apiCall';
+import { devProjectApi } from '@repo/service/server';
 
 export const dynamic = 'force-dynamic';
 

@@ -19,7 +19,7 @@ import { useRouter } from '@/lib/locales/routing';
 import FormDeleteButton from '@repo/ui/components/forms/FormDeleteButton';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { emptySchema } from '@/lib/forms/schemas';
+import { emptySchema } from '@repo/shared/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormActionResult, useFormHandlingAction } from '@/lib/forms/forms';
 import { Form } from '@repo/ui/components/form';

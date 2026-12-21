@@ -12,7 +12,7 @@ export async function BindableAudio(ctx: ProjectContext | null, props: Omit<Prop
 }
 
 export default async function Audio({ src, ctx, ...props }: Props) {
-  const asset = await service.getAsset(src, ctx);
+  const asset = await service.assets.get(src, ctx);
   if (!asset) {
     return null;
   }

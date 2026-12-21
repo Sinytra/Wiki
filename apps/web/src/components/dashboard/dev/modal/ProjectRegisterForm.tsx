@@ -24,7 +24,7 @@ import {
 import * as React from 'react';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { projectRegisterSchema } from '@/lib/forms/schemas';
+import { projectRegisterSchema } from '@repo/shared/schemas';
 import { Input } from '@repo/ui/components/input';
 import { useTranslations } from 'next-intl';
 import { cn } from '@repo/ui/lib/utils';

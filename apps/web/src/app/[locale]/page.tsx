@@ -15,7 +15,7 @@ import blog, { BlogPost } from '@/lib/blog';
 import { format } from 'date-fns';
 import SocialButtons from '@/components/util/SocialButtons';
 import env from '@repo/shared/env';
-import featuredProjects, { FeaturedProject } from '@/lib/service/featuredProjects';
+import { featuredProjects, type FeaturedProject } from '@repo/service/server';
 import { DEFAULT_LOCALE, ORACLE_INDEX_LINKS, WIKI_DOCS_URL } from '@repo/shared/constants';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { NavLink } from '@/components/navigation/link/NavLink';

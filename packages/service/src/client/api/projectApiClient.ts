@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { projectUpdateSourceSchema, projectRegisterSchema } from '@/lib/forms/schemas';
+import { projectUpdateSourceSchema, projectRegisterSchema } from '@repo/shared/schemas';
 import commonNetwork, { ApiCallResult } from '@repo/shared/commonNetwork';
 import { MessageResponse, ProjectCreatedResponse } from '@sinytra/wiki-api-types';
 

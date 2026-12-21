@@ -4,8 +4,8 @@ import { getTranslations } from 'next-intl/server';
 import DevProjectVersionsTable from '@/components/dashboard/dev/table/DevProjectVersionsTable';
 import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
 import * as React from 'react';
-import { handleApiCall } from '@/lib/service/serviceUtil';
-import devProjectApi from '@/lib/service/api/devProjectApi';
+import { handleApiCall } from '@/lib/apiCall';
+import { devProjectApi } from '@repo/service/server';
 import { DevProjectRouteParams } from '@repo/shared/types/routes';
 
 type Properties = {

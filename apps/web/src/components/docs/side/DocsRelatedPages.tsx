@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { FileTextIcon } from 'lucide-react';
 import { PageLinks, ProjectContext } from '@repo/shared/types/service';
 import service from '@/lib/service';
-import { CurrentPage, getRelatedPages, RelatedPage } from '@/lib/project/game/content';
+import { CurrentPage, getRelatedPages, RelatedPage } from '@repo/shared/gameContent';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 
@@ -22,7 +22,7 @@ async function getIconSrc(page: RelatedPage, ctx: ProjectContext): Promise<strin
   if (page.icon == null) {
     return null;
   }
-  const asset = await service.getAsset(page.icon, ctx);
+  const asset = await service.assets.get(page.icon, ctx);
   return asset?.src ?? null;
 }
 

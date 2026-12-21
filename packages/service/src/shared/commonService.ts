@@ -2,7 +2,7 @@ import { ProjectContext } from '@repo/shared/types/service';
 import { AssetLocation } from '@repo/shared/assets';
 import resourceLocation, { DEFAULT_NAMESPACE } from '@repo/shared/resourceLocation';
 import { ResourceLocation } from '@sinytra/wiki-api-types';
-import builtinAssets from '@/lib/project/builtin/builtinAssets';
+import builtinAssets from './builtinAssets';
 import commonNetwork from '@repo/shared/commonNetwork';
 
 function getRemoteAsset(location: string, ctx: ProjectContext): AssetLocation | null {

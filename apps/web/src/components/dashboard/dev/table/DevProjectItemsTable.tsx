@@ -8,7 +8,7 @@ import {
 } from '@repo/ui/components/dropdown-menu';
 import { Button } from '@repo/ui/components/button';
 import { ExternalLinkIcon, MoreHorizontal } from 'lucide-react';
-import { getInternalWikiLink } from '@/lib/project/game/content';
+import { getInternalWikiLink } from '@repo/shared/gameContent';
 import * as React from 'react';
 import service from '@/lib/service';
 import { ordinalColumn, TableColumn } from '@repo/ui/blocks/data-table/dataTableTypes';
@@ -31,7 +31,7 @@ function EmptyPlaceholder() {
 }
 
 async function ItemIcon({ id, icon, ctx }: { id: string; icon: string | null; ctx: ProjectContext }) {
-  const iconRes = icon ? await service.getAsset(icon, ctx) : await service.getItemAsset(id, ctx);
+  const iconRes = icon ? await service.assets.get(icon, ctx) : await service.assets.getItem(id, ctx);
   return <ImageWithFallback src={iconRes?.src} alt="icon" className="size-7 shrink-0" width={28} height={28} />;
 }
 

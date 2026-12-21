@@ -74,7 +74,7 @@ const createNextConfig = (phase: string): NextConfig => ({
       ...JSON.parse(process.env.REDIRECTS || '[]')
     ];
   },
-  transpilePackages: ['@repo/ui', '@sinytra/wiki-api-types'],
+  transpilePackages: ['@repo/ui', '@repo/service', '@sinytra/wiki-api-types'],
   serverExternalPackages: ['@sinytra/wiki-wasm'],
   outputFileTracingIncludes: {
     '/\\[locale\\]': ['../../blogs/*.mdx'],

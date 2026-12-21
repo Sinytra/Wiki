@@ -26,12 +26,12 @@ export async function generateMetadata(props: { params: Promise<ProjectRoutePara
   const params = await props.params;
   const { slug, version, locale } = params;
 
-  const project = await service.getProject({ id: slug, version, locale });
+  const project = await service.project.get({ id: slug, version, locale });
   if (!project) {
     return {};
   }
 
-  const platformProject = await service.getPlatformProjectOrNull(project);
+  const platformProject = await service.project.platform(project);
   if (!platformProject) {
     return {};
   }
@@ -55,12 +55,12 @@ export default async function HomepageLayout(props: LayoutProps) {
   const { children } = props;
   setContextLocale(locale);
 
-  const project = await service.getProject(ctx);
+  const project = await service.project.get(ctx);
   if (!project) {
     return notFound();
   }
 
-  const platformProject = await service.getPlatformProjectOrNull(project);
+  const platformProject = await service.project.platform(project);
   if (!platformProject) {
     return notFound();
   }

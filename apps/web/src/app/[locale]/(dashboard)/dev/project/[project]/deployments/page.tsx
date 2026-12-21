@@ -9,8 +9,8 @@ import { handleDeployProject } from '@/lib/forms/actions';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import LiveProjectDeployConnection from '@/components/dashboard/dev/project/LiveProjectDeployConnection';
 import DeployProjectContextProvider from '@/components/dashboard/dev/modal/DeployProjectContextProvider';
-import { handleApiCall } from '@/lib/service/serviceUtil';
-import devProjectApi from '@/lib/service/api/devProjectApi';
+import { handleApiCall } from '@/lib/apiCall';
+import { devProjectApi } from '@repo/service/server';
 
 type Properties = {
   params: Promise<{

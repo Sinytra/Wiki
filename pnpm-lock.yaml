@@ -122,6 +122,9 @@ importers:
       '@repo/previewer':
         specifier: workspace:*
         version: link:../../packages/previewer
+      '@repo/service':
+        specifier: workspace:*
+        version: link:../../packages/service
       '@repo/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -224,9 +227,6 @@ importers:
       next-intl:
         specifier: ^4.13.7
         version: 4.13.7(@swc/helpers@0.5.23)(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)(typescript@5.9.3)
-      normalize-url:
-        specifier: ^8.1.1
-        version: 8.1.1
       nuqs:
         specifier: ^2.10.0
         version: 2.10.0(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)
@@ -302,9 +302,6 @@ importers:
       turbo:
         specifier: ^2.10.11
         version: 2.10.11
-      typesense:
-        specifier: ^3.0.6
-        version: 3.0.6(@babel/runtime@7.29.7)
       unified:
         specifier: ^11.0.5
         version: 11.0.5
@@ -429,6 +426,9 @@ importers:
       '@repo/previewer':
         specifier: workspace:*
         version: link:../../packages/previewer
+      '@repo/service':
+        specifier: workspace:*
+        version: link:../../packages/service
       '@repo/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -522,9 +522,6 @@ importers:
       next-intl:
         specifier: ^4.13.7
         version: 4.13.7(@swc/helpers@0.5.23)(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)(typescript@5.9.3)
-      normalize-url:
-        specifier: ^8.1.1
-        version: 8.1.1
       nuqs:
         specifier: ^2.10.0
         version: 2.10.0(next@16.4.6(@opentelemetry/api@1.9.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2))(react@19.3.1)
@@ -600,9 +597,6 @@ importers:
       turbo:
         specifier: ^2.10.11
         version: 2.10.11
-      typesense:
-        specifier: ^3.0.6
-        version: 3.0.6(@babel/runtime@7.29.7)
       unified:
         specifier: ^11.0.5
         version: 11.0.5
@@ -900,6 +894,46 @@ importers:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)
 
+  packages/service:
+    dependencies:
+      '@repo/shared':
+        specifier: workspace:*
+        version: link:../shared
+      next:
+        specifier: ^16.4.6
+        version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
+      normalize-url:
+        specifier: ^8.1.1
+        version: 8.1.1
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      typesense:
+        specifier: ^3.0.6
+        version: 3.0.6(@babel/runtime@7.29.7)
+      zod:
+        specifier: ~4.3.6
+        version: 4.3.6
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../base/eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../base/typescript-config
+      '@sinytra/wiki-api-types':
+        specifier: ^0.1.28
+        version: 0.1.28
+      '@types/node':
+        specifier: ^20.19.43
+        version: 20.19.43
+      '@types/react':
+        specifier: 19.3.0
+        version: 19.3.0
+      eslint:
+        specifier: ^9.39.5
+        version: 9.39.5(jiti@2.7.0)
+
   packages/shared:
     dependencies:
       '@bprogress/next':
@@ -917,6 +951,9 @@ importers:
       react:
         specifier: 19.3.1
         version: 19.3.1
+      zod:
+        specifier: ~4.3.6
+        version: 4.3.6
     devDependencies:
       '@repo/eslint-config':
         specifier: workspace:*

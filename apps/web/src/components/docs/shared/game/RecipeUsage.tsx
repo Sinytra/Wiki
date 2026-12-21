@@ -1,6 +1,6 @@
 import UsageContentList from '@/components/docs/shared/game/UsageContentList';
 import PageLink from '@/components/docs/PageLink';
-import { getResolvedItemLink } from '@/lib/project/game/content';
+import { getResolvedItemLink } from '@repo/shared/gameContent';
 import service from '@/lib/service';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { getTranslations } from 'next-intl/server';
@@ -25,7 +25,7 @@ export default async function RecipeUsage({ id, ctx }: Props) {
     return <InteractiveComponentPlaceholder />;
   }
 
-  const usage = await service.getContentRecipeUsage(id, ctx);
+  const usage = await service.content.getRecipeUsage(id, ctx);
   if (!usage) {
     return null;
   }

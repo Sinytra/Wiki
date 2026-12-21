@@ -2,9 +2,9 @@ import { DeveloperSidebar } from '@/components/dashboard/dev/navigation/Develope
 import { SidebarInset, SidebarProvider } from '@repo/ui/components/sidebar';
 import authSession from '@/lib/authSession';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
-import { handleApiCall } from '@/lib/service/serviceUtil';
+import { handleApiCall } from '@/lib/apiCall';
 import { setContextLocale } from '@/lib/locales/routing';
-import devProjectApi from '@/lib/service/api/devProjectApi';
+import { devProjectApi } from '@repo/service/server';
 
 export const dynamic = 'force-dynamic';
 

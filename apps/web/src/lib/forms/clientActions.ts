@@ -1,8 +1,7 @@
 'use client';
 
-import { projectUpdateSourceSchema, projectRegisterSchema, updateGameDataSchema } from '@/lib/forms/schemas';
-import projectApiClient from '@/lib/service/api/projectApiClient';
-import adminApiClient from '@/lib/service/api/adminApiClient';
+import { projectUpdateSourceSchema, projectRegisterSchema, updateGameDataSchema } from '@repo/shared/schemas';
+import { adminApiClient, projectApiClient } from '@repo/service/client';
 import forms, { asFormResponse, FormActionResult } from '@/lib/forms/forms';
 import { ProjectCreatedResponse } from '@sinytra/wiki-api-types';
 
