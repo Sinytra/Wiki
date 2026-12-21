@@ -11,14 +11,14 @@ type Column<Key extends string = string> = {
 };
 
 type Data = {
-  className?: any;
+  className?: string;
   data: ReactNode;
 };
 
 type ResponsiveTableProps<Keys extends string> = {
   columns: readonly Column<Keys>[];
   rows: Record<Keys, Data>[];
-  expandedBody?: any;
+  expandedBody?: ReactNode;
   embedded?: boolean;
 };
 

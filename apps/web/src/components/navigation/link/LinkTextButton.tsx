@@ -1,6 +1,7 @@
 import { Button } from '@repo/ui/components/button';
 import { cn } from '@repo/ui/lib/utils';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
+import type { ReactNode } from 'react';
 
 export default function LinkTextButton({
   href,
@@ -11,7 +12,7 @@ export default function LinkTextButton({
   href: string;
   target?: string;
   className?: string;
-  children: any;
+  children: ReactNode;
 }) {
   return (
     <div className="inline-block text-primary">

@@ -13,7 +13,7 @@ export default function SocialButtons({
   large
 }: {
   enableSharing?: boolean;
-  shareData?: any;
+  shareData?: ShareData;
   large?: boolean;
 }) {
   const [isShareSupported, setShareSupported] = useState(false);

@@ -1,7 +1,8 @@
 'use client';
 
 import { Button } from '@repo/ui/components/button';
-import { usePathname } from '@/lib/locales/routing';
+import { usePathname } from '@repo/shared/navigation';
+import type { ReactNode } from 'react';
 
 export default function ActiveNavButton({
   target,
@@ -10,7 +11,7 @@ export default function ActiveNavButton({
 }: {
   target: string;
   nested?: boolean;
-  children: any;
+  children: ReactNode;
 }) {
   const pathname = usePathname();
   const active = nested ? pathname.startsWith(target) : pathname.endsWith(target);

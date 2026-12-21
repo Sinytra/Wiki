@@ -4,7 +4,7 @@ import { SidebarTrigger } from '@repo/ui/components/sidebar';
 interface Properties {
   title: string;
   desc: string;
-  icon?: any;
+  icon?: React.ComponentType<{ className?: string }>;
 }
 
 export default function DevProjectPageTitle({ title, desc, icon: Icon }: Properties) {

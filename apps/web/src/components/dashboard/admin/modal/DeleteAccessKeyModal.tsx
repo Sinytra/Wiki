@@ -16,7 +16,7 @@ import {
   DialogTrigger
 } from '@repo/ui/components/dialog';
 import { useTranslations } from 'next-intl';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { AccessKeyInfo } from '@sinytra/wiki-api-types';
 import { FormRootError, useAction } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';

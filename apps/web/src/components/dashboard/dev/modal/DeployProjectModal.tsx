@@ -14,7 +14,7 @@ import {
   DialogTrigger
 } from '@repo/ui/components/dialog';
 import { useTranslations } from 'next-intl';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { HardDriveDownloadIcon, InfoIcon, Loader2Icon, ShieldIcon } from 'lucide-react';
 import IconModalSection from '@/components/util/IconModalSection';
 import { DevProjectSidebarContext } from '@/components/dashboard/dev/navigation/DevProjectSidebarContextProvider';
@@ -51,7 +51,7 @@ export default function DeployProjectModal({ action }: Properties) {
           <DialogDescription asChild className="mt-4! text-left">
             <div>
               {t.rich('primary', {
-                b: (chunks: any) => <span className="font-medium text-primary">{chunks}</span>
+                b: (chunks: React.ReactNode) => <span className="font-medium text-primary">{chunks}</span>
               })}
 
               <IconModalSection className="mt-4" name="DeployProjectModal" tKey="secondary" icon={ShieldIcon} />

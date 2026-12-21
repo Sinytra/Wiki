@@ -1,4 +1,5 @@
 import { cn } from '@repo/ui/lib/utils';
+import type { ComponentType, ReactNode } from 'react';
 
 export default function DevProjectSectionTitle({
   title,
@@ -9,8 +10,8 @@ export default function DevProjectSectionTitle({
 }: {
   title: string;
   desc?: string;
-  icon?: any;
-  ping?: any;
+  icon?: ComponentType<{ className?: string }>;
+  ping?: ReactNode;
   className?: string;
 }) {
   return (

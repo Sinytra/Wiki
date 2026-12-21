@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from '@repo/ui/lib/utils';
 import { useTranslations } from 'next-intl';
+import type { ComponentType, ReactNode } from 'react';
 
 export default function IconModalSection({
   name,
@@ -11,15 +12,20 @@ export default function IconModalSection({
 }: {
   name: Parameters<typeof useTranslations>[0];
   tKey: string;
-  icon: any;
+  icon: ComponentType<{ className?: string }>;
   className: string;
-  values?: any;
+  values?: Record<string, string | number | Date | ((chunks: ReactNode) => ReactNode)>;
 }) {
-  const t = useTranslations(name) as any;
+  const t = useTranslations(name) as unknown as {
+    rich: (
+      key: string,
+      values?: Record<string, string | number | Date | ((chunks: ReactNode) => ReactNode)>
+    ) => ReactNode;
+  };
   const subs = {
-    b: (chunks: any) => <span className="font-medium text-primary">{chunks}</span>,
+    b: (chunks: ReactNode) => <span className="font-medium text-primary">{chunks}</span>,
     ...values
-  } as any;
+  };
 
   return (
     <p className={cn('flex flex-row items-start', className)}>

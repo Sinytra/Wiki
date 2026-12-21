@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useState } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 
 export interface DevPageStarterContext {
   open: boolean;
@@ -9,7 +9,7 @@ export interface DevPageStarterContext {
 
 export const GetStartedContext = createContext<DevPageStarterContext | null>(null);
 
-export default function GetStartedContextProvider({ children }: { children: any }) {
+export default function GetStartedContextProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return <GetStartedContext.Provider value={{ open, setOpen }}>{children}</GetStartedContext.Provider>;

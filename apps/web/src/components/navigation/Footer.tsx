@@ -1,4 +1,5 @@
 import React from 'react';
+import type { ComponentType } from 'react';
 import { cn } from '@repo/ui/lib/utils';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { useTranslations } from 'next-intl';
@@ -38,7 +39,7 @@ function LinkEntry({
 }: {
   title: string;
   href: string;
-  component?: any;
+  component?: ComponentType<{ href: string; className?: string; children?: React.ReactNode }>;
 }) {
   return (
     <>

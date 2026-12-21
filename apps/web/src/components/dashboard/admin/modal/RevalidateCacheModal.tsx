@@ -8,7 +8,7 @@ import { Input } from '@repo/ui/components/input';
 import { useTranslations } from 'next-intl';
 import { RefreshCcwIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { toast } from 'sonner';
 import { FormDialog, useZodForm } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';

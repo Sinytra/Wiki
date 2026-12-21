@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useState } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 
 export interface SearchProject {
   id: string;
@@ -14,7 +14,7 @@ export interface SearchContext {
 
 export const SearchContext = createContext<SearchContext | null>(null);
 
-export default function SearchContextProvider({ children }: { children: any }) {
+export default function SearchContextProvider({ children }: { children: ReactNode }) {
   const [project, setProject] = useState<SearchProject | null>(null);
 
   return <SearchContext.Provider value={{ project, setProject }}>{children}</SearchContext.Provider>;

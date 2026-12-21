@@ -10,7 +10,7 @@ import { PlusIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
 import SaveAccessKeyModal from '@/components/dashboard/admin/modal/SaveAccessKeyModal';
 import { CreateAccessKeyResponse } from '@sinytra/wiki-api-types';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { FormDialog, useZodForm } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';
 import { z } from 'zod';

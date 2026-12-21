@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, type ComponentType } from 'react';
 import ActiveNavButton from '@/components/navigation/link/ActiveNavButton';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { cn } from '@repo/ui/lib/utils';
@@ -11,7 +11,7 @@ export default function SidebarNavLink({
   children
 }: {
   href: string;
-  icon?: any;
+  icon?: ComponentType<{ className?: string }>;
   className?: string;
   nested?: boolean;
   children?: ReactNode;

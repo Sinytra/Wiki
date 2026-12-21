@@ -6,14 +6,14 @@ import { ruleProjectReportSchema } from '@repo/shared/schemas';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import usePageDataReloadTransition from '@repo/shared/client/usePageDataReloadTransition';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { FormRootError, useZodForm } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';
 import { z } from 'zod';
 
 interface Params {
   disabled: boolean;
-  children: any;
+  children: React.ReactNode;
   formAction: (data: z.infer<typeof ruleProjectReportSchema>) => Promise<FormActionResult>;
 }
 

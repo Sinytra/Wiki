@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname } from '@/lib/locales/routing';
+import { usePathname } from '@repo/shared/navigation';
 import { SidebarMenuButton, SidebarMenuItem } from '@repo/ui/components/sidebar';
 import { ExternalLinkIcon, type LucideIcon } from 'lucide-react';
 import { cn } from '@repo/ui/lib/utils';

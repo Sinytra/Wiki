@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useState } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 import { DropdownMenu, DropdownMenuContent } from '@repo/ui/components/dropdown-menu';
 
 export interface DropdownMenuContextState {
@@ -9,7 +9,7 @@ export interface DropdownMenuContextState {
 
 export const DropdownMenuContext = createContext<DropdownMenuContextState | null>(null);
 
-export default function ContextDropdownMenu({ children, content }: { children: any; content: any }) {
+export default function ContextDropdownMenu({ children, content }: { children: ReactNode; content: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 

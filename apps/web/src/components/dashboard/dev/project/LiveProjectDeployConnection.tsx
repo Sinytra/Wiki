@@ -1,7 +1,7 @@
 'use client';
 
 import { startTransition, useContext, useEffect, useRef } from 'react';
-import { LocaleLink, useRouter } from '@/lib/locales/routing';
+import { LocaleLink, useRouter } from '@repo/shared/navigation';
 import { toast } from 'sonner';
 import { Button } from '@repo/ui/components/button';
 import { DevProjectSidebarContext } from '@/components/dashboard/dev/navigation/DevProjectSidebarContextProvider';
@@ -23,8 +23,8 @@ export default function LiveProjectDeployConnection({ id }: Props) {
     const endpointUrl = envPublic.getBackendEndpointUrl() + '/api/v1/dev/deployments/events?global=true';
     const sse = new EventSource(endpointUrl, { withCredentials: true });
 
-    let resolver: any = null;
-    let rejector: any = null;
+    let resolver: (() => void) | null = null;
+    let rejector: (() => void) | null = null;
     const promise = new Promise((resolve, reject) => {
       resolver = () => resolve({});
       rejector = () => reject();

@@ -2,10 +2,10 @@
 
 import MobileNavHamburger from '@/components/navigation/header/hamburger/MobileNavHamburger';
 import MobileNavScreen from '@/components/navigation/header/MobileNavScreen';
-import { useContext } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { MobileNavContext } from '@/components/docs/side/MobileNavContext';
 
-export default function SubMobileNav({ children }: { children: any }) {
+export default function SubMobileNav({ children }: { children: ReactNode }) {
   const { open, setOpen } = useContext(MobileNavContext)!;
 
   return (

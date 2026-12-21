@@ -6,7 +6,7 @@ import DevSidebarMenuItem, {
   Props as DevSidebarMenuItemProps
 } from '@/components/dashboard/dev/navigation/DevSidebarMenuItem';
 import * as React from 'react';
-import { usePathname } from '@/lib/locales/routing';
+import { usePathname } from '@repo/shared/navigation';
 
 interface Group {
   id: string;

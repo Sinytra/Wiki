@@ -6,19 +6,20 @@ import { Button } from '@repo/ui/components/button';
 import { useTranslations } from 'next-intl';
 import { projectUpdateSchema } from '@repo/shared/schemas';
 import * as React from 'react';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { DevProjectData } from '@sinytra/wiki-api-types';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@repo/ui/components/select';
 import { toast } from 'sonner';
 import { FormRootError, useZodForm } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';
+import type { UseFormReturn } from 'react-hook-form';
 
 interface Props {
   project: DevProjectData;
   formAction: (data: z.infer<typeof projectUpdateSchema>) => Promise<FormActionResult>;
 }
 
-function ProjectSettingsFormBody({ form }: { form: any }) {
+function ProjectSettingsFormBody({ form }: { form: UseFormReturn<z.infer<typeof projectUpdateSchema>> }) {
   const t = useTranslations('DevProjectSettingsPage.form');
   const u = useTranslations('ProjectVisibility');
 

@@ -16,7 +16,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@r
 import { parseAsArrayOf, useQueryState } from 'nuqs';
 import { parseAsString } from 'nuqs/server';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { Button } from '@repo/ui/components/button';
 
 function FilterSearch({
@@ -62,7 +62,7 @@ function Category({
   onChange
 }: {
   name: string;
-  icon: any;
+  icon: ComponentType<{ className?: string }>;
   checked: boolean;
   onChange: (checked: boolean) => Promise<void>;
 }) {

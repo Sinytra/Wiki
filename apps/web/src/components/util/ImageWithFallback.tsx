@@ -1,4 +1,4 @@
-import { ComponentPropsWithoutRef, HTMLAttributes, ReactNode } from 'react';
+import { ComponentPropsWithoutRef, type ComponentType, HTMLAttributes, ReactNode } from 'react';
 import { BoxIcon } from 'lucide-react';
 import { cn } from '@repo/ui/lib/utils';
 import ImageWithFallbackImage from '@/components/util/ImageWithFallbackImage';
@@ -9,7 +9,12 @@ type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt'> & {
   alt?: string;
   strokeWidth?: number;
   fallback?: ReactNode;
-  fbIcon?: any;
+  fbIcon?: ComponentType<{
+    className?: string;
+    width?: number | string;
+    height?: number | string;
+    strokeWidth?: number;
+  }>;
   fbWidth?: number;
   fbHeight?: number;
   fixedSize?: boolean;

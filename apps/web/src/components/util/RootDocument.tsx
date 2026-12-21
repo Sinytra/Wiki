@@ -11,7 +11,7 @@ import { SITE_NAME } from '@/lib/seo';
 interface HeadScript {
   inline?: string;
   src?: string;
-  [k: string]: any;
+  [k: string]: string | boolean | undefined;
 }
 
 const inter = Inter({ subsets: ['latin'] });

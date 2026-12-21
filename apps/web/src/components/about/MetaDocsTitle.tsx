@@ -1,8 +1,9 @@
 import { ProjectData } from '@sinytra/wiki-api-types';
+import type { ReactNode } from 'react';
 
 interface Props {
   project?: ProjectData;
-  children?: any;
+  children?: ReactNode;
 }
 
 export default function MetaDocsTitle({ children }: Props) {

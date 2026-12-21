@@ -35,7 +35,7 @@ export default function MobileNavScreen({
 }: {
   isVisible: boolean;
   className: string;
-  children: any;
+  children: React.ReactNode;
 }) {
   const nodeRef = useRef(null);
 

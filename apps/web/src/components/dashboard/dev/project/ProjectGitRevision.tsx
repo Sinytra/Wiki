@@ -5,7 +5,7 @@ import { GitCommitHorizontalIcon } from 'lucide-react';
 import LocalDateTime from '@repo/ui/util/LocalDateTime';
 import { GitRevision } from '@sinytra/wiki-api-types';
 
-function LinkWithFallback({ className, href, children }: { className?: string; href: string | null; children?: any }) {
+function LinkWithFallback({ className, href, children }: { className?: string; href: string | null; children?: React.ReactNode }) {
   return href ? (
     <a
       href={href}

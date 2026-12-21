@@ -4,7 +4,7 @@ import { WIKI_DOCS_URL } from '@repo/shared/constants';
 import * as React from 'react';
 
 interface Props {
-  guideLink?: (args: any) => ReactNode;
+  guideLink?: (args: { link: (chunks: ReactNode) => ReactNode }) => ReactNode;
   children?: ReactNode;
 }
 

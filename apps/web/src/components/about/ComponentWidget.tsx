@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react';
+
 export default function ComponentWidget({
   name,
   desc,
@@ -7,7 +9,7 @@ export default function ComponentWidget({
   name: string;
   desc: string;
   href: string;
-  icon: any;
+  icon: ComponentType<{ className?: string }>;
 }) {
   return (
     <a href={`components/${href}`}>

@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@repo/ui/lib/utils';
 import { ExternalLinkIcon, LightbulbIcon, Loader2Icon, PlusIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { useRouter as useProgressRouter } from '@bprogress/next';
 import { useParams } from 'next/navigation';
 import { GetStartedContext } from '@/components/dashboard/dev/get-started/GetStartedContextProvider';
@@ -204,7 +204,7 @@ export default function ProjectRegisterForm({
                     <ModrinthIcon className="mt-0.5 mr-2 inline-block h-4 w-4 shrink-0 text-brand-modrinth" />
                     <span className="text-sm text-primary">
                       {t.rich('connect_modrinth.desc', {
-                        b: (chunks: any) => <span className="font-medium">{chunks}</span>
+                        b: (chunks: React.ReactNode) => <span className="font-medium">{chunks}</span>
                       })}
                     </span>
                   </p>

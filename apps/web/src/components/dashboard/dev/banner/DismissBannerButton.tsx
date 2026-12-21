@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import { XIcon } from 'lucide-react';
 import { ActionButton } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';

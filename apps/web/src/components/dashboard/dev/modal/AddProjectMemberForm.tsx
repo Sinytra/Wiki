@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { FormDialog, useZodForm } from '@repo/forms/client';
 import type { FormActionResult } from '@repo/forms';
 import { toast } from 'sonner';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import usePageDataReloadTransition from '@repo/shared/client/usePageDataReloadTransition';
 
 interface Props {

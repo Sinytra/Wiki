@@ -14,17 +14,19 @@ import { Button } from '@repo/ui/components/button';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { projectUpdateSourceSchema } from '@repo/shared/schemas';
+import type { z } from 'zod';
 import * as React from 'react';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import clientActions from '@/lib/forms/clientActions';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import ModrinthIcon from '@repo/ui/icons/ModrinthIcon';
 import { DevProjectData } from '@sinytra/wiki-api-types';
 import { FormRootError, useZodForm } from '@repo/forms/client';
+import type { UseFormReturn } from 'react-hook-form';
 
-function ProjectSourceFormBody({ form }: { form: any }) {
+function ProjectSourceFormBody({ form }: { form: UseFormReturn<z.infer<typeof projectUpdateSourceSchema>> }) {
   return (
     <div className="space-y-8">
       <FormField
@@ -138,7 +140,7 @@ export default function DevProjectSourceSettings({ project }: { project: DevProj
                 <ModrinthIcon className="mt-0.5 mr-2 inline-block h-4 w-4 shrink-0 text-brand-modrinth" />
                 <span className="text-sm text-secondary">
                   {t.rich('connect_modrinth.desc', {
-                    b: (chunks: any) => <span className="text-primary">{chunks}</span>
+                    b: (chunks: React.ReactNode) => <span className="text-primary">{chunks}</span>
                   })}
                 </span>
               </p>

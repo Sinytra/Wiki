@@ -3,6 +3,7 @@ import { cn } from '@repo/ui/lib/utils';
 import { ExternalLinkIcon } from 'lucide-react';
 import { CopyButton } from '@repo/ui/components/button/CopyButton';
 import * as React from 'react';
+import type { ComponentType } from 'react';
 
 export default function DataField({
   title,
@@ -17,8 +18,8 @@ export default function DataField({
   title: string;
   desc?: string;
   className?: string;
-  icon?: any;
-  value: any;
+  icon?: ComponentType<{ className?: string }>;
+  value?: string;
   iconClass?: string;
   href?: string;
   copiable?: boolean;
@@ -42,7 +43,7 @@ export default function DataField({
         {href && <ExternalLinkIcon className="absolute top-1/2 right-3 size-4 -translate-y-1/2" />}
         {copiable && (
           <CopyButton
-            text={value}
+            text={value ?? ''}
             showToast
             className="h-10 w-11 rounded-md rounded-l-none border border-l-0 border-tertiary bg-primary-alt opacity-100"
           />

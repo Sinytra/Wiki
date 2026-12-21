@@ -7,7 +7,7 @@ import { updateGameDataSchema } from '@repo/shared/schemas';
 import { useTranslations } from 'next-intl';
 import { RefreshCcwIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
-import { useRouter } from '@/lib/locales/routing';
+import { useRouter } from '@repo/shared/navigation';
 import clientActions from '@/lib/forms/clientActions';
 import { toast } from 'sonner';
 import usePageDataReloadTransition from '@repo/shared/client/usePageDataReloadTransition';

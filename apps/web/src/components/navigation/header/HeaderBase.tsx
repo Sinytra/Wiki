@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@repo/ui/lib/utils';
 
-export default function HeaderBase({ children }: { children: any }) {
+export default function HeaderBase({ children }: { children: ReactNode }) {
   const binding = useRef<HTMLHeadingElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
