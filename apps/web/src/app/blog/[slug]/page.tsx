@@ -9,6 +9,7 @@ import Asset from '@/components/docs/shared/asset/Asset';
 import TooltipText from '@/components/docs/shared/util/TooltipText';
 import { Metadata } from 'next';
 import { SITE_NAME } from '@/lib/seo';
+import navigation from '@/lib/discovery/navigation';
 
 export const generateStaticParams = async () => (await blog.getAllPosts()).map((post) => ({ slug: post.slug }));
 
@@ -18,7 +19,7 @@ export const generateMetadata = async (props: { params: Promise<{ slug: string }
   const post = (await blog.getAllPosts()).find((post) => post.slug === params.slug);
   if (!post) return {};
 
-  const url = `/blog/${post.slug}`;
+  const url = navigation.getBlogPostLink(post.slug);
   return {
     title: post.title,
     description: post.excerpt,

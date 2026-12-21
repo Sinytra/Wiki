@@ -1,11 +1,6 @@
-import { parseAsInteger, parseAsString } from 'nuqs/server';
-import { getTranslations } from 'next-intl/server';
-import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
-import * as React from 'react';
-import { handleApiCall } from '@/lib/apiCall';
-import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
-import AdminReportsTable from '@/components/dashboard/admin/table/AdminReportsTable';
 import { moderationApi } from '@repo/service/server';
+import AdminReportsTable from '@/components/dashboard/admin/table/AdminReportsTable';
+import AdminTablePage from '@/components/dashboard/admin/AdminTablePage';
 
 type Properties = {
   searchParams: Promise<{
@@ -15,22 +10,13 @@ type Properties = {
   }>;
 };
 
-export default async function ReportsPage(props: Properties) {
-  const searchParams = await props.searchParams;
-  const t = await getTranslations('AdminReports');
-
-  const query = parseAsString.withDefault('').parseServerSide(searchParams.query);
-  const page = parseAsInteger.withDefault(1).parseServerSide(searchParams.page);
-
-  const content = handleApiCall(await moderationApi.getProjectReports({ query, page: page.toString() }));
-
+export default function ReportsPage(props: Properties) {
   return (
-    <div className="space-y-3 pt-1">
-      <DevProjectPageTitle title={t('title')} desc={t('desc')} />
-
-      <ClientLocaleProvider keys={['DataTable']}>
-        <AdminReportsTable data={content} page={page} />
-      </ClientLocaleProvider>
-    </div>
+    <AdminTablePage
+      searchParams={props.searchParams}
+      namespace="AdminReports"
+      load={(query, page) => moderationApi.getProjectReports({ query, page: page.toString() })}
+      renderTable={(content, page) => <AdminReportsTable data={content} page={page} />}
+    />
   );
 }

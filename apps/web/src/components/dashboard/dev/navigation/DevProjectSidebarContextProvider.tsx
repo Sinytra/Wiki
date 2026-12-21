@@ -1,20 +1,16 @@
 'use client';
 
-import { createContext, useState, type ReactNode } from 'react';
+import { createToggleContext } from '@/components/dashboard/dev/ToggleContext';
 
 export interface DevSidebarContextState {
   connected: boolean;
   setConnected: (open: boolean) => void;
 }
 
-export const DevProjectSidebarContext = createContext<DevSidebarContextState | null>(null);
+const { Context, Provider } = createToggleContext<DevSidebarContextState>((connected, setConnected) => ({
+  connected,
+  setConnected
+}));
 
-export default function DevProjectSidebarContextProvider({ children }: { children: ReactNode }) {
-  const [connected, setConnected] = useState(false);
-
-  return (
-    <DevProjectSidebarContext.Provider value={{ connected, setConnected }}>
-      {children}
-    </DevProjectSidebarContext.Provider>
-  );
-}
+export const DevProjectSidebarContext = Context;
+export default Provider;

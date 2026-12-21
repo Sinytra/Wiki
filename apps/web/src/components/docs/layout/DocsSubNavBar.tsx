@@ -12,6 +12,7 @@ import LanguageSelect from '@/components/navigation/LanguageSelect';
 import MobileNav from '@/components/navigation/header/MobileNav';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
+import { projectPath } from '@/lib/discovery/navigation';
 
 function SubPage({
   title,
@@ -25,13 +26,13 @@ function SubPage({
   disabled?: boolean;
 }) {
   const pathName = usePathname();
-  const params = useParams();
+  const params = useParams<{ slug: string; version: string }>();
   const parts = pathName.split('/');
   const active = (parts.length == 4 && path.length == 0) || (parts.length >= 5 && parts[4] == path);
 
   return (
     <LocaleLink
-      href={`/project/${params.slug}/${params.version}/${path}`}
+      href={`${projectPath(params)}${path ? `/${path}` : ''}`}
       className={cn('w-full sm:w-fit', disabled && 'pointer-events-none')}
     >
       <Button

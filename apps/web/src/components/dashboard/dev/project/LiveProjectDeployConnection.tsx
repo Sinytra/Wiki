@@ -8,6 +8,7 @@ import { DevProjectSidebarContext } from '@/components/dashboard/dev/navigation/
 import { useTranslations } from 'next-intl';
 import { DeploymentEvent } from '@sinytra/wiki-api-types';
 import envPublic from '@repo/shared/envPublic';
+import navigation from '@/lib/discovery/navigation';
 
 interface Props {
   id: string;
@@ -47,7 +48,7 @@ export default function LiveProjectDeployConnection({ id }: Props) {
             success: t('success'),
             error: t('error'),
             action: (
-              <LocaleLink href={`/dev/project/${id}/deployments/${parsed.deployment_id}`} className="ml-auto">
+              <LocaleLink href={navigation.getDevProjectDeploymentPath(id, parsed.deployment_id)} className="ml-auto">
                 <Button size="sm" variant="secondary" className="h-6! rounded-sm! text-[12px]!">
                   {t('view')}
                 </Button>

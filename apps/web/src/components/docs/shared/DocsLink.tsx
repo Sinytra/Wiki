@@ -10,12 +10,6 @@ type LinkProps = Omit<ComponentPropsWithoutRef<typeof LocaleLink>, 'href'> & {
 };
 
 export default function DocsLink(ctx: ProjectContext, props: Omit<LinkProps, 'ctx'>) {
-  return BoundDocsLink({ ...props, ctx });
-}
-
-function BoundDocsLink(props: LinkProps) {
-  const { path, ctx } = props;
-
-  const link = getDocsLink(path, ctx);
+  const link = getDocsLink(props.path, ctx);
   return <PageLink {...props} href={link} />;
 }

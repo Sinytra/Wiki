@@ -11,11 +11,7 @@ interface Props {
   ctx: ProjectContext | null;
 }
 
-export default async function CraftingRecipe(ctx: ProjectContext | null, props: Omit<Props, 'ctx'>) {
-  return BoundCraftingRecipe({ ...props, ctx });
-}
-
-async function BoundCraftingRecipe({ ctx, slots, result, count }: Props) {
+export default async function CraftingRecipe(ctx: ProjectContext | null, { slots, result, count }: Omit<Props, 'ctx'>) {
   const displaySlots = slots.slice(0, Math.min(slots.length, 9));
   const assetSlots = await Promise.all(
     displaySlots.map(async (slot) => (slot === null ? null : service.assets.getItem(slot, ctx)))

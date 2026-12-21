@@ -5,11 +5,7 @@ import { ProjectContentContext, ProjectContext } from '@repo/shared/types/servic
 import InteractiveComponentPlaceholder from '@/components/docs/InteractiveComponentPlaceholder';
 import env from '@repo/shared/env';
 
-export default async function PrefabUsage(ctx: ProjectContext) {
-  return BoundPrefabUsage({ ctx });
-}
-
-async function BoundPrefabUsage({ ctx }: { ctx: ProjectContext | ProjectContentContext }) {
+export default async function PrefabUsage(ctx: ProjectContext | ProjectContentContext) {
   const t = await getTranslations('PrefabUsage');
 
   return (

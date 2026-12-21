@@ -11,7 +11,7 @@ import { getInternalWikiLink } from '@repo/shared/gameContent';
 import { Fragment } from 'react';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { projectBasePath } from '@/lib/discovery/navigation';
+import { contentHomePath } from '@/lib/discovery/navigation';
 import { projectPageMetadata } from '@/lib/seo';
 
 interface Props {
@@ -33,7 +33,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: t('title'),
     ...projectPageMetadata(project, params, {
-      path: (prefix) => `${projectBasePath({ ...params, locale: prefix })}/content`
+      path: (prefix) => contentHomePath({ ...params, locale: prefix })
     })
   };
 }

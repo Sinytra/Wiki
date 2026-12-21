@@ -34,5 +34,5 @@ export default function AdminProjectsTable({ data, page }: { data: PaginatedData
     }
   ];
 
-  return <DataTable columns={columns} data={data} page={page} linker={(r) => navigation.getDevProjectLink(r.id)} />;
+  return <DataTable columns={columns} data={data} page={page} linker={(r) => navigation.getDevProjectPath(r.id)} />;
 }

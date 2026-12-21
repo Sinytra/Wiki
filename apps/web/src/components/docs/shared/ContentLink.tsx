@@ -10,12 +10,7 @@ type LinkProps = ComponentPropsWithoutRef<typeof LocaleLink> & {
   ctx: ProjectContext;
 };
 
-export default async function ContentLink(ctx: ProjectContext, props: Omit<LinkProps, 'ctx'>) {
-  return BoundContentLink({ ...props, ctx });
-}
-
-async function BoundContentLink(props: LinkProps) {
-  const { ctx } = props;
+export default function ContentLink(ctx: ProjectContext, props: Omit<LinkProps, 'ctx'>) {
   const link = getContentLink(
     {
       slug: ctx.id,

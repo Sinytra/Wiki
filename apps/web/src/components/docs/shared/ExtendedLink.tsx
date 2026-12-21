@@ -10,10 +10,6 @@ type LinkProps = ComponentPropsWithoutRef<typeof PageLink> & {
 };
 
 export default function ExtendedLink(ctx: ProjectContext, links: PageLinks, props: Omit<LinkProps, 'ctx'>) {
-  return BoundExtendedLink({ ...props, ctx, links });
-}
-
-function BoundExtendedLink({ ctx, links, ...props }: LinkProps) {
   const t = useTranslations('ExtendedLink');
   let resolved: TargetLink | null = null;
 

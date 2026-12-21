@@ -9,6 +9,7 @@ import ProjectIssuesList from '@/components/dashboard/dev/project/ProjectIssuesL
 import { handleApiCall } from '@/lib/apiCall';
 import { devProjectApi } from '@repo/service/server';
 import { ProjectIssueInfo, ProjectIssueLevel } from '@sinytra/wiki-api-types';
+import { projectIssueLevelStyles } from '@/lib/project/projectStatus';
 
 type ProjectIssueStats = { [key in ProjectIssueLevel]?: number };
 import issuesApi from '@repo/shared/api/issuesApi';
@@ -42,32 +43,26 @@ function ProjectIssuesStatWidget({
 
 // TODO LOCALE
 function ProjectIssuesHealthWidget({ stats }: { stats: ProjectIssueStats }) {
-  const styles = {
-    error: {
-      class: 'text-destructive bg-destructive-soft/50 border-destructive',
-      iconClass: '',
-      icon: AlertCircleIcon,
-      text: 'Project has errors'
-    },
-    warning: {
-      class: 'text-warning bg-warning-soft/50 border-warning/80',
-      iconClass: '',
-      icon: TriangleAlertIcon,
-      text: 'Project has warnings'
-    },
-    normal: {
-      class: 'text-secondary bg-primary-alt border-secondary',
-      iconClass: 'text-success',
-      icon: ShieldCheckIcon,
-      text: 'No issues found'
-    }
-  };
-  const style = styles[(stats.error ?? 0) > 0 ? 'error' : (stats.warning ?? 0) > 0 ? 'warning' : 'normal'];
+  const level: ProjectIssueLevel | null =
+    (stats.error ?? 0) > 0 ? 'error' : (stats.warning ?? 0) > 0 ? 'warning' : null;
+  const style = level
+    ? {
+        ...projectIssueLevelStyles[level],
+        text: level === 'error' ? 'Project has errors' : 'Project has warnings',
+        iconClass: ''
+      }
+    : {
+        text: 'No issues found',
+        bg: 'border-secondary bg-primary-alt',
+        icon: ShieldCheckIcon,
+        iconClass: 'text-success'
+      };
   const Icon = style.icon;
+  const textColor = level ? projectIssueLevelStyles[level].text : 'text-secondary';
 
   return (
-    <div className={cn(style.class, 'flex flex-row items-center gap-2 rounded-sm border px-2.5 py-1.5')}>
-      <div className={cn(style.iconClass)}>
+    <div className={cn(textColor, style.bg, 'flex flex-row items-center gap-2 rounded-sm border px-2.5 py-1.5')}>
+      <div className={style.iconClass}>
         <Icon className="size-4" />
       </div>
       <span className="text-sm">{style.text}</span>

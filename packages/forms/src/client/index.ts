@@ -5,3 +5,4 @@ export { default as FormRootError, type FormRootErrorProps } from './FormRootErr
 export { default as FormDialog, type FormDialogProps } from './FormDialog';
 export { default as ActionButton, type ActionButtonProps } from './ActionButton';
 export { default as GenericDeleteModal, type GenericDeleteModalProps } from './GenericDeleteModal';
+export { default as ActionDialog, type ActionDialogProps } from './ActionDialog';

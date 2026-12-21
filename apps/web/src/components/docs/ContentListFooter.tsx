@@ -7,6 +7,8 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@repo/ui/lib/utils';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { getInternalWikiLink } from '@repo/shared/gameContent';
+import { projectPath } from '@/lib/discovery/navigation';
+import { DEFAULT_DOCS_VERSION } from '@repo/shared/constants';
 
 interface Props {
   currentId: string;
@@ -87,7 +89,7 @@ export default function ContentListFooter({ currentId, project, ctx, contents }:
             <th colSpan={2} className="rounded-sm bg-secondary p-2">
               <LocaleNavLink
                 className="underline-offset-4 hover:text-primary/80! hover:underline"
-                href={`/project/${ctx.id}/${ctx.version}`}
+                href={projectPath({ slug: ctx.id, version: ctx.version || DEFAULT_DOCS_VERSION })}
               >
                 {project.name}
               </LocaleNavLink>

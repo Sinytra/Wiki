@@ -7,6 +7,7 @@ import { FileTree } from '@repo/shared/types/service';
 import { FileTreeEntry } from '@sinytra/wiki-api-types';
 import { NO_FOLDER_ICON } from '@repo/shared/constants';
 import * as React from 'react';
+import { projectPath } from '@/lib/discovery/navigation';
 
 interface LeftSidebarProps {
   slug: string;
@@ -19,7 +20,7 @@ async function DocsFileEntry({ slug, version, file }: { slug: string; version: s
   //@ts-expect-error icons
   const Icon = file.icon ? LucideReact[file.icon + 'Icon'] : null;
   return (
-    <DocsFileLink key={file.path} href={`/project/${slug}/${version}/docs/${file.path}`}>
+    <DocsFileLink key={file.path} href={`${projectPath({ slug, version })}/docs/${file.path}`}>
       {Icon && <Icon className="mr-2 h-4 w-4 shrink-0" />}
       {file.name}
     </DocsFileLink>
@@ -72,7 +73,7 @@ export default function DocsGuideFileTreeSidebar({ slug, version, tree }: LeftSi
       innerClassName="overscroll-contain bg-primary-alt lg:w-64 lg:rounded-sm"
       tagName="nav"
     >
-      <DocsFileLink href={`/project/${slug}/${version}/docs`}>
+      <DocsFileLink href={`${projectPath({ slug, version })}/docs`}>
         <HomeIcon className="mr-2 h-4 w-4" />
         {t('homepage')}
       </DocsFileLink>

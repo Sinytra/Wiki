@@ -1,16 +1,13 @@
 'use client';
 
-import { createContext, useState, type ReactNode } from 'react';
+import { createToggleContext } from '@/components/dashboard/dev/ToggleContext';
 
 export interface DeployProjectContextState {
   open: boolean;
   setOpen: (open: boolean) => void;
 }
 
-export const DeployProjectContext = createContext<DeployProjectContextState | null>(null);
+const { Context, Provider } = createToggleContext<DeployProjectContextState>((open, setOpen) => ({ open, setOpen }));
 
-export default function DeployProjectContextProvider({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-
-  return <DeployProjectContext.Provider value={{ open, setOpen }}>{children}</DeployProjectContext.Provider>;
-}
+export const DeployProjectContext = Context;
+export default Provider;

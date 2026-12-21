@@ -8,36 +8,21 @@ import GetStartedContextProvider from '@/components/dashboard/dev/get-started/Ge
 import { trimText } from '@/lib/utils';
 import { cn } from '@repo/ui/lib/utils';
 import platforms, { PlatformProject } from '@repo/shared/platforms';
-import {
-  AlertCircleIcon,
-  CircleCheckIcon,
-  GlobeIcon,
-  HelpCircleIcon,
-  Link2Icon,
-  LoaderCircleIcon,
-  LockIcon,
-  MoonIcon,
-  type LucideIcon,
-  SettingsIcon,
-  XIcon
-} from 'lucide-react';
+import { type LucideIcon, SettingsIcon } from 'lucide-react';
 import { Button } from '@repo/ui/components/button';
 import { SidebarTrigger } from '@repo/ui/components/sidebar';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { handleApiCall } from '@/lib/apiCall';
-import { DevProjectData, ProjectVisibility } from '@sinytra/wiki-api-types';
+import { DevProjectData } from '@sinytra/wiki-api-types';
 import ProjectRegisterForm from '@/components/dashboard/dev/modal/ProjectRegisterForm';
 import { devProjectApi } from '@repo/service/server';
-import { ProjectStatus } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
+import { projectStatusStyles, projectVisibilityStyles } from '@/lib/project/projectStatus';
 import { WIKI_DOCS_URL } from '@repo/shared/constants';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
+import navigation from '@/lib/discovery/navigation';
 
 export const dynamic = 'force-dynamic';
-
-function getProjectLink(id: string) {
-  return `/dev/project/${id}`;
-}
 
 function ProjectsListHeader() {
   return (
@@ -86,7 +71,10 @@ function MobileProjectHeader({ id, project }: { id: string; project: PlatformPro
       </div>
       <div className="flex flex-col">
         <div>
-          <LinkTextButton className="w-fit! text-lg! font-medium! text-primary!" href={getProjectLink(id)}>
+          <LinkTextButton
+            className="w-fit! text-lg! font-medium! text-primary!"
+            href={navigation.getDevProjectPath(id)}
+          >
             {project.name}
           </LinkTextButton>
         </div>
@@ -104,66 +92,8 @@ async function DevProjectsListEntry({ project }: { project: DevProjectData }) {
   const u = await getTranslations('ProjectStatus');
   const v = await getTranslations('ProjectVisibility');
 
-  const statuses: {
-    [key in ProjectStatus | 'unknown']: {
-      text: string;
-      icon: LucideIcon;
-      iconClass?: string;
-    };
-  } = {
-    inactive: {
-      text: 'text-secondary',
-      iconClass: 'text-secondary',
-      icon: MoonIcon
-    },
-    healthy: {
-      text: 'text-secondary',
-      iconClass: 'text-secondary',
-      icon: CircleCheckIcon
-    },
-    at_risk: {
-      text: 'text-destructive',
-      iconClass: 'text-destructive',
-      icon: AlertCircleIcon
-    },
-    loading: {
-      text: 'text-warning',
-      iconClass: 'text-warning animate-spin',
-      icon: LoaderCircleIcon
-    },
-    error: {
-      text: 'text-destructive',
-      iconClass: 'text-destructive',
-      icon: XIcon
-    },
-    unknown: {
-      text: 'text-secondary',
-      iconClass: 'text-secondary',
-      icon: HelpCircleIcon
-    }
-  };
-  const status = statuses[project.status || 'unknown'];
-
-  const visibilities: {
-    [key in ProjectVisibility]: { text: string; icon: LucideIcon; iconClass?: string };
-  } = {
-    public: {
-      text: 'text-secondary',
-      iconClass: 'text-secondary',
-      icon: GlobeIcon
-    },
-    unlisted: {
-      text: 'text-secondary',
-      iconClass: 'text-secondary',
-      icon: Link2Icon
-    },
-    private: {
-      text: 'text-secondary',
-      iconClass: 'text-secondary',
-      icon: LockIcon
-    }
-  };
-  const visibility = visibilities[project.visibility];
+  const status = projectStatusStyles[project.status || 'unknown'];
+  const visibility = projectVisibilityStyles[project.visibility];
 
   return (
     <div
@@ -189,7 +119,10 @@ async function DevProjectsListEntry({ project }: { project: DevProjectData }) {
       <div className="flex w-full flex-col gap-2">
         <div className="hidden grow flex-col sm:flex">
           <div>
-            <LinkTextButton className="w-fit! text-lg font-normal! text-primary!" href={getProjectLink(project.id)}>
+            <LinkTextButton
+              className="w-fit! text-lg font-normal! text-primary!"
+              href={navigation.getDevProjectPath(project.id)}
+            >
               {platformProject.name}
             </LinkTextButton>
           </div>
@@ -198,17 +131,21 @@ async function DevProjectsListEntry({ project }: { project: DevProjectData }) {
 
         <div className="flex w-full flex-row flex-wrap gap-3">
           <div className="flex flex-row flex-wrap gap-4 gap-y-2 sm:gap-5">
-            <Property textClass={visibility.text} iconClass={visibility.iconClass} icon={visibility.icon}>
+            <Property
+              textClass={visibility.text}
+              iconClass={cn(visibility.text, visibility.iconClass)}
+              icon={visibility.icon}
+            >
               {v(project.visibility)}
             </Property>
 
-            <Property textClass={status.text} iconClass={status.iconClass} icon={status.icon}>
+            <Property textClass={status.text} iconClass={cn(status.text, status.iconClass)} icon={status.icon}>
               {u(project.status || 'unknown')}
             </Property>
           </div>
 
           <div className="ml-auto">
-            <LocaleNavLink href={getProjectLink(project.id)}>
+            <LocaleNavLink href={navigation.getDevProjectPath(project.id)}>
               <Button className="h-8 border border-secondary" variant="ghost" size="sm">
                 <SettingsIcon className="mr-2 h-4 w-4" />
                 {t('project.manage')}

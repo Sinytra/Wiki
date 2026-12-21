@@ -1,25 +1,11 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { Loader2Icon } from 'lucide-react';
-import { toast } from 'sonner';
-import * as React from 'react';
 import { ReactNode, useState } from 'react';
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger
-} from '@repo/ui/components/dialog';
+import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@repo/shared/navigation';
 import { FormActionResult } from '../index';
-import { useAction } from './useAction';
-import FormRootError from './FormRootError';
+import ActionDialog from './ActionDialog';
 
 export interface GenericDeleteModalProps {
   trigger: ReactNode;
@@ -27,6 +13,7 @@ export interface GenericDeleteModalProps {
   formAction: () => Promise<FormActionResult>;
   redirectTo?: string;
   onOpenChange?: (open: boolean) => void;
+  children?: ReactNode;
 }
 
 export default function GenericDeleteModal({
@@ -34,7 +21,8 @@ export default function GenericDeleteModal({
   localeNamespace,
   formAction,
   redirectTo,
-  onOpenChange
+  onOpenChange,
+  children
 }: GenericDeleteModalProps) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -46,50 +34,29 @@ export default function GenericDeleteModal({
     onOpenChange?.(nextOpen);
   }
 
-  const { execute, pending, error } = useAction(formAction, {
-    onSuccess: () => {
-      changeOpen(false);
-      toast.success(t('success'));
-
-      if (redirectTo) {
-        router.push({ pathname: redirectTo });
-      } else {
-        router.refresh();
-      }
-    }
-  });
-
   return (
-    <Dialog open={open} onOpenChange={changeOpen}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="outline-hidden!">
-        <DialogHeader>
-          <DialogTitle>{t('title')}</DialogTitle>
-          <DialogDescription>{t('desc')}</DialogDescription>
-        </DialogHeader>
+    <ActionDialog
+      open={open}
+      onOpenChange={changeOpen}
+      trigger={trigger}
+      title={t('title')}
+      description={t('desc')}
+      cancelLabel={u('cancel')}
+      submitLabel={t('submit')}
+      submitVariant="destructiveSecondary"
+      action={formAction}
+      onSuccess={() => {
+        changeOpen(false);
+        toast.success(t('success'));
 
-        <FormRootError error={error} />
-
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button type="button" variant="secondary" onClick={(event) => event.stopPropagation()}>
-              {u('cancel')}
-            </Button>
-          </DialogClose>
-          <Button
-            type="button"
-            variant="destructiveSecondary"
-            disabled={pending}
-            onClick={(event) => {
-              event.stopPropagation();
-              execute();
-            }}
-          >
-            {pending && <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />}
-            {t('submit')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        if (redirectTo) {
+          router.push({ pathname: redirectTo });
+        } else {
+          router.refresh();
+        }
+      }}
+    >
+      {children}
+    </ActionDialog>
   );
 }

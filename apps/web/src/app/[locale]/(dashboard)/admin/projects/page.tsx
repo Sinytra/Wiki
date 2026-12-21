@@ -1,33 +1,19 @@
 import { adminApi } from '@repo/service/server';
-import { parseAsInteger, parseAsString } from 'nuqs/server';
-import { getTranslations } from 'next-intl/server';
-import DevProjectPageTitle from '@/components/dashboard/dev/project/DevProjectPageTitle';
-import * as React from 'react';
-import { handleApiCall } from '@/lib/apiCall';
-import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { TableSearchParams } from '@repo/shared/types/routes';
 import AdminProjectsTable from '@/components/dashboard/admin/table/AdminProjectsTable';
+import AdminTablePage from '@/components/dashboard/admin/AdminTablePage';
 
 type Properties = {
   searchParams: Promise<TableSearchParams>;
 };
 
-export default async function AdminProjectsPage(props: Properties) {
-  const searchParams = await props.searchParams;
-  const t = await getTranslations('AdminProjectsPage');
-
-  const query = parseAsString.withDefault('').parseServerSide(searchParams.query);
-  const page = parseAsInteger.withDefault(1).parseServerSide(searchParams.page);
-
-  const content = handleApiCall(await adminApi.getAllProjects({ query, page: page.toString() }));
-
+export default function AdminProjectsPage(props: Properties) {
   return (
-    <div className="space-y-3 pt-1">
-      <DevProjectPageTitle title={t('title')} desc={t('desc')} />
-
-      <ClientLocaleProvider keys={['DataTable']}>
-        <AdminProjectsTable data={content} page={page} />
-      </ClientLocaleProvider>
-    </div>
+    <AdminTablePage
+      searchParams={props.searchParams}
+      namespace="AdminProjectsPage"
+      load={(query, page) => adminApi.getAllProjects({ query, page: page.toString() })}
+      renderTable={(content, page) => <AdminProjectsTable data={content} page={page} />}
+    />
   );
 }

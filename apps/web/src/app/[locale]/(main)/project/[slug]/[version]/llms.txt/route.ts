@@ -14,7 +14,7 @@ import { FileTree } from '@repo/shared/types/service';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
 import type { ProjectPlatform } from '@repo/shared/types/platform';
 import { ProjectData } from '@sinytra/wiki-api-types';
-import { docsHomepagePath, docsPagePath } from '@/lib/discovery/navigation';
+import { docsHomepagePath, docsPagePath, projectBasePath } from '@/lib/discovery/navigation';
 
 interface Props {
   params: Promise<ProjectRouteParams>;
@@ -83,7 +83,7 @@ export async function GET(_request: Request, props: Props) {
     return plainTextNotFound(`Project '${slug}' has no documentation for version '${version}' in locale '${locale}'.`);
   }
 
-  const baseUrl = absoluteUrl(`/${locale}/project/${project.id}/${version}`);
+  const baseUrl = absoluteUrl(projectBasePath({ locale, slug: project.id, version }));
 
   const language = locales.getForUrlParam(locale);
   const translations = project.locales

@@ -3,6 +3,7 @@ import { DEFAULT_DOCS_VERSION, DEFAULT_LOCALE } from '@repo/shared/constants';
 import { projectApi } from '@repo/service/server';
 import locales, { DEFAULT_LOCALE_CODE, Language } from '@repo/shared/locales';
 import { LocalizedPath } from '@/lib/seo';
+import { projectBasePath } from '@/lib/discovery/navigation';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
@@ -52,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((l) => l != null);
 
     entries.push(
-      sitemapEntry((prefix) => `/${prefix}/project/${id}/${DEFAULT_DOCS_VERSION}`, langs, {
+      sitemapEntry((prefix) => projectBasePath({ locale: prefix, slug: id, version: DEFAULT_DOCS_VERSION }), langs, {
         lastModified: new Date(),
         changeFrequency: 'weekly',
         priority: 0.7

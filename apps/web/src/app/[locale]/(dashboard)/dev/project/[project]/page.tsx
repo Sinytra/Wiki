@@ -1,21 +1,7 @@
 import platforms from '@repo/shared/platforms';
 import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
-import {
-  AlertCircleIcon,
-  CheckIcon,
-  ClockIcon,
-  CloudyIcon,
-  ExternalLinkIcon,
-  GlobeIcon,
-  HelpCircleIcon,
-  InfoIcon,
-  LoaderCircleIcon,
-  LockIcon,
-  MoonIcon,
-  type LucideIcon,
-  XIcon
-} from 'lucide-react';
+import { ClockIcon, CloudyIcon, ExternalLinkIcon, GlobeIcon, InfoIcon, LockIcon } from 'lucide-react';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { Button } from '@repo/ui/components/button';
 import { format } from 'date-fns';
@@ -30,8 +16,8 @@ import { ProjectPlatform } from '@repo/shared/types/platform';
 import { DevProjectData } from '@sinytra/wiki-api-types';
 import { handleApiCall } from '@/lib/apiCall';
 import { devProjectApi } from '@repo/service/server';
-import { ProjectStatus } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
+import { projectStatusStyles } from '@/lib/project/projectStatus';
 import LiveProjectDeployConnection from '@/components/dashboard/dev/project/LiveProjectDeployConnection';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import navigation from '@/lib/discovery/navigation';
@@ -75,26 +61,8 @@ function ProjectInfo({ project }: { project: DevProjectData }) {
   const v = useTranslations('ProjectTypes');
   const TypeIcon = ProjectTypeIcons[project.type];
 
-  const statuses: {
-    [key in ProjectStatus | 'unknown']: {
-      text: string;
-      icon: LucideIcon;
-      iconClass?: string;
-    };
-  } = {
-    healthy: { text: 'text-success', icon: CheckIcon },
-    at_risk: { text: 'text-destructive', icon: AlertCircleIcon },
-    loading: {
-      text: 'text-warning',
-      iconClass: 'animate-spin',
-      icon: LoaderCircleIcon
-    },
-    error: { text: 'text-destructive', icon: XIcon },
-    inactive: { text: 'text-secondary', icon: MoonIcon },
-    unknown: { text: 'text-secondary', icon: HelpCircleIcon }
-  };
-  const status = project.status || 'unknown';
-  const StatusIcon = statuses[status].icon;
+  const status = projectStatusStyles[project.status || 'unknown'];
+  const StatusIcon = status.icon;
 
   return (
     <div className="flex w-full max-w-lg min-w-0 flex-col gap-4">
@@ -105,9 +73,9 @@ function ProjectInfo({ project }: { project: DevProjectData }) {
         <DataField
           title={t('status')}
           icon={StatusIcon}
-          value={u(status)}
-          className={statuses[status].text}
-          iconClass={cn(statuses[status].text, statuses[status].iconClass)}
+          value={u(project.status || 'unknown')}
+          className={status.text}
+          iconClass={cn(status.text, status.iconClass)}
         />
         <DataField
           title={t('created_at')}

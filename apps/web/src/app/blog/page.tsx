@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import blog from '@/lib/blog';
 import { formatDistanceStrict } from 'date-fns';
 import { NavLink } from '@/components/navigation/link/NavLink';
+import navigation from '@/lib/discovery/navigation';
 
 export const dynamic = 'force-static';
 
@@ -33,7 +34,7 @@ function BlogPost({
       <div className="flex w-full flex-row items-center justify-between">
         <div className="flex w-fit flex-row items-center gap-2">
           <NavLink
-            href={`/blog/${id}`}
+            href={navigation.getBlogPostLink(id)}
             className="text-lg text-primary no-underline! hover:underline!"
           >
             {name}
@@ -55,7 +56,6 @@ function BlogPost({
 }
 
 export default async function Blog() {
-
   const blogPosts = await blog.getAllPosts();
 
   return (

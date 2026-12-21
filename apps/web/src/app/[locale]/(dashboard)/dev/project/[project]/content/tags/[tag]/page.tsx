@@ -10,6 +10,7 @@ import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { useTranslations } from 'next-intl';
 import DevProjectTableEmptyState from '@/components/dashboard/dev/table/DevProjectTableEmptyState';
 import * as React from 'react';
+import navigation from '@/lib/discovery/navigation';
 
 type Properties = {
   params: Promise<{
@@ -59,7 +60,9 @@ export default async function DevProjectContentTagItemsPage(props: Properties) {
       <DevBreadcrumb
         home={
           <BreadcrumbLink asChild>
-            <LocaleNavLink href={`/dev/project/${params.project}/content/tags`}>{t('title')}</LocaleNavLink>
+            <LocaleNavLink href={navigation.getDevProjectContentPath(params.project, 'tags')}>
+              {t('title')}
+            </LocaleNavLink>
           </BreadcrumbLink>
         }
       >

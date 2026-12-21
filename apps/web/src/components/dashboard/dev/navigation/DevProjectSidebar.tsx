@@ -37,6 +37,7 @@ import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@repo/ui/components/collapsible';
 import DevSidebarMenuSubItem from '@/components/dashboard/dev/navigation/DevSidebarMenuSubItem';
+import navigation from '@/lib/discovery/navigation';
 
 // TODO Cleanup
 interface Props extends React.ComponentProps<typeof Sidebar> {
@@ -73,7 +74,7 @@ function SidebarProjectHeader({
 export default function DevProjectSidebar({ project, platformProject, ...props }: Props) {
   const t = useTranslations('DevProjectSidebar');
 
-  const baseUrl = `/dev/project/${project.id}`;
+  const baseUrl = navigation.getDevProjectPath(project.id);
   const { connected } = useContext(DevProjectSidebarContext)!;
   const disableContents = !project.has_active_deployment;
 

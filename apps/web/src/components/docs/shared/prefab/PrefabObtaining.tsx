@@ -7,10 +7,10 @@ import env from '@repo/shared/env';
 import InteractiveComponentPlaceholder from '@/components/docs/InteractiveComponentPlaceholder';
 
 export default async function PrefabObtaining(ctx: ProjectContext | ProjectContentContext) {
-  return 'contentId' in ctx ? BoundPrefabObtaining({ ctx }) : null;
-}
+  if (!('contentId' in ctx)) {
+    return null;
+  }
 
-async function BoundPrefabObtaining({ ctx }: { ctx: ProjectContentContext }) {
   const t = await getTranslations('PrefabObtaining');
   const recipes = await service.content.getRecipeObtaining(ctx.contentId, ctx);
 

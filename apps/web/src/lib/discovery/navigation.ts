@@ -4,8 +4,28 @@ function getProjectLink(id: string): string {
   return `/project/${id}`;
 }
 
-function getDevProjectLink(id: string): string {
-  return `/en/dev/project/${id}`;
+export function projectPath({ slug, version }: Pick<ProjectRouteParams, 'slug' | 'version'>): string {
+  return `/project/${slug}/${version}`;
+}
+
+function getDevProjectPath(id: string): string {
+  return `/dev/project/${id}`;
+}
+
+function getDevProjectContentPath(id: string, path = ''): string {
+  return `${getDevProjectPath(id)}/content${path ? `/${path}` : ''}`;
+}
+
+function getDevProjectDeploymentsPath(id: string): string {
+  return `${getDevProjectPath(id)}/deployments`;
+}
+
+function getDevProjectDeploymentPath(id: string, deploymentId: string): string {
+  return `${getDevProjectDeploymentsPath(id)}/${deploymentId}`;
+}
+
+function getBlogPostLink(slug: string): string {
+  return `/blog/${slug}`;
 }
 
 function authorDashboard(): string {
@@ -13,7 +33,7 @@ function authorDashboard(): string {
 }
 
 export function projectBasePath({ locale, slug, version }: ProjectRouteParams): string {
-  return `/${locale}/project/${slug}/${version}`;
+  return `/${locale}${projectPath({ slug, version })}`;
 }
 
 export function projectLlmsTxtPath(params: ProjectRouteParams): string {
@@ -28,12 +48,20 @@ export function docsPagePath(params: ProjectRouteParams, path: string[]): string
   return `${docsHomepagePath(params)}/${path.join('/')}`;
 }
 
+export function contentHomePath(params: ProjectRouteParams): string {
+  return `${projectBasePath(params)}/content`;
+}
+
 export function contentPagePath(params: ProjectRouteParams, id: string): string {
-  return `${projectBasePath(params)}/content/${encodeURIComponent(id)}`;
+  return `${contentHomePath(params)}/${encodeURIComponent(id)}`;
 }
 
 export default {
   getProjectLink,
-  getDevProjectLink,
+  getDevProjectPath,
+  getDevProjectContentPath,
+  getDevProjectDeploymentsPath,
+  getDevProjectDeploymentPath,
+  getBlogPostLink,
   authorDashboard
 };

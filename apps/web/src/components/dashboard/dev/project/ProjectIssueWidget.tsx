@@ -1,35 +1,21 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ChevronDown, CircleAlertIcon, TriangleAlertIcon } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '@repo/ui/lib/utils';
 import * as React from 'react';
 import { useState } from 'react';
 import LocalDateTime from '@repo/ui/util/LocalDateTime';
-import { ProjectIssueInfo, ProjectIssueLevel } from '@sinytra/wiki-api-types';
+import { ProjectIssueInfo } from '@sinytra/wiki-api-types';
+import { projectIssueLevelStyles } from '@/lib/project/projectStatus';
 
 export default function ProjectIssueWidget({ issue }: { issue: ProjectIssueInfo }) {
   const t = useTranslations('ProjectIssueType');
   const u = useTranslations('ProjectError');
   const v = useTranslations('ProjectIssueWidget');
-  const Icon = issue.level == 'warning' ? TriangleAlertIcon : CircleAlertIcon;
   const [expanded, setExpanded] = useState(false);
-
-  const issueLevels: {
-    [key in ProjectIssueLevel]: { bg: string; bg_hover: string; fg: string };
-  } = {
-    error: {
-      bg: 'bg-destructive-soft/50 border-destructive',
-      bg_hover: 'hover:bg-destructive-soft/70',
-      fg: 'text-destructive'
-    },
-    warning: {
-      bg: 'bg-warning-soft/50 border-warning/80',
-      bg_hover: 'hover:bg-warning-soft/70',
-      fg: 'text-warning'
-    }
-  };
-  const activeLevel = issueLevels[issue.level];
+  const activeLevel = projectIssueLevelStyles[issue.level];
+  const Icon = activeLevel.icon;
 
   return (
     <div
@@ -38,7 +24,7 @@ export default function ProjectIssueWidget({ issue }: { issue: ProjectIssueInfo 
         'group flex w-full flex-col rounded-sm border border-tertiary bg-primary-alt',
         activeLevel.bg,
         !expanded && 'cursor-pointer',
-        !expanded && activeLevel.bg_hover
+        !expanded && activeLevel.bgHover
       )}
       data-state={expanded ? 'open' : 'closed'}
     >
@@ -47,10 +33,10 @@ export default function ProjectIssueWidget({ issue }: { issue: ProjectIssueInfo 
         className={cn(
           'flex w-full flex-row justify-between p-2',
           expanded && 'cursor-pointer',
-          expanded && activeLevel.bg_hover
+          expanded && activeLevel.bgHover
         )}
       >
-        <span className={cn('flex flex-row items-center gap-2 text-sm', activeLevel.fg)}>
+        <span className={cn('flex flex-row items-center gap-2 text-sm', activeLevel.text)}>
           <Icon className="size-4" />
           <span className="font-medium">{t(issue.type)}</span>
         </span>
@@ -63,7 +49,7 @@ export default function ProjectIssueWidget({ issue }: { issue: ProjectIssueInfo 
 
       <div className="max-h-0 overflow-hidden transition-all group-data-[state=open]:max-h-96">
         <div className="flex flex-col gap-2 p-2 pt-1">
-          <span className={cn('text-sm', activeLevel.fg)}>{u(issue.subject)}</span>
+          <span className={cn('text-sm', activeLevel.text)}>{u(issue.subject)}</span>
 
           <pre className="my-2 text-xsm text-wrap text-secondary-alt">{issue.details}</pre>
 

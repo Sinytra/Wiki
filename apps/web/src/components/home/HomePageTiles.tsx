@@ -270,7 +270,7 @@ export function BlogTile({ blogPosts, className }: { blogPosts: BlogPost[]; clas
           <li key={post.slug} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
             <div className="flex flex-row items-baseline justify-between gap-3">
               <NavLink
-                href={`/blog/${post.slug}`}
+                href={navigation.getBlogPostLink(post.slug)}
                 className="font-medium text-primary underline-offset-4 hover:underline"
               >
                 {post.title}

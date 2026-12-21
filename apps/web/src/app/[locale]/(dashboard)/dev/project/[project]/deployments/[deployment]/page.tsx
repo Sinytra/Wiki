@@ -208,7 +208,7 @@ function DeploymentInfo({ deployment, redirectTo }: { deployment: DeploymentInfo
 export default async function DevProjectDeploymentPage(props: Properties) {
   const params = await props.params;
   const t = await getTranslations('DevProjectDeploymentPage');
-  const fallback = `/dev/project/${params.project}/deployments`;
+  const fallback = navigation.getDevProjectDeploymentsPath(params.project);
   const content = handleApiCall(await devProjectApi.getDeployment(params.project, params.deployment), fallback);
 
   return (
@@ -216,7 +216,7 @@ export default async function DevProjectDeploymentPage(props: Properties) {
       <DevBreadcrumb
         home={
           <BreadcrumbLink asChild>
-            <LocaleLink href={`/dev/project/${params.project}/deployments`}>{t('deployments')}</LocaleLink>
+            <LocaleLink href={navigation.getDevProjectDeploymentsPath(params.project)}>{t('deployments')}</LocaleLink>
           </BreadcrumbLink>
         }
       >

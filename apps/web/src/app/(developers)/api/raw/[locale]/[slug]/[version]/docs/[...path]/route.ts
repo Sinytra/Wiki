@@ -1,38 +1,22 @@
 import service from '@/lib/service';
-import { getCanonicalLocalePrefix, pageTranslations } from '@/lib/seo';
-import { plainTextError, plainTextNotFound, rawPageResponse } from '@/lib/discovery/rawPage';
 import { constructPagePath } from '@repo/service/server';
 import { DocsRouteParams } from '@repo/shared/types/routes';
 import { docsPagePath } from '@/lib/discovery/navigation';
+import { handleRawPageRoute } from '@/lib/discovery/rawPageRoute';
 
 interface Props {
   params: Promise<DocsRouteParams>;
 }
 
-export async function GET(request: Request, props: Props) {
+export async function GET(_request: Request, props: Props) {
   const params = await props.params;
   const { slug, version, locale, path } = params;
-  const ctx = { id: slug, version, locale };
+  const pagePath = constructPagePath(path);
 
-  let project;
-  let page;
-  try {
-    project = await service.project.get(ctx);
-    page = await service.docs.getPage(path, false, ctx);
-  } catch (e) {
-    return plainTextError(`Failed to read documentation page '${constructPagePath(path)}' of project '${slug}'.`, e);
-  }
-
-  if (!project || !page) {
-    return plainTextNotFound(
-      `Project '${slug}' has no documentation page '${constructPagePath(path)}' for version '${version}' in locale '${locale}'.`
-    );
-  }
-
-  return rawPageResponse(
-    page,
-    (prefix) => docsPagePath({ ...params, locale: prefix }, path),
-    params,
-    getCanonicalLocalePrefix(locale, pageTranslations(project, page))
-  );
+  return handleRawPageRoute(params, {
+    errorMessage: `Failed to read documentation page '${pagePath}' of project '${slug}'.`,
+    notFoundMessage: `Project '${slug}' has no documentation page '${pagePath}' for version '${version}' in locale '${locale}'.`,
+    getPage: (ctx) => service.docs.getPage(path, false, ctx),
+    getPath: (prefix) => docsPagePath({ ...params, locale: prefix }, path)
+  });
 }

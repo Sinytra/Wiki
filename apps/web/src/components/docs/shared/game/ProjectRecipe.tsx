@@ -9,16 +9,12 @@ interface Props {
   ctx: ProjectContext;
 }
 
-export default async function ProjectRecipe(ctx: ProjectContext, props: Props) {
-  return BoundProjectRecipe({ ...props, ctx });
-}
-
-async function BoundProjectRecipe({ id, ctx }: Props) {
+export default async function ProjectRecipe(ctx: ProjectContext, props: Omit<Props, 'ctx'>) {
   if (env.isPreview()) {
     return <InteractiveComponentPlaceholder />;
   }
 
-  const recipe = await service.content.getRecipe(id, ctx);
+  const recipe = await service.content.getRecipe(props.id, ctx);
   if (!recipe) {
     return null;
   }
