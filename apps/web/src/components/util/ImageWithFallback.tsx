@@ -1,10 +1,19 @@
-import { ComponentPropsWithoutRef, type ComponentType, HTMLAttributes, ReactNode } from 'react';
+'use client';
+
+import {
+  ComponentPropsWithoutRef,
+  type ComponentType,
+  HTMLAttributes,
+  ReactNode,
+  useEffect,
+  useRef,
+  useState
+} from 'react';
 import { BoxIcon } from 'lucide-react';
 import { cn } from '@repo/ui/lib/utils';
-import ImageWithFallbackImage from '@/components/util/ImageWithFallbackImage';
 
 type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt'> & {
-  wrapper?: HTMLAttributes<HTMLDivElement>;
+  wrapper?: HTMLAttributes<HTMLSpanElement>;
   src: string | undefined | null;
   alt?: string;
   strokeWidth?: number;
@@ -43,6 +52,17 @@ export default function ImageWithFallback({
   ),
   ...rest
 }: Props) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = src != null && failedSrc === src;
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (src && img?.complete && img.naturalWidth === 0) {
+      setFailedSrc(src);
+    }
+  }, [src]);
+
   return (
     <span
       title={title}
@@ -50,14 +70,17 @@ export default function ImageWithFallback({
       {...wrapper}
       className={cn('shrink-0 overflow-hidden', wrapper?.className)}
     >
-      {src ? (
-        <ImageWithFallbackImage
+      {src && !failed ? (
+        <img
+          ref={imgRef}
           src={src}
-          alt={alt}
+          alt={alt || ''}
           width={width}
           height={height}
           className={className}
-          fallback={Fallback}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailedSrc(src)}
           {...rest}
         />
       ) : (

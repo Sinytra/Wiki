@@ -4,7 +4,7 @@ import { getResolvedItemLink } from '@repo/shared/gameContent';
 import service from '@/lib/service';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { getTranslations } from 'next-intl/server';
-import ItemAsset from '@/components/docs/shared/asset/ItemAsset';
+import Asset from '@/components/docs/shared/asset/Asset';
 import { ProjectContext } from '@repo/shared/types/service';
 import env from '@repo/shared/env';
 import InteractiveComponentPlaceholder from '@/components/docs/InteractiveComponentPlaceholder';
@@ -44,7 +44,7 @@ export default async function RecipeUsage({ id, ctx }: Props) {
       <li key={item.id} className="first:mt-0">
         <Wrapper>
           <div className="inline-flex">
-            <ItemAsset location={item.id} ctx={ctx} className="mr-1.5!" />
+            <Asset item location={item.id} ctx={ctx} className="mr-1.5!" />
           </div>
           <span>{item.name || item.id}</span>
         </Wrapper>

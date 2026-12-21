@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import CraftingBackground from '@/components/assets/crafting_background.png';
 import service from '@/lib/service';
-import ItemAssetDisplay from '@/components/docs/shared/asset/ItemAssetDisplay';
+import AssetDisplay from '@/components/docs/shared/asset/AssetDisplay';
 import { ProjectContext } from '@repo/shared/types/service';
 
 interface Props {
@@ -36,7 +36,7 @@ async function BoundCraftingRecipe({ ctx, slots, result, count }: Props) {
 
       <div className="absolute top-4 left-4 grid grid-cols-3 gap-1">
         {assetSlots.map((asset, index) =>
-          asset !== null ? <ItemAssetDisplay key={index} asset={asset} /> : <div key={index}></div>
+          asset !== null ? <AssetDisplay item key={index} asset={asset} /> : <div key={index}></div>
         )}
       </div>
 
@@ -44,7 +44,7 @@ async function BoundCraftingRecipe({ ctx, slots, result, count }: Props) {
         <div className="absolute top-[42px] left-[194px] flex h-[52px] w-[52px] items-center justify-center">
           <div className="relative -m-0.5 flex h-[36px] w-[36px] items-center justify-center p-0.5">
             <div>
-              <ItemAssetDisplay asset={resultAsset} />
+              <AssetDisplay item asset={resultAsset} />
             </div>
             {count && count > 1 && (
               <span

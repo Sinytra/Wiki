@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ImgHTMLAttributes } from 'react';
-import AssetBase from '@/components/docs/shared/asset/AssetBase';
 import AssetDisplay from '@/components/docs/shared/asset/AssetDisplay';
+import service from '@/lib/service';
 import { ProjectContext } from '@repo/shared/types/service';
 import { zoomable } from '@/components/docs/shared/zoom/zoomable';
 
@@ -10,7 +10,7 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
   item?: boolean;
   itemSize?: boolean;
   noTitle?: boolean;
-  wrapper?: HTMLAttributes<HTMLDivElement>;
+  wrapper?: HTMLAttributes<HTMLSpanElement>;
 };
 
 export async function BindableAsset(ctx: ProjectContext | null, props: Omit<Props, 'ctx'>) {
@@ -23,19 +23,13 @@ export async function BindableAsset(ctx: ProjectContext | null, props: Omit<Prop
   });
 }
 
-export default async function Asset({ location, item, itemSize, width, height, ...props }: Props) {
-  const noCtx = {
-    width: itemSize ? 32 : width,
-    height: itemSize ? 32 : height,
-    ...props,
-    ctx: undefined
-  };
+export default async function Asset({ ctx, location, item, itemSize, width, height, ...props }: Props) {
+  const asset = item ? await service.assets.getItem(location, ctx) : await service.assets.get(location, ctx);
+  if (!asset) {
+    return <span className="bg-secondary p-0.5">{location}</span>;
+  }
+
   return (
-    <AssetBase
-      display={({ asset }) => <AssetDisplay asset={asset} {...noCtx} />}
-      location={location}
-      item={item}
-      {...props}
-    />
+    <AssetDisplay asset={asset} item={item} width={itemSize ? 32 : width} height={itemSize ? 32 : height} {...props} />
   );
 }
