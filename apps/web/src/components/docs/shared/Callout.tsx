@@ -37,6 +37,14 @@ const icons: { [key in AlertVariant]: LucideIcon } = {
   caution: OctagonAlertIcon
 };
 
+const backgrounds: { [key in AlertVariant]: string } = {
+  warning: 'bg-yellow-500/15',
+  note: 'bg-[#3482db]/15',
+  tip: 'bg-green-500/15',
+  important: 'bg-purple-500/15',
+  caution: 'bg-red-500/15'
+};
+
 const aliases: { [key in Variant]: AlertVariant } = {
   default: 'note',
   info: 'note',
@@ -65,7 +73,10 @@ export default function Callout({
   const Header = isCollapsible ? 'summary' : 'div';
 
   return (
-    <Alert className="not-prose my-4 flow-root w-auto bg-primary-alt/80 py-1" variant={resolvedType}>
+    <Alert
+      className={cn('not-prose my-4 flow-root w-auto border-none py-1.5 text-primary', backgrounds[resolvedType])}
+      variant={resolvedType}
+    >
       <ActiveIcon className="size-4" />
       <Wrapper className="group w-full translate-y-0!" open={!collapsed}>
         <Header
