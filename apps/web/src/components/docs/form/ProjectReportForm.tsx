@@ -1,7 +1,15 @@
 'use client';
 
 import { Button } from '@repo/ui/components/button';
-import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@repo/ui/components/form';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
+} from '@repo/ui/components/form';
 import { DialogFooter } from '@repo/ui/components/dialog';
 import * as React from 'react';
 import { toast } from 'sonner';
@@ -52,7 +60,7 @@ export default function ProjectReportForm({ projectId, type, version, locale, pa
   const reason = form.watch('reason');
 
   return (
-    <>
+    <Form {...form}>
       <form tabIndex={0} action={action} className="space-y-6 focus:outline-hidden">
         <FormItem>
           <FormLabel>{t('id.title')}</FormLabel>
@@ -180,6 +188,6 @@ export default function ProjectReportForm({ projectId, type, version, locale, pa
           </DialogFooter>
         )}
       </form>
-    </>
+    </Form>
   );
 }

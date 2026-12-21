@@ -3,7 +3,16 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from '@repo/shared/routing';
 import authSession from '@/lib/authSession';
 
-const handleI18nRouting = createMiddleware(routing);
+const handleIntlRouting = createMiddleware(routing);
+
+function handleI18nRouting(request: NextRequest): NextResponse {
+  const response = handleIntlRouting(request);
+  if (response.headers.has('x-middleware-rewrite')) {
+    response.headers.delete('x-middleware-rewrite');
+    response.headers.set('x-middleware-next', '1');
+  }
+  return response;
+}
 
 export const config = {
   matcher: [
