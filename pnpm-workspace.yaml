@@ -16,7 +16,7 @@ catalog:
   "@shikijs/rehype": "^1.29.2"
   "@shikijs/themes": "^3.23.0"
   "@sinytra/wiki-api-types": "^0.1.29"
-  "@sinytra/wiki-wasm": "^0.1.149"
+  "@sinytra/wiki-wasm": "^0.1.152"
   "@south-paw/typeface-minecraft": "^1.0.0"
   "@tailwindcss/postcss": "^4.3.3"
   "@tailwindcss/typography": "^0.5.20"
