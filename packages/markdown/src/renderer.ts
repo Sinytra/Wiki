@@ -30,11 +30,13 @@ import remarkFigures from './plugins/figures';
 import remarkAlert from './plugins/alert';
 import { cleanFrontmatter } from './util';
 import { katexOptions } from './plugins/math';
-import { describeMarkdown } from './describe';
+import { describeMarkdown, remarkDescribeMarkdown } from './describe';
+import lucide from './lucide';
 
 export interface DocumentationMarkdown {
   content: ReactElement<any>;
   metadata: DocsEntryMetadata;
+  description?: string;
 }
 
 export interface StringDocumentationMarkdown {
@@ -69,14 +71,7 @@ async function renderDocumentationMarkdown(
   inline: boolean,
   patcher?: ComponentPatcher
 ): Promise<DocumentationMarkdown> {
-  const LucideReact = await import('lucide-react');
-  const icons = Object.keys(LucideReact)
-    .filter((key) => key.endsWith('Icon'))
-    .reduce((obj, key) => {
-      // @ts-expect-error assign icons
-      obj[key] = LucideReact[key];
-      return obj;
-    }, {});
+  const icons = await lucide.collectIcons(source);
   let components: Record<string, any> = {
     ...icons,
     ...includeComponents
@@ -116,6 +111,7 @@ async function renderDocumentationMarkdown(
         remarkMath,
         [remarkMdxDisableExplicitJsx, knownComponents],
         remarkHint,
+        remarkDescribeMarkdown,
         remarkHeadingAttributes,
         remarkElementAttributes,
         remarkFigures
@@ -125,6 +121,7 @@ async function renderDocumentationMarkdown(
     });
 
     const metadata = compiledMdx.data.metadata ?? {};
+    const description = compiledMdx.data.description as string | undefined;
 
     const { default: MDXContent } = await run(compiledMdx, {
       ...runtime,
@@ -133,7 +130,8 @@ async function renderDocumentationMarkdown(
 
     return {
       content: MDXContent({ components }),
-      metadata
+      metadata,
+      description
     };
   } catch (error: any) {
     throw new MarkdownError('MDX compilation failed', formatMarkdownError(error));

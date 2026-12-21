@@ -50,8 +50,22 @@ export async function describeMarkdown(source: string, maxLength = 160): Promise
     return undefined;
   }
 
+  return describeMarkdownTree(tree, maxLength);
+}
+
+export function describeMarkdownTree(tree: Root, maxLength = 160): string | undefined {
   const text = findParagraphText(tree, ALL_NODES) ?? findParagraphText(tree, TEXT_NODES);
   return text ? truncate(text, maxLength) : undefined;
+}
+
+export function remarkDescribeMarkdown(options: { maxLength?: number } = {}) {
+  const maxLength = options.maxLength ?? 160;
+  return (tree: Root, file: VFile) => {
+    const description = describeMarkdownTree(tree, maxLength);
+    if (description !== undefined) {
+      file.data.description = description;
+    }
+  };
 }
 
 function findParagraphText(tree: Root, skip: string[]): string | undefined {
