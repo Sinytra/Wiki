@@ -1,5 +1,4 @@
 import { setContextLocale } from '@/lib/locales/routing';
-import platforms from '@repo/shared/platforms';
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
 import DocsInnerLayoutClient from '@/components/docs/layout/DocsInnerLayoutClient';
@@ -25,13 +24,14 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const { slug, version, locale } = params;
   setContextLocale(locale);
 
-  const project = await service.getProject({ id: slug, version, locale });
+  const [project, t, indexPage] = await Promise.all([
+    service.getProject({ id: slug, version, locale }),
+    getTranslations('ProjectDocsHomepage'),
+    service.getDocsIndexPage({ id: slug, version, locale })
+  ]);
   if (!project) {
     return {};
   }
-
-  const t = await getTranslations('ProjectDocsHomepage');
-  const indexPage = await service.getDocsIndexPage({ id: slug, version, locale });
 
   return {
     title: t('title'),
@@ -54,13 +54,11 @@ export default async function ProjectDocsHomepage(props: PageProps) {
     return notFound();
   }
 
-  const projectData = await service.getBackendLayout(ctx);
-  if (!projectData) {
-    return notFound();
-  }
-
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
-  if (!platformProject) {
+  const [projectData, platformProject] = await Promise.all([
+    service.getBackendLayout(ctx),
+    service.getPlatformProjectOrNull(project)
+  ]);
+  if (!projectData || !platformProject) {
     return notFound();
   }
 

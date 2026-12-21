@@ -55,6 +55,7 @@ export interface RenderedDocsPage {
   edit_url: string | null;
   properties: ItemProperties;
   links: PageLinks;
+  translations?: string[];
 }
 
 export interface DisplayItem extends ResolvedItem {

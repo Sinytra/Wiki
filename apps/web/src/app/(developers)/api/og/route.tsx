@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import sharp from 'sharp';
-import platforms from '@repo/shared/platforms';
 import { DEFAULT_DOCS_VERSION, DEFAULT_LOCALE } from '@repo/shared/constants';
 import { Frontmatter } from '@sinytra/wiki-api-types';
 import markdown from '@repo/markdown';
@@ -71,7 +70,7 @@ export async function GET(req: NextRequest) {
   if (!project) {
     return NextResponse.json({ error: 'Project not found' }, { status: 404 });
   }
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
+  const platformProject = await service.getPlatformProjectOrNull(project);
   if (!platformProject) {
     return NextResponse.json({ error: 'Platform project not found' }, { status: 404 });
   }

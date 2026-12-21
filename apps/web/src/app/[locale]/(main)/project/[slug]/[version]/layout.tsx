@@ -4,7 +4,6 @@ import service from '@/lib/service';
 import DocsLayoutClient from '@/components/docs/layout/DocsLayoutClient';
 import { notFound } from 'next/navigation';
 import LeftSidebarContextProvider from '@/components/docs/side/LeftSidebarContext';
-import platforms from '@repo/shared/platforms';
 import { Metadata } from 'next';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import LocalSearchSetter from '@/components/navigation/search/LocalSearchSetter';
@@ -32,7 +31,7 @@ export async function generateMetadata(props: { params: Promise<ProjectRoutePara
     return {};
   }
 
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
+  const platformProject = await service.getPlatformProjectOrNull(project);
   if (!platformProject) {
     return {};
   }
@@ -61,7 +60,7 @@ export default async function HomepageLayout(props: LayoutProps) {
     return notFound();
   }
 
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
+  const platformProject = await service.getPlatformProjectOrNull(project);
   if (!platformProject) {
     return notFound();
   }

@@ -43,7 +43,7 @@ export async function generateMetadata(props: { params: Promise<ProjectRoutePara
     return {};
   }
 
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
+  const platformProject = await service.getPlatformProjectOrNull(project);
   if (!platformProject) {
     return {};
   }
@@ -214,14 +214,12 @@ export default async function ProjectHomepage(props: PageProps) {
   const { slug, version, locale } = await props.params;
   const ctx = { id: slug, version, locale };
   setContextLocale(locale);
-  const t = await getTranslations('ProjectHomepage');
-
-  const project = await service.getProject(ctx);
+  const [t, project] = await Promise.all([getTranslations('ProjectHomepage'), service.getProject(ctx)]);
   if (!project) {
     return notFound();
   }
 
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
+  const platformProject = await service.getPlatformProjectOrNull(project);
   if (!platformProject) {
     return notFound();
   }

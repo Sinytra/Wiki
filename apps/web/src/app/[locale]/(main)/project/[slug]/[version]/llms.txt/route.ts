@@ -65,9 +65,11 @@ export async function GET(_request: Request, props: Props) {
   try {
     project = await service.getProject(ctx);
     if (project) {
-      projectData = await service.getBackendLayout(ctx);
-      platformProject = await platforms.getPlatformProjectOrNull(project);
-      indexPage = await service.getDocsIndexPage(ctx);
+      [projectData, platformProject, indexPage] = await Promise.all([
+        service.getBackendLayout(ctx),
+        service.getPlatformProjectOrNull(project),
+        service.getDocsIndexPage(ctx)
+      ]);
     }
   } catch (e) {
     return plainTextError(`Failed to read the page index of project '${slug}'.`, e);

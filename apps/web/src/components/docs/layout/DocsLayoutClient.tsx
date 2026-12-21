@@ -1,5 +1,3 @@
-'use client';
-
 import { ReactNode } from 'react';
 import DocsSubNavBar from '@/components/docs/layout/DocsSubNavBar';
 import { PlatformProject } from '@repo/shared/platforms';

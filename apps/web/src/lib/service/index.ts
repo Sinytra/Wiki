@@ -1,6 +1,5 @@
 import { AssetLocation } from '@repo/shared/assets';
 import {
-  ContentFileTree,
   PageLinks,
   ProjectContentContext,
   ProjectContext,
@@ -23,20 +22,23 @@ import CodeTabs from '@repo/ui/blocks/markdown/CodeTabs';
 import DocsLink from '@/components/docs/shared/DocsLink';
 import ExtendedImg from '@/components/docs/shared/ExtendedImg';
 import VideoEmbed from '@/components/docs/shared/VideoEmbed';
-import {
-  BrowseResponse,
-  ProjectData,
-  ProjectPage,
-  RecipeTypeResponse,
-  ResolvedGameRecipe,
-  ResolvedItem,
-  TreeResponse
-} from '@sinytra/wiki-api-types';
+import { ProjectPage } from '@sinytra/wiki-api-types';
 import ExtendedLink from '@/components/docs/shared/ExtendedLink';
 import ContentLink from '@/components/docs/shared/ContentLink';
 import { BindableAudio } from '@/components/docs/shared/asset/Audio';
 import commonService from '@/lib/service/commonService';
 import TooltipText from '@/components/docs/shared/util/TooltipText';
+import platforms, { IdentifiableProject } from '@repo/shared/platforms';
+import { requestCache } from '@/lib/requestCache';
+import {
+  assetKey,
+  contentContextKey,
+  contextKey,
+  contextValueKey,
+  docsPageKey,
+  platformProjectKey,
+  searchProjectsKey
+} from '@/lib/service/cacheKeys';
 
 type AsyncMethodKey<T> = {
   [K in keyof T]: T[K] extends (...args: any[]) => Promise<any> ? K : never;
@@ -62,14 +64,20 @@ async function proxyServiceCall<T extends AsyncMethodKey<ServiceProvider>>(
   return null;
 }
 
-const getProject: (ctx: ProjectContext) => Promise<ProjectData | null> = createProxy<'getProject'>((p, ctx) =>
-  p.getProject(ctx)
+const getProject = requestCache(
+  createProxy<'getProject'>((p, ctx) => p.getProject(ctx)),
+  contextKey
 );
-const getBackendLayout: (ctx: ProjectContext) => Promise<TreeResponse | null> = createProxy<'getBackendLayout'>(
-  (p, ctx) => p.getBackendLayout(ctx)
+const getBackendLayout = requestCache(
+  createProxy<'getBackendLayout'>((p, ctx) => p.getBackendLayout(ctx)),
+  contextKey
+);
+const getPlatformProjectOrNull = requestCache(
+  (project: IdentifiableProject) => platforms.getPlatformProjectOrNull(project),
+  platformProjectKey
 );
 
-async function getAsset(location: string, ctx: ProjectContext | null): Promise<AssetLocation | null> {
+async function getAssetUncached(location: string, ctx: ProjectContext | null): Promise<AssetLocation | null> {
   const resource = resourceLocation.parse(location);
   if (!resource) return null;
 
@@ -86,7 +94,7 @@ async function getAsset(location: string, ctx: ProjectContext | null): Promise<A
   return proxyServiceCall<'getAsset'>((p) => p.getAsset(resource, ctx));
 }
 
-async function getItemAsset(location: string, ctx: ProjectContext | null): Promise<AssetLocation | null> {
+async function getItemAssetUncached(location: string, ctx: ProjectContext | null): Promise<AssetLocation | null> {
   const resource = resourceLocation.parse(location);
   if (!resource) return null;
 
@@ -103,11 +111,29 @@ async function getItemAsset(location: string, ctx: ProjectContext | null): Promi
   return proxyServiceCall<'getItemAsset'>((p) => p.getItemAsset(resource, ctx));
 }
 
-const getDocsPage: (path: string[], optional: boolean, ctx: ProjectContext) => Promise<ProjectPage | null | undefined> =
-  createProxy<'getDocsPage'>((p, path, optional, ctx) => p.getDocsPage(path, optional || false, ctx));
+const getAsset = requestCache(getAssetUncached, assetKey);
+const getItemAsset = requestCache(getItemAssetUncached, assetKey);
 
-const getDocsIndexPage: (ctx: ProjectContext) => Promise<ProjectPage | null | undefined> =
-  createProxy<'getDocsIndexPage'>((p, ctx) => p.getDocsIndexPage(ctx));
+const getDocsPage = requestCache(
+  createProxy<'getDocsPage'>((p, path, optional, ctx) => p.getDocsPage(path, optional || false, ctx)),
+  docsPageKey
+);
+
+const getDocsIndexPage = requestCache(
+  createProxy<'getDocsIndexPage'>((p, ctx) => p.getDocsIndexPage(ctx)),
+  contextKey
+);
+
+async function renderDocsPageUncached(
+  path: string[],
+  optional: boolean,
+  ctx: ProjectContext
+): Promise<RenderedDocsPage | null> {
+  const raw = (await getDocsPage(path, optional, ctx)) || null;
+  return renderMarkdownPage(raw, ctx);
+}
+
+const renderDocsPageCached = requestCache(renderDocsPageUncached, docsPageKey);
 
 async function renderDocsPage(
   path: string[],
@@ -115,49 +141,66 @@ async function renderDocsPage(
   ctx: ProjectContext,
   patcher?: ComponentPatcher
 ): Promise<RenderedDocsPage | null> {
-  const raw = (await getDocsPage(path, optional, ctx)) || null;
-  return renderMarkdownPage(raw, ctx, patcher);
+  if (patcher) {
+    const raw = (await getDocsPage(path, optional, ctx)) || null;
+    return renderMarkdownPage(raw, ctx, patcher);
+  }
+  return renderDocsPageCached(path, optional, ctx);
 }
+
+const renderDocsIndexPageCached = requestCache(
+  async (ctx: ProjectContext) => renderMarkdownPage((await getDocsIndexPage(ctx)) || null, ctx),
+  contextKey
+);
 
 async function renderDocsIndexPage(ctx: ProjectContext, patcher?: ComponentPatcher): Promise<RenderedDocsPage | null> {
-  const raw = (await getDocsIndexPage(ctx)) || null;
-  return renderMarkdownPage(raw, ctx, patcher);
+  if (patcher) {
+    return renderMarkdownPage((await getDocsIndexPage(ctx)) || null, ctx, patcher);
+  }
+  return renderDocsIndexPageCached(ctx);
 }
 
-const searchProjects: (
-  query: string,
-  page: number,
-  types: string | null,
-  sort: string | null
-) => Promise<BrowseResponse | null> = createProxy<'searchProjects'>((p, query, page, types, sort) =>
-  p.searchProjects(query, page, types, sort)
+const searchProjects = requestCache(
+  createProxy<'searchProjects'>((p, query, page, types, sort) => p.searchProjects(query, page, types, sort)),
+  searchProjectsKey
 );
-const getProjectContents: (ctx: ProjectContext) => Promise<ContentFileTree | null> = createProxy<'getProjectContents'>(
-  (p, ctx) => p.getProjectContents(ctx)
+const getProjectContents = requestCache(
+  createProxy<'getProjectContents'>((p, ctx) => p.getProjectContents(ctx)),
+  contextKey
 );
-const getProjectContentPage: (id: string, ctx: ProjectContext) => Promise<ProjectPage | null> =
-  createProxy<'getProjectContentPage'>((p, id, ctx) => p.getProjectContentPage(id, ctx));
-const getContentRecipeObtaining: (id: string, ctx: ProjectContext) => Promise<ResolvedGameRecipe[] | null> =
-  createProxy<'getContentRecipeObtaining'>((p, id, ctx) => p.getContentRecipeObtaining(id, ctx));
-const getContentRecipeUsage: (id: string, ctx: ProjectContext) => Promise<ResolvedItem[] | null> =
-  createProxy<'getContentRecipeUsage'>((p, id, ctx) => p.getContentRecipeUsage(id, ctx));
-const getProjectRecipe: (recipe: string, ctx: ProjectContext) => Promise<ResolvedGameRecipe | null> =
-  createProxy<'getProjectRecipe'>((p, recipe, ctx) => p.getProjectRecipe(recipe, ctx));
-const getRecipeType: (type: string, ctx: ProjectContext) => Promise<RecipeTypeResponse | null> =
-  createProxy<'getRecipeType'>((p, type, ctx) => p.getRecipeType(type, ctx));
+const getProjectContentPage = requestCache(
+  createProxy<'getProjectContentPage'>((p, id, ctx) => p.getProjectContentPage(id, ctx)),
+  contextValueKey
+);
+const getContentRecipeObtaining = requestCache(
+  createProxy<'getContentRecipeObtaining'>((p, id, ctx) => p.getContentRecipeObtaining(id, ctx)),
+  contextValueKey
+);
+const getContentRecipeUsage = requestCache(
+  createProxy<'getContentRecipeUsage'>((p, id, ctx) => p.getContentRecipeUsage(id, ctx)),
+  contextValueKey
+);
+const getProjectRecipe = requestCache(
+  createProxy<'getProjectRecipe'>((p, recipe, ctx) => p.getProjectRecipe(recipe, ctx)),
+  contextValueKey
+);
+const getRecipeType = requestCache(
+  createProxy<'getRecipeType'>((p, type, ctx) => p.getRecipeType(type, ctx)),
+  contextValueKey
+);
 
-async function renderProjectContentPage(
-  id: string,
-  ctx: ProjectContext | ProjectContentContext
-): Promise<RenderedDocsPage | null> {
-  const page = await getProjectContentPage(id, ctx);
-  const patcher: ComponentPatcher = (c) => ({
-    PrefabUsage: PrefabUsage.bind(null, ctx),
-    PrefabObtaining: PrefabObtaining.bind(null, ctx),
-    ...c
-  });
-  return renderMarkdownPage(page, ctx, patcher);
-}
+const renderProjectContentPage = requestCache(
+  async (id: string, ctx: ProjectContext | ProjectContentContext): Promise<RenderedDocsPage | null> => {
+    const page = await getProjectContentPage(id, ctx);
+    const patcher: ComponentPatcher = (c) => ({
+      PrefabUsage: PrefabUsage.bind(null, ctx),
+      PrefabObtaining: PrefabObtaining.bind(null, ctx),
+      ...c
+    });
+    return renderMarkdownPage(page, ctx, patcher);
+  },
+  contentContextKey
+);
 async function renderMarkdownPage(
   page: ProjectPage | null,
   ctx: ProjectContext | ProjectContentContext,
@@ -170,7 +213,8 @@ async function renderMarkdownPage(
       content,
       edit_url: page.edit_url,
       properties: page.properties,
-      links: page.links
+      links: page.links,
+      translations: page.translations
     };
   }
   return null;
@@ -217,6 +261,7 @@ async function renderMarkdownInternal(
 export default {
   getProject,
   getBackendLayout,
+  getPlatformProjectOrNull,
   getAsset,
   getItemAsset,
   getDocsPage,

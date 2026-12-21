@@ -6,7 +6,6 @@ import markdown from '@repo/markdown';
 import { setContextLocale } from '@/lib/locales/routing';
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
-import platforms from '@repo/shared/platforms';
 import DocsInnerLayoutClient from '@/components/docs/layout/DocsInnerLayoutClient';
 import DocsPageFooter from '@/components/docs/layout/DocsPageFooter';
 import DocsGuideNonContentRightSidebar from '@/components/docs/side/guide/DocsGuideNonContentRightSidebar';
@@ -30,24 +29,34 @@ export async function generateMetadata(props: { params: Promise<DocsRouteParams>
     return {};
   }
 
-  const page = await service.getDocsPage(path, false, ctx);
-  if (!page) {
+  const [page, platformProject] = await Promise.all([
+    service.getDocsPage(path, false, ctx),
+    service.getPlatformProjectOrNull(project)
+  ]);
+  if (!page || !platformProject) {
     return {};
   }
   const { frontmatter } = page;
 
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
-  if (!platformProject) {
-    return {};
-  }
+  const descriptionPromise = (async () => {
+    try {
+      const rendered = await service.renderDocsPage(path, false, ctx);
+      return rendered?.content.description;
+    } catch {
+      return markdown.describeMarkdown(page.content);
+    }
+  })();
 
-  const iconUrl = frontmatter.icon ? await service.getAsset(frontmatter.icon, ctx) : null;
+  const [iconUrl, description] = await Promise.all([
+    frontmatter.icon ? service.getAsset(frontmatter.icon, ctx) : Promise.resolve(null),
+    descriptionPromise
+  ]);
 
   return {
     ...(frontmatter.title ? { title: frontmatter.title } : {}),
     ...projectPageMetadata(project, params, {
       path: (prefix) => docsPagePath({ ...params, locale: prefix }, path),
-      description: await markdown.describeMarkdown(page.content),
+      description,
       image: { path: path.join('/') },
       markdown: true,
       translations: pageTranslations(project, page)
@@ -78,14 +87,10 @@ export default async function ProjectDocsPage(props: {
     return notFound();
   }
 
-  const projectData = await service.getBackendLayout(ctx);
-  if (!projectData) {
-    return notFound();
-  }
-
+  let projectData: Awaited<ReturnType<typeof service.getBackendLayout>>;
   let page: RenderedDocsPage | null;
   try {
-    page = await service.renderDocsPage(path, false, ctx);
+    [projectData, page] = await Promise.all([service.getBackendLayout(ctx), service.renderDocsPage(path, false, ctx)]);
   } catch (e) {
     console.error('FATAL error rendering page', e);
 
@@ -93,7 +98,7 @@ export default async function ProjectDocsPage(props: {
 
     return <DocsPageErrorBase project={project} />;
   }
-  if (!page) {
+  if (!projectData || !page) {
     return notFound();
   }
 

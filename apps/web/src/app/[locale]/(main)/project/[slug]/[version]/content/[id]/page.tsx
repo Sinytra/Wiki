@@ -8,9 +8,8 @@ import DocsContentMetaSidebar from '@/components/docs/side/content/DocsContentMe
 import { Metadata } from 'next';
 import { pageTranslations, projectPageMetadata } from '@/lib/seo';
 import markdown from '@repo/markdown';
-import platforms from '@repo/shared/platforms';
 import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
-import { ProjectContentContext, RenderedDocsPage } from '@repo/shared/types/service';
+import { ContentFileTree, ProjectContentContext, RenderedDocsPage } from '@repo/shared/types/service';
 import TogglableContent from '@/components/docs/content/TogglableContent';
 import ContentChangelog from '@/components/docs/content/ContentChangelog';
 import ContentListFooter from '@/components/docs/ContentListFooter';
@@ -36,35 +35,45 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const { id: encodedId, slug, version, locale } = params;
   const id = decodeURIComponent(encodedId);
-  const ctx = { id: slug, version, locale };
+  const ctx = { id: slug, version, locale, contentId: id } satisfies ProjectContentContext;
 
   const project = await service.getProject(ctx);
   if (!project) {
     return {};
   }
 
-  const page = await service.getProjectContentPage(id, ctx);
-  if (!page) {
+  const [page, platformProject] = await Promise.all([
+    service.getProjectContentPage(id, ctx),
+    service.getPlatformProjectOrNull(project)
+  ]);
+  if (!page || !platformProject) {
     return {};
   }
   const { frontmatter } = page;
 
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
-  if (!platformProject) {
-    return {};
-  }
+  const descriptionPromise = (async () => {
+    try {
+      const rendered = await service.renderProjectContentPage(id, ctx);
+      return rendered?.content.description;
+    } catch {
+      return markdown.describeMarkdown(page.content);
+    }
+  })();
 
-  const iconUrl = frontmatter.icon
-    ? await service.getAsset(frontmatter.icon, ctx)
-    : frontmatter.id?.[0]
-      ? await service.getItemAsset(frontmatter.id[0], ctx)
-      : null;
+  const [iconUrl, description] = await Promise.all([
+    frontmatter.icon
+      ? service.getAsset(frontmatter.icon, ctx)
+      : frontmatter.id?.[0]
+        ? service.getItemAsset(frontmatter.id[0], ctx)
+        : Promise.resolve(null),
+    descriptionPromise
+  ]);
 
   return {
     ...(frontmatter.title ? { title: frontmatter.title } : {}),
     ...projectPageMetadata(project, params, {
       path: (prefix) => contentPagePath({ ...params, locale: prefix }, id),
-      description: await markdown.describeMarkdown(page.content),
+      description,
       image: { id },
       markdown: true,
       translations: pageTranslations(project, page)
@@ -90,21 +99,23 @@ export default async function ContentEntryPage(props: Props) {
     contentId: ref
   } satisfies ProjectContentContext;
 
-  const project = await service.getProject(ctx);
+  const [project, t, u] = await Promise.all([
+    service.getProject(ctx),
+    getTranslations('DocsContentRightSidebar'),
+    getTranslations('ContentChangelog')
+  ]);
   if (!project) {
     return notFound();
   }
 
   let page: RenderedDocsPage | null;
+  let contents: ContentFileTree | null;
   try {
-    page = await service.renderProjectContentPage(ref, ctx);
+    [page, contents] = await Promise.all([service.renderProjectContentPage(ref, ctx), service.getProjectContents(ctx)]);
   } catch (e) {
     console.error('FATAL error rendering content page', e);
 
-    const project = await service.getProject(ctx);
-    if (project) {
-      await issuesApi.reportPageRenderFailure(project, ctx.contentId, e, ctx.version, ctx.locale);
-    }
+    await issuesApi.reportPageRenderFailure(project, ctx.contentId, e, ctx.version, ctx.locale);
 
     return <DocsPageErrorBase />;
   }
@@ -112,10 +123,6 @@ export default async function ContentEntryPage(props: Props) {
     return notFound();
   }
 
-  const t = await getTranslations('DocsContentRightSidebar');
-  const u = await getTranslations('ContentChangelog');
-
-  const contents = await service.getProjectContents(ctx);
   const headings = page.content.metadata.headings || [];
 
   const RightSidebar = ({ className, placement }: { className?: string; placement?: boolean }) => (

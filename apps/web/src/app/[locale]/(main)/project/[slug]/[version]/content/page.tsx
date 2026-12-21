@@ -3,7 +3,6 @@ import Asset from '@/components/docs/shared/asset/Asset';
 import PageLink from '@/components/docs/PageLink';
 import service from '@/lib/service';
 import { setContextLocale } from '@/lib/locales/routing';
-import platforms from '@repo/shared/platforms';
 import DocsSubpageTitle from '@/components/docs/layout/DocsSubpageTitle';
 import { ContentFileTree, ProjectContext } from '@repo/shared/types/service';
 import { ContentFileTreeEntry } from '@sinytra/wiki-api-types';
@@ -25,12 +24,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug, version, locale } = params;
   setContextLocale(locale);
 
-  const project = await service.getProject({ id: slug, version, locale });
+  const [project, t] = await Promise.all([
+    service.getProject({ id: slug, version, locale }),
+    getTranslations('ProjectContentPage')
+  ]);
   if (!project) {
     return {};
   }
-
-  const t = await getTranslations('ProjectContentPage');
 
   return {
     title: t('title'),
@@ -131,22 +131,21 @@ export default async function ProjectPage(props: Props) {
   const ctx = { id: slug, version, locale };
   setContextLocale(locale);
 
-  const project = await service.getProject(ctx);
+  const [project, t] = await Promise.all([service.getProject(ctx), getTranslations('ProjectContentPage')]);
   if (!project) {
     return notFound();
   }
 
-  const platformProject = await platforms.getPlatformProjectOrNull(project);
+  const [platformProject, contents] = await Promise.all([
+    service.getPlatformProjectOrNull(project),
+    service.getProjectContents(ctx)
+  ]);
   if (!platformProject) {
     return notFound();
   }
-
-  const contents = await service.getProjectContents(ctx);
   if (!contents) {
     notFound();
   }
-
-  const t = await getTranslations('ProjectContentPage');
 
   return (
     <div className="mx-auto mt-1 mb-5 flex w-full max-w-5xl flex-col gap-6">
