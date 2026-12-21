@@ -3,7 +3,6 @@
 import { createAccessKeySchema, revalidateCacheSchema } from '@repo/shared/schemas';
 import { asFormResponse, handleDataForm, parseFormData, type FormActionResult } from '@repo/forms';
 import { adminApi } from '@repo/service/server';
-import { ApiCallResult } from '@repo/shared/commonNetwork';
 import { CreateAccessKeyResponse } from '@sinytra/wiki-api-types';
 import { revalidateTag } from 'next/cache';
 
@@ -26,6 +25,6 @@ export async function handleRevalidateCacheTag(rawData: unknown): Promise<FormAc
   return { success: true, data: null };
 }
 
-export async function handleDataMigration(id: string): Promise<ApiCallResult> {
-  return await adminApi.runDataMigration(id);
+export async function handleDataMigration(id: string): Promise<FormActionResult> {
+  return asFormResponse(await adminApi.runDataMigration(id));
 }

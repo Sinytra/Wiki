@@ -19,6 +19,8 @@ import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { useProgress } from '@bprogress/next';
 
 import { UserProfile } from '@sinytra/wiki-api-types';
+import { useAction } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
 
 function LogoutModal({ open }: { open: boolean }) {
   const t = useTranslations('DevSidebarUser.logout');
@@ -44,17 +46,26 @@ function LogoutModal({ open }: { open: boolean }) {
   );
 }
 
-export function DevSidebarUser({ profile, logoutAction }: { profile: UserProfile; logoutAction: () => Promise<void> }) {
+export function DevSidebarUser({
+  profile,
+  logoutAction
+}: {
+  profile: UserProfile;
+  logoutAction: () => Promise<FormActionResult>;
+}) {
   const { isMobile } = useSidebar();
   const t = useTranslations('DevSidebarUser');
   const { start } = useProgress();
 
   const [isOpen, setIsOpen] = useState(false);
-  const action = async () => {
+  const { execute } = useAction(logoutAction, {
+    onSuccess: () => setIsOpen(false),
+    onError: () => setIsOpen(false)
+  });
+  const action = () => {
     start();
     setTimeout(() => setIsOpen(true), 500);
-    await logoutAction();
-    setIsOpen(false);
+    execute();
   };
 
   return (
@@ -101,14 +112,12 @@ export function DevSidebarUser({ profile, logoutAction }: { profile: UserProfile
               </DropdownMenuLabel>
 
               <DropdownMenuSeparator />
-              <form action={action}>
-                <button className="w-full appearance-none" type="submit">
-                  <DropdownMenuItem>
-                    <LogOut />
-                    {t('logout.button')}
-                  </DropdownMenuItem>
-                </button>
-              </form>
+              <button className="w-full appearance-none" type="button" onClick={action}>
+                <DropdownMenuItem>
+                  <LogOut />
+                  {t('logout.button')}
+                </DropdownMenuItem>
+              </button>
             </DropdownMenuContent>
           </DropdownMenu>
         </SidebarMenuItem>

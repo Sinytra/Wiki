@@ -46,7 +46,7 @@ export default function AdminAccessKeysTable({ data, page }: { data: PaginatedDa
       id: 'delete',
       header: '',
       cell: (item) => (
-        <ClientLocaleProvider keys={['DeleteAccessKeyModal']}>
+        <ClientLocaleProvider keys={['DeleteAccessKeyModal', 'FormActions', 'ProjectError']}>
           <DeleteAccessKeyModal accessKey={item} action={handleDeleteAccessKeyForm.bind(null, item.id)} />
         </ClientLocaleProvider>
       ),

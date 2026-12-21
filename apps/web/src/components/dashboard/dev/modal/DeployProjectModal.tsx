@@ -15,15 +15,16 @@ import {
 } from '@repo/ui/components/dialog';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/lib/locales/routing';
-import { HardDriveDownloadIcon, InfoIcon, ShieldIcon } from 'lucide-react';
+import { HardDriveDownloadIcon, InfoIcon, Loader2Icon, ShieldIcon } from 'lucide-react';
 import IconModalSection from '@/components/util/IconModalSection';
 import { DevProjectSidebarContext } from '@/components/dashboard/dev/navigation/DevProjectSidebarContextProvider';
 import { DeployProjectContext } from '@/components/dashboard/dev/modal/DeployProjectContextProvider';
 import DeployProjectModalButton from '@/components/dashboard/dev/modal/DeployProjectModalButton';
-import FormSubmitButton from '@repo/ui/components/forms/FormSubmitButton';
+import { FormRootError, useAction } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
 
 interface Properties {
-  action: () => Promise<any>;
+  action: () => Promise<FormActionResult>;
 }
 
 export default function DeployProjectModal({ action }: Properties) {
@@ -32,13 +33,12 @@ export default function DeployProjectModal({ action }: Properties) {
   const t = useTranslations('DeployProjectModal');
   const sidebarCtx = useContext(DevProjectSidebarContext);
 
-  const formAction = async () => {
-    await action();
-
-    setOpen(false);
-
-    startTransition(() => router.refresh());
-  };
+  const { execute, pending, error } = useAction(action, {
+    onSuccess: () => {
+      setOpen(false);
+      startTransition(() => router.refresh());
+    }
+  });
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -67,16 +67,30 @@ export default function DeployProjectModal({ action }: Properties) {
           </DialogDescription>
         </DialogHeader>
 
-        <form tabIndex={0} action={formAction} className="space-y-6 focus:outline-hidden">
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="secondary">
-                {t('cancel')}
-              </Button>
-            </DialogClose>
-            <FormSubmitButton icon={HardDriveDownloadIcon}>{t('submit')}</FormSubmitButton>
-          </DialogFooter>
-        </form>
+        <FormRootError error={error} />
+
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="button" variant="secondary">
+              {t('cancel')}
+            </Button>
+          </DialogClose>
+          <Button
+            type="button"
+            disabled={pending}
+            onClick={(event) => {
+              event.stopPropagation();
+              execute();
+            }}
+          >
+            {pending ? (
+              <Loader2Icon className="mr-2 size-4 animate-spin" />
+            ) : (
+              <HardDriveDownloadIcon className="mr-2 size-4" />
+            )}
+            {t('submit')}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

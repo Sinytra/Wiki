@@ -6,6 +6,7 @@ import { handleApiCall } from '@/lib/apiCall';
 import { adminApi } from '@repo/service/server';
 import { handleDataMigration } from '@/lib/forms/adminActions';
 import DataMigrationWidget from '@/components/dashboard/admin/migrations/DataMigrationWidget';
+import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 
 type Properties = {
   params: Promise<{
@@ -25,13 +26,15 @@ export default async function AdminMigrationsPage(props: Properties) {
     <div className="space-y-3 pt-1">
       <DevProjectPageTitle title={t('title')} desc={t('desc')} />
 
-      {...migrations.map((migration) => (
-        <DataMigrationWidget
-          key={migration.id}
-          migration={migration}
-          action={handleDataMigration.bind(null, migration.id)}
-        />
-      ))}
+      <ClientLocaleProvider keys={['FormActions', 'ProjectError']}>
+        {...migrations.map((migration) => (
+          <DataMigrationWidget
+            key={migration.id}
+            migration={migration}
+            action={handleDataMigration.bind(null, migration.id)}
+          />
+        ))}
+      </ClientLocaleProvider>
       {migrations.length < 1 && <p className="text-secondary">{t('empty')}</p>}
     </div>
   );

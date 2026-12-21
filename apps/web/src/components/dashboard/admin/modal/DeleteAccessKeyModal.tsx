@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@repo/ui/components/button';
-import { TrashIcon } from 'lucide-react';
+import { Loader2Icon, TrashIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import * as React from 'react';
 import { startTransition, useState } from 'react';
@@ -17,12 +17,13 @@ import {
 } from '@repo/ui/components/dialog';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/lib/locales/routing';
-import FormDeleteButton from '@repo/ui/components/forms/FormDeleteButton';
 import { AccessKeyInfo } from '@sinytra/wiki-api-types';
+import { FormRootError, useAction } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
 
 interface Properties {
   accessKey: AccessKeyInfo;
-  action: () => Promise<any>;
+  action: () => Promise<FormActionResult>;
 }
 
 export default function DeleteAccessKeyModal({ action, accessKey }: Properties) {
@@ -30,13 +31,13 @@ export default function DeleteAccessKeyModal({ action, accessKey }: Properties) 
   const router = useRouter();
   const t = useTranslations('DeleteAccessKeyModal');
 
-  const formAction = async () => {
-    await action();
-
-    toast.success(t('success'));
-
-    startTransition(() => router.refresh());
-  };
+  const { execute, pending, error } = useAction(action, {
+    onSuccess: () => {
+      setOpen(false);
+      toast.success(t('success'));
+      startTransition(() => router.refresh());
+    }
+  });
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -57,16 +58,34 @@ export default function DeleteAccessKeyModal({ action, accessKey }: Properties) 
           })}
         </span>
 
-        <form tabIndex={0} action={formAction} className="space-y-6 focus:outline-hidden">
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="secondary" onClick={(event) => event.stopPropagation()}>
-                {t('cancel')}
-              </Button>
-            </DialogClose>
-            <FormDeleteButton>{t('submit')}</FormDeleteButton>
-          </DialogFooter>
-        </form>
+        <FormRootError error={error} />
+
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={(event) => {
+                event.stopPropagation();
+                setOpen(false);
+              }}
+            >
+              {t('cancel')}
+            </Button>
+          </DialogClose>
+          <Button
+            type="button"
+            variant="destructiveSecondary"
+            disabled={pending}
+            onClick={(event) => {
+              event.stopPropagation();
+              execute();
+            }}
+          >
+            {pending && <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />}
+            {t('submit')}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

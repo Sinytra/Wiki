@@ -77,7 +77,7 @@ function UserSettings({ user }: { user: UserProfile }) {
   const t = useTranslations('UserSettings');
 
   return (
-    <ClientLocaleProvider keys={['UserSettings']}>
+    <ClientLocaleProvider keys={['UserSettings', 'FormActions', 'ProjectError']}>
       <div className="flex h-full flex-col gap-4">
         <UserSettingsCategory title={t('connections.title')}>
           <UserSettingsRow title={t('connections.modrinth.title')} desc={t('connections.modrinth.desc')}>

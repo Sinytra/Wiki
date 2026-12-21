@@ -18,12 +18,13 @@ import {
 import { useTranslations } from 'next-intl';
 import DevSidebarMenuItem from '@/components/dashboard/dev/navigation/DevSidebarMenuItem';
 import { UserProfile } from '@sinytra/wiki-api-types';
+import type { FormActionResult } from '@repo/forms';
 import usePreventBuggyScrollLock from '@repo/shared/client/usePreventBuggyScrollLock';
 import { WIKI_DOCS_URL } from '@repo/shared/constants';
 
 interface Props extends React.ComponentProps<typeof Sidebar> {
   profile: UserProfile;
-  logoutAction: () => Promise<void>;
+  logoutAction: () => Promise<FormActionResult>;
 }
 
 export function DeveloperSidebar({ profile, logoutAction, ...props }: Props) {

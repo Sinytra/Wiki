@@ -1,42 +1,34 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
 import { PlayIcon } from 'lucide-react';
-import * as React from 'react';
 import { toast } from 'sonner';
-import { ApiCallResult } from '@repo/shared/commonNetwork';
 import { DataMigration } from '@sinytra/wiki-api-types';
+import { ActionButton } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
 
 export default function DataMigrationWidget({
   migration,
   action
 }: {
   migration: DataMigration;
-  action: () => Promise<ApiCallResult>;
+  action: () => Promise<FormActionResult>;
 }) {
-  const formAction = async () => {
-    const result = await action();
-    if (result.success) {
-      toast.success('Data migration started');
-    } else {
-      toast.error('Data migration failed');
-    }
-  };
-
   return (
-    <form
-      action={formAction}
-      className="flex flex-row items-center justify-between rounded-sm border border-tertiary bg-primary-alt p-3"
-    >
+    <div className="flex flex-row items-center justify-between rounded-sm border border-tertiary bg-primary-alt p-3">
       <div className="flex flex-col gap-1">
         <span className="text-base font-medium">{migration.title}</span>
         <span className="text-sm text-secondary">{migration.desc}</span>
       </div>
 
-      <Button size="sm">
-        <PlayIcon className="mr-2 size-4" />
+      <ActionButton
+        action={action}
+        icon={PlayIcon}
+        size="sm"
+        onSuccess={() => toast.success('Data migration started')}
+        onError={() => toast.error('Data migration failed')}
+      >
         Run
-      </Button>
-    </form>
+      </ActionButton>
+    </div>
   );
 }

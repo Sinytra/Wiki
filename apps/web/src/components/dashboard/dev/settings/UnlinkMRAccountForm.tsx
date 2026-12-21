@@ -2,45 +2,33 @@
 
 import { toast } from 'sonner';
 import { useRouter } from '@bprogress/next';
-import { Link2Icon, LoaderCircleIcon } from 'lucide-react';
-import { Button } from '@repo/ui/components/button';
-import { useFormStatus } from 'react-dom';
+import { Link2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { ActionButton } from '@repo/forms/client';
+import type { FormActionResult } from '@repo/forms';
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  const t = useTranslations('UserSettings.connections.modrinth');
-
-  return (
-    <Button
-      data-pending={pending ? 'true' : 'false'}
-      variant="destructive"
-      size="sm"
-      className={`border border-destructive/70 bg-primary font-semibold hover:bg-secondary/80 data-[pending=true]:text-destructive/90`}
-    >
-      {pending ? <LoaderCircleIcon className="mr-2 h-4 w-4 animate-spin" /> : <Link2Icon className="mr-2 h-4 w-4" />}
-      {t('disconnect')}
-    </Button>
-  );
-}
-
-export default function UnlinkMRAccountForm({ callback }: { callback: () => Promise<any> }) {
+export default function UnlinkMRAccountForm({ callback }: { callback: () => Promise<FormActionResult> }) {
   const router = useRouter();
   const t = useTranslations('UserSettings');
-
-  const action = async () => {
-    const response = await callback();
-    if (response.success) {
-      toast.success(t('toast.unlink.success'));
-    } else {
-      toast.error(t('toast.unlink.error'));
-    }
-    router.refresh();
-  };
+  const u = useTranslations('UserSettings.connections.modrinth');
 
   return (
-    <form action={action}>
-      <SubmitButton />
-    </form>
+    <ActionButton
+      action={callback}
+      variant="destructive"
+      size="sm"
+      icon={Link2Icon}
+      className="border border-destructive/70 bg-primary font-semibold hover:bg-secondary/80 data-[pending=true]:text-destructive/90"
+      onSuccess={() => {
+        toast.success(t('toast.unlink.success'));
+        router.refresh();
+      }}
+      onError={() => {
+        toast.error(t('toast.unlink.error'));
+        router.refresh();
+      }}
+    >
+      {u('disconnect')}
+    </ActionButton>
   );
 }

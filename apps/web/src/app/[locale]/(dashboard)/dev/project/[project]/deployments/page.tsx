@@ -48,7 +48,7 @@ export default async function DevProjectDeploymentsPage(props: Properties) {
       <DeployProjectContextProvider>
         <div className="flex flex-col gap-4">
           <div className="flex flex-row items-center justify-end">
-            <ClientLocaleProvider keys={['DeployProjectModal']}>
+            <ClientLocaleProvider keys={['DeployProjectModal', 'FormActions', 'ProjectError']}>
               <div>
                 <DeployProjectModal action={handleDeployProject.bind(null, project.id)} />
               </div>

@@ -5,6 +5,7 @@ import ClientLocaleProvider from '@repo/ui/util/ClientLocaleProvider';
 import { handleApiCall } from '@/lib/apiCall';
 import { setContextLocale } from '@/lib/locales/routing';
 import { devProjectApi } from '@repo/service/server';
+import type { FormActionResult } from '@repo/forms';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,12 +20,15 @@ export default async function DevLayout(props: { params: Promise<{ locale: strin
   return (
     <div className="mx-auto w-full sm:max-w-[92rem]">
       <SidebarProvider className="min-h-0">
-        <ClientLocaleProvider keys={['DeveloperSidebar', 'DevSidebarContextSwitcher', 'DevSidebarUser']}>
+        <ClientLocaleProvider
+          keys={['DeveloperSidebar', 'DevSidebarContextSwitcher', 'DevSidebarUser', 'FormActions', 'ProjectError']}
+        >
           <DeveloperSidebar
             profile={response.profile}
-            logoutAction={async () => {
+            logoutAction={async (): Promise<FormActionResult> => {
               'use server';
               authSession.logout();
+              return { success: true, data: null };
             }}
           />
         </ClientLocaleProvider>
