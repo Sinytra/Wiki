@@ -74,7 +74,7 @@ export default function Callout({
 
   return (
     <Alert
-      className={cn('not-prose my-4 flow-root w-auto border-none py-1.5 text-primary', backgrounds[resolvedType])}
+      className={cn('not-prose my-4 flow-root w-auto py-1.5 text-primary', backgrounds[resolvedType])}
       variant={resolvedType}
     >
       <ActiveIcon className="size-4" />

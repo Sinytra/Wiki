@@ -6,6 +6,7 @@ import {
   FileTreeEntry,
   FullRecipeData,
   FullTagData,
+  Homepage,
   ItemContentPage,
   JsonValue,
   PaginatedData,
@@ -75,6 +76,7 @@ export interface ProjectContentContext extends ProjectContext {
 export interface ServiceProvider {
   getProject: (ctx: ProjectContext) => Promise<ProjectData | null>;
   getBackendLayout: (ctx: ProjectContext) => Promise<TreeResponse | null>;
+  getHomepage: (ctx: ProjectContext) => Promise<Homepage | null>;
   getAsset: (location: ResourceLocation, ctx: ProjectContext) => Promise<AssetLocation | null>;
   getItemAsset: (location: ResourceLocation, ctx: ProjectContext) => Promise<AssetLocation | null>;
   getDocsPage: (path: string[], optional: boolean, ctx: ProjectContext) => Promise<ProjectPage | undefined | null>;

@@ -1,7 +1,14 @@
 import { ContentFileTree, ItemProperties, PageLinks, ProjectContext } from '@repo/shared/types/service';
-import { Frontmatter, Infobox } from '@sinytra/wiki-api-types';
+import { Frontmatter, Homepage, Infobox } from '@sinytra/wiki-api-types';
 import localDocs, { LocalDocumentationSource } from './localDocsPages';
-import { buildContentTree, buildInfobox, itemNames, itemPropertiesPath, resolveLinks } from '@sinytra/wiki-wasm';
+import {
+  buildContentTree,
+  buildHomepage,
+  buildInfobox,
+  itemNames,
+  itemPropertiesPath,
+  resolveLinks
+} from '@sinytra/wiki-wasm';
 import localFiles from './localFiles';
 import { DEFAULT_LOCALE } from '@repo/shared/constants';
 import locales from '@repo/shared/locales';
@@ -78,6 +85,21 @@ async function resolveContentLinks(links: string[], ctx: ProjectContext): Promis
   return resolveLinks(src.path, src.schema, src.modid, locale, lang, links);
 }
 
+async function getHomepage(ctx: ProjectContext): Promise<Homepage | null> {
+  const src = await localDocs.getProjectSource(ctx.id);
+  if (!src) {
+    return null;
+  }
+
+  const { locale, lang } = await projectView(src, ctx);
+  const { homepage, issues } = buildHomepage(src.path, src.schema, src.modid, locale, lang);
+  if (issues.length > 0) {
+    const message = issues.map((issue) => `- ${issue.path}: ${issue.message}`).join('\n');
+    localDocs.warnOnce(`Found issues reading homepage of ${src.id}:\n${message}`);
+  }
+  return homepage;
+}
+
 function findTreeEntry<T extends { type: string; children: T[] }>(pred: (e: T) => boolean, e: T): T | null {
   if (e.type === 'dir') {
     for (const child of e.children) {
@@ -98,5 +120,6 @@ export default {
   constructInfobox,
   findTreeEntry,
   resolveContentLinks,
-  getProjectContents
+  getProjectContents,
+  getHomepage
 };

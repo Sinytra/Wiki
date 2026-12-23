@@ -8,6 +8,7 @@ import type { VFile } from 'vfile';
 
 interface Options {
   stripTitle?: boolean;
+  idPrefix?: string;
 }
 
 export function rehypeMarkdownHeadings(options?: Options): (tree: Root, file: VFile) => undefined {
@@ -47,7 +48,7 @@ export function rehypeMarkdownHeadings(options?: Options): (tree: Root, file: VF
         if (explicitId) {
           slugs.slug(explicitId);
         }
-        const id = explicitId ?? slugs.slug(toString(node));
+        const id = (options?.idPrefix ?? '') + (explicitId ?? slugs.slug(toString(node)));
         node.properties.id = id;
         const heading: FileHeading = {
           depth,

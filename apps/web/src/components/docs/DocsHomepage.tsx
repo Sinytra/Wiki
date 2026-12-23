@@ -1,11 +1,12 @@
-import { renderDocsIndexPage } from '@/lib/docs/render';
+import { renderDocsIndexPage, renderSectionMarkdown } from '@/lib/docs/render';
 import issuesApi from '@repo/shared/api/issuesApi';
-import markdown, { DocsEntryMetadata } from '@repo/markdown';
+import markdown, { DocsEntryMetadata, MarkdownError } from '@repo/markdown';
 import { RenderedMarkdownContent } from '@/components/docs/body/MarkdownContent';
 import { ProjectContext } from '@repo/shared/types/service';
-import { ProjectData } from '@sinytra/wiki-api-types';
+import { Homepage, HomepageSection, ProjectData } from '@sinytra/wiki-api-types';
 import { PlatformProject } from '@repo/shared/platforms';
 import { ReactNode } from 'react';
+import HomepageSectionBody from '@/components/docs/project/HomepageSectionBody';
 import DocsEntryPage from '@/components/docs/body/DocsEntryPage';
 
 interface RenderedHomepage {
@@ -43,6 +44,62 @@ export async function renderHomepage(
     console.error('Error rendering homepage', e);
     return undefined;
   }
+}
+
+export async function renderPlatformDescription(platformProject: PlatformProject): Promise<ReactNode> {
+  if (platformProject.is_placeholder || !platformProject.description) {
+    return null;
+  }
+  try {
+    const summary = await markdown.renderMarkdownSummary(platformProject.description);
+    return summary ? (
+      <div className="line-clamp-7 [&_article>div>:last-child]:mb-0">
+        <RenderedMarkdownContent htmlContent={summary} />
+      </div>
+    ) : null;
+  } catch (e) {
+    console.error('Error rendering project description', e);
+    return undefined;
+  }
+}
+
+async function renderSectionBody(
+  { id, body }: HomepageSection,
+  project: ProjectData,
+  homepage: Homepage,
+  ctx: ProjectContext
+): Promise<ReactNode> {
+  if (!body) {
+    return null;
+  }
+  try {
+    const { content } = await renderSectionMarkdown(body, ctx, homepage.resolved_links, id);
+    return <HomepageSectionBody>{content}</HomepageSectionBody>;
+  } catch (e) {
+    console.error(`Error rendering homepage section '${id}'`, e);
+
+    const path = `homepage.toml (sections.${id})`;
+    await issuesApi.reportPageRenderFailure(project, path, e, ctx.version ?? null, ctx.locale ?? null);
+    if (!project.local) {
+      return undefined;
+    }
+    return (
+      <pre className="overflow-x-auto rounded-sm border border-destructive p-3 text-sm">
+        {path}: {e instanceof MarkdownError ? e.details : String(e)}
+      </pre>
+    );
+  }
+}
+
+export async function renderSectionBodies(
+  project: ProjectData,
+  homepage: Homepage,
+  ctx: ProjectContext
+): Promise<Record<string, ReactNode>> {
+  const bodies = await Promise.all(
+    homepage.sections.map(async (section) => [section.id, await renderSectionBody(section, project, homepage, ctx)])
+  );
+  return Object.fromEntries(bodies);
 }
 
 export async function RenderedDocsHomepage({

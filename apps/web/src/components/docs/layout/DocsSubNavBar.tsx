@@ -14,6 +14,8 @@ import { ProjectData } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { projectPath } from '@/lib/discovery/navigation';
 
+export type SubNavPlatformProject = Pick<PlatformProject, 'icon_url' | 'summary'>;
+
 function SubPage({
   title,
   icon: Icon,
@@ -54,7 +56,7 @@ function DocsSubNavProjectTitle({
   mobile
 }: {
   project: ProjectData;
-  platformProject: PlatformProject;
+  platformProject: SubNavPlatformProject;
   mobile?: boolean;
 }) {
   return (
@@ -107,7 +109,7 @@ export default function DocsSubNavBar({
   version
 }: {
   project: ProjectData;
-  platformProject: PlatformProject;
+  platformProject: SubNavPlatformProject;
   locale: string;
   version: string;
 }) {

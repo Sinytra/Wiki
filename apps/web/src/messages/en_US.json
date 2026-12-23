@@ -407,29 +407,48 @@
   },
   "ProjectHomepage": {
     "overview": {
-      "intro": "<project></project> is a {type} created by <authors></authors>.",
-      "availability": "Available for <versions></versions>. Latest version built for <latest></latest>. First released for <first></first>.",
-      "tags": "Tagged:"
+      "intro": "<project></project> is a {type} created by <authors></authors>."
+    },
+    "attributes": {
+      "game_versions": "Game versions",
+      "show_more": "Show more",
+      "show_less": "Show less",
+      "loaders": "Loaders",
+      "environment": "Environment",
+      "side": {
+        "client": "Client",
+        "server": "Server",
+        "client_and_server": "Client and server"
+      },
+      "tags": "Tags"
     },
     "description": {
       "title": "Description",
       "placeholder": "Description not available"
     },
+    "gallery": {
+      "title": "Gallery",
+      "image": "Gallery image"
+    },
     "navigation": {
       "title": "Navigation",
-      "docs": {
-        "title": "Browse documentation",
-        "desc": "{pages} pages available."
+      "featured": {
+        "title": "Featured pages",
+        "docs": "Guide",
+        "content": "Content"
       },
-      "content": {
-        "title": "Browse content",
-        "desc": "{items} in-game items."
+      "browse": {
+        "title": "Browse all",
+        "docs": "Documentation",
+        "content": "Content",
+        "pages": "{pages, plural, one {# page} other {# pages}}"
       }
     },
     "links": {
       "title": "Links",
       "website": "Website",
-      "source_code": "Source code"
+      "source_code": "Source code",
+      "issues": "Report a bug"
     },
     "license": {
       "title": "Licenses",

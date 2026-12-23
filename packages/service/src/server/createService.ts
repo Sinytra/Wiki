@@ -62,6 +62,10 @@ export function createService(providers: ServiceProviderFactory[]) {
     createProxy<'getBackendLayout'>((p, ctx) => p.getBackendLayout(ctx)),
     contextKey
   );
+  const getHomepage = requestCache(
+    createProxy<'getHomepage'>((p, ctx) => p.getHomepage(ctx)),
+    contextKey
+  );
   const getPlatformProjectOrNull = requestCache(
     (project: IdentifiableProject) => platforms.getPlatformProjectOrNull(project),
     platformProjectKey
@@ -120,6 +124,7 @@ export function createService(providers: ServiceProviderFactory[]) {
     project: {
       get: getProject,
       layout: getBackendLayout,
+      homepage: getHomepage,
       platform: getPlatformProjectOrNull
     },
     assets: {

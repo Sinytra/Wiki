@@ -7,6 +7,7 @@ import network from '@repo/shared/network';
 import { ApiRouteParameters, RequestOptions } from '@repo/shared/commonNetwork';
 import {
   BrowseResponse,
+  Homepage,
   ProjectData,
   ProjectPage,
   RecipeTypeResponse,
@@ -43,6 +44,10 @@ async function getProject({ id, version }: ProjectContext): Promise<ProjectData 
 
 async function getBackendLayout({ id, version, locale }: ProjectContext): Promise<TreeResponse | null> {
   return resolveNullableApiCall(() => sendApiRequest(id, `docs/${id}/tree`, { version, locale }));
+}
+
+async function getHomepage({ id, version, locale }: ProjectContext): Promise<Homepage | null> {
+  return resolveNullableApiCall(() => sendApiRequest(id, `docs/${id}/homepage`, { version, locale }));
 }
 
 async function getAsset(location: ResourceLocation, ctx: ProjectContext): Promise<AssetLocation | null> {
@@ -151,6 +156,7 @@ async function getRecipeType(
 
 const serviceProvider: ServiceProvider = {
   getBackendLayout,
+  getHomepage,
   getAsset,
   getItemAsset,
   getDocsPage,

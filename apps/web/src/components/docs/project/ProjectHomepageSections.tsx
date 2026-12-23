@@ -1,58 +1,26 @@
-import { ComponentType } from 'react';
+import React, { ComponentType, CSSProperties, ReactNode } from 'react';
 import { CopyrightIcon, HelpCircleIcon } from 'lucide-react';
-import { PlatformProject } from '@repo/shared/platforms';
-import { ProjectCategories } from '@/lib/project/projectTypes';
 import { ResolvedLicense } from '@/lib/project/projectInfo';
 import { cn } from '@repo/ui/lib/utils';
 import PageLink from '@/components/docs/PageLink';
-import TooltipText from '@/components/docs/shared/util/TooltipText';
 import { useTranslations } from 'next-intl';
 
 type IconComponent = ComponentType<{ className?: string }>;
 
 export function Section({
   title,
-  icon: Icon,
   children,
   className
 }: {
   title: string;
-  icon: IconComponent;
   children?: React.ReactNode;
   className?: string;
 }) {
   return (
     <div className="mb-2 flex flex-col gap-4">
-      <h2 className="flex flex-row items-center gap-2 border-b border-secondary pb-2 text-xl">
-        <Icon className="h-5 w-5" />
-        {title}
-      </h2>
+      <h2 className="border-b border-secondary pb-2 text-xl">{title}</h2>
       <div className={className}>{children}</div>
     </div>
-  );
-}
-
-export function SubpageLink({
-  title,
-  icon: Icon,
-  desc,
-  href
-}: {
-  title: string;
-  icon: IconComponent;
-  desc: string;
-  href: string;
-}) {
-  return (
-    <a href={href}>
-      <div className="flex w-fit min-w-[17rem] flex-col gap-2 rounded-sm border border-tertiary bg-primary-alt/50 p-3 hover:bg-secondary/20">
-        <div className="flex flex-row items-center gap-3 text-lg">
-          <Icon className="h-5 w-5" />
-          {title}
-        </div>
-        <span className="text-sm text-secondary">{desc}</span>
-      </div>
-    </a>
   );
 }
 
@@ -60,16 +28,19 @@ export function ExternalLink({
   text,
   icon: Icon,
   href,
+  color,
   className
 }: {
   text: string;
   icon: IconComponent;
   href: string;
+  color?: string | null;
   className?: string;
 }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer">
+    <a href={href} target="_blank" rel="nofollow ugc noopener noreferrer">
       <div
+        style={color ? ({ '--link-color': color } as CSSProperties) : undefined}
         className={cn(
           `flex max-w-48 min-w-36 cursor-pointer flex-row items-center justify-center gap-2 rounded-sm border bg-gradient-to-b p-2 hover:to-60% sm:p-3`,
           className
@@ -82,39 +53,6 @@ export function ExternalLink({
   );
 }
 
-export function AvailableVersions({ versions }: { versions: string[] }) {
-  return (
-    <TooltipText
-      hint={
-        <ul>
-          {...versions
-            .reverse()
-            .slice(1)
-            .map((s, i) => <li key={i}>{s}</li>)}
-        </ul>
-      }
-    >
-      {versions.length} game versions
-    </TooltipText>
-  );
-}
-
-export function ProjectTags({ project }: { project: PlatformProject }) {
-  const categories = useTranslations('ProjectCategories');
-
-  return (
-    <div className="space-x-2">
-      {project.categories
-        .filter((t) => ProjectCategories[t] !== undefined)
-        .map((tag) => (
-          <span key={tag} className="rounded-md bg-secondary px-2 py-1 text-xs text-secondary-alt">
-            {categories(tag as never)}
-          </span>
-        ))}
-    </div>
-  );
-}
-
 export function LicenseBadge({
   name,
   icon: Icon,
@@ -122,7 +60,7 @@ export function LicenseBadge({
 }: {
   name: string;
   icon: IconComponent;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div className="flex max-w-84 min-w-72 flex-col gap-2 rounded-sm border border-secondary/50 bg-primary-alt p-4">

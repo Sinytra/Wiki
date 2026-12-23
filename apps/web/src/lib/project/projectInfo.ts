@@ -7,7 +7,6 @@ const ARRNoLicense: string = 'LicenseRef-All-Rights-Reserved';
 
 interface ProjectDisplayInformation {
   authors: PlatformProjectAuthor[];
-  latest_version: string;
   licenses: ResolvedLicenses;
 }
 
@@ -20,10 +19,6 @@ export interface ResolvedLicense {
 
 interface ResolvedLicenses {
   project: ResolvedLicense | null;
-}
-
-function getLatestVersion(project: PlatformProject): string | undefined {
-  return project.game_versions.length === 0 ? undefined : project.game_versions[project.game_versions.length - 1];
 }
 
 function resolveLicense(license: ProjectLicense | undefined, fallbackName: string): ResolvedLicense | null {
@@ -115,7 +110,6 @@ async function getPlatformProjectInformation(
 
   return {
     authors,
-    latest_version: getLatestVersion(platformProject) || t('latest.unknown'),
     licenses: getProjectLicenseInfo(project, platformProject, t)
   };
 }

@@ -89,6 +89,43 @@ export const ProjectCategories: { [key: string]: ComponentType<{ className?: str
   'mc-creator': BiohazardIcon
 };
 
+export interface ProjectLoader {
+  name: string;
+  // File in public/static/loaders
+  logo?: string;
+  // Drawn in the color of the loader
+  monochrome?: boolean;
+}
+
+export const ProjectLoaders: Record<string, ProjectLoader> = {
+  fabric: { name: 'Fabric', logo: 'fabric.png' },
+  forge: { name: 'Forge', logo: 'forge.svg', monochrome: true },
+  neoforge: { name: 'NeoForge', logo: 'neoforge.png' },
+  quilt: { name: 'Quilt', logo: 'quilt.png' },
+  'legacy-fabric': { name: 'Legacy Fabric', logo: 'legacy-fabric.png' },
+  babric: { name: 'Babric', logo: 'fabric.png' },
+  'bta-babric': { name: 'BTA (Babric)', logo: 'fabric.png' },
+  ornithe: { name: 'Ornithe' },
+  liteloader: { name: 'LiteLoader', logo: 'liteloader.png' },
+  rift: { name: 'Rift' },
+  nilloader: { name: 'NilLoader' },
+  modloader: { name: "Risugami's ModLoader" },
+  cauldron: { name: 'Cauldron' },
+  bukkit: { name: 'Bukkit', logo: 'bukkit.png' },
+  spigot: { name: 'Spigot', logo: 'spigot.png', monochrome: true },
+  paper: { name: 'Paper', logo: 'paper.svg', monochrome: true },
+  purpur: { name: 'Purpur', logo: 'purpur.svg' },
+  folia: { name: 'Folia', logo: 'folia.svg', monochrome: true },
+  sponge: { name: 'Sponge', logo: 'sponge.svg' },
+  bungeecord: { name: 'BungeeCord' },
+  velocity: { name: 'Velocity', logo: 'velocity.svg', monochrome: true },
+  waterfall: { name: 'Waterfall', logo: 'waterfall.svg', monochrome: true },
+  geyser: { name: 'Geyser', logo: 'geyser.png' },
+  iris: { name: 'Iris', logo: 'iris.png' },
+  optifine: { name: 'OptiFine', logo: 'optifine.png' },
+  canvas: { name: 'Canvas' }
+};
+
 export const ProjectTypeIcons: { [key in ProjectType]: ComponentType<{ className?: string }> } = {
   mod: BoxIcon,
   modpack: PackageOpenIcon,

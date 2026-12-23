@@ -1,42 +1,24 @@
 import service from '@/lib/service';
 import { notFound } from 'next/navigation';
-import platforms from '@repo/shared/platforms';
+import { getReleasedGameVersions } from '@repo/shared/platforms';
 import projectInfo from '@/lib/project/projectInfo';
-import {
-  BookMarkedIcon,
-  BookOpenIcon,
-  BookOpenTextIcon,
-  BoxIcon,
-  CodeIcon,
-  LinkIcon,
-  MapIcon,
-  PencilRulerIcon,
-  ScaleIcon,
-  TagIcon
-} from 'lucide-react';
-import ExpandableDescription from '@/components/docs/layout/ExpandableDescription';
-import {
-  AvailableVersions,
-  ExternalLink,
-  LicenseBadge,
-  ProjectLicenseBody,
-  ProjectTags,
-  Section,
-  SubpageLink
-} from '@/components/docs/project/ProjectHomepageSections';
-import CurseForgeColorIcon from '@repo/ui/icons/CurseForgeColorIcon';
-import ModrinthIcon from '@repo/ui/icons/ModrinthIcon';
-import GitHubIcon from '@repo/ui/icons/GitHubIcon';
+import { BookOpenTextIcon, PencilRulerIcon } from 'lucide-react';
+import { LicenseBadge, ProjectLicenseBody, Section } from '@/components/docs/project/ProjectHomepageSections';
+import ProjectAttributes from '@/components/docs/project/ProjectAttributes';
+import ProjectGallery from '@/components/docs/project/ProjectGallery';
 import PageLink from '@/components/docs/PageLink';
-import DiscordIcon from '@repo/ui/icons/DiscordIcon';
 import { DEFAULT_WIKI_LICENSE } from '@repo/shared/constants';
 import DocsSubpageTitle from '@/components/docs/layout/DocsSubpageTitle';
 import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import { renderHomepage } from '@/components/docs/DocsHomepage';
-import { contentHomePath, docsHomepagePath } from '@/lib/discovery/navigation';
-import type { ReactNode } from 'react';
+import { renderPlatformDescription, renderSectionBodies } from '@/components/docs/DocsHomepage';
+import { getProjectGallery } from '@/lib/project/gallery';
+import { DEFAULT_HOMEPAGE } from '@/lib/project/homepage';
+import ProjectNavigation from '@/components/docs/project/ProjectNavigation';
+import ProjectLinks from '@/components/docs/project/ProjectLinks';
+import { HomepageSection } from '@sinytra/wiki-api-types';
+import { Fragment, type ReactNode } from 'react';
 
 export async function generateMetadata(props: { params: Promise<ProjectRouteParams> }): Promise<Metadata> {
   const { slug, version, locale } = await props.params;
@@ -73,28 +55,71 @@ export default async function ProjectHomepage(props: PageProps) {
     return notFound();
   }
 
-  const platformProject = await service.project.platform(project);
+  const [platformProject, customHomepage] = await Promise.all([
+    service.project.platform(project),
+    service.project.homepage(ctx)
+  ]);
   if (!platformProject) {
     return notFound();
   }
+  const homepage = customHomepage ?? DEFAULT_HOMEPAGE;
 
-  const [info, homepage] = await Promise.all([
+  const [info, platformDescription, gallery, releasedVersions, bodies] = await Promise.all([
     projectInfo.getPlatformProjectInformation(project, platformProject),
-    renderHomepage(project, platformProject, ctx)
+    renderPlatformDescription(platformProject),
+    homepage.gallery ? getProjectGallery(platformProject) : [],
+    getReleasedGameVersions(),
+    renderSectionBodies(project, homepage, ctx)
   ]);
 
   const descriptionPlaceholder = <div className="min-h-16 text-secondary">{t('description.placeholder')}</div>;
+
+  const renderSection = ({ id, type }: HomepageSection): ReactNode => {
+    switch (type) {
+      case 'description': {
+        const description = bodies[id] ?? platformDescription;
+        return (
+          <>
+            {description !== null && (
+              <Section title={t('description.title')}>
+                {description === undefined ? descriptionPlaceholder : description}
+              </Section>
+            )}
+            {gallery.length > 0 && (
+              <Section title={t('gallery.title')}>
+                <ProjectGallery images={gallery} />
+              </Section>
+            )}
+          </>
+        );
+      }
+      case 'navigation':
+        return (
+          <Section title={t('navigation.title')}>
+            <ProjectNavigation project={project} homepage={homepage} params={params} />
+          </Section>
+        );
+      case 'links':
+        return (
+          <Section title={t('links.title')} className="flex flex-row flex-wrap gap-2">
+            <ProjectLinks project={project} platformProject={platformProject} links={homepage.links} />
+          </Section>
+        );
+      case 'custom':
+        return bodies[id] && <div className="mb-2">{bodies[id]}</div>;
+    }
+  };
 
   return (
     <div className="mx-auto mt-1 mb-5 flex w-full max-w-5xl flex-col gap-6">
       <DocsSubpageTitle
         title={project.name}
-        description={platformProject.summary}
+        description={homepage.summary ?? platformProject.summary}
         icon_url={platformProject.icon_url}
         local={project.local}
       />
 
-      <div className="flex flex-col gap-4">
+      <div className="mb-2 flex flex-col gap-5">
         <div>
           {t.rich('overview.intro', {
             project: () => <span className="font-medium">{project.name}</span>,
@@ -114,94 +139,14 @@ export default async function ProjectHomepage(props: PageProps) {
           })}
         </div>
 
-        {/*TODO Expand*/}
-        <div>
-          {t.rich('overview.availability', {
-            versions: () => <AvailableVersions versions={platformProject.game_versions} />,
-            latest: () => <span className="font-medium">{info.latest_version}</span>,
-            first: () => <span className="font-medium">{platformProject.game_versions[0]}</span>
-          })}
-        </div>
-
-        <div className="flex flex-row gap-2 text-sm text-secondary">
-          <span>
-            <TagIcon className="mr-2 inline-block h-4 w-4" />
-            {t('overview.tags')}
-          </span>
-          <ProjectTags project={platformProject} />
-        </div>
+        <ProjectAttributes project={platformProject} releasedVersions={releasedVersions} />
       </div>
 
-      {homepage !== null && (
-        <Section title={t('description.title')} icon={BookOpenIcon}>
-          {homepage ? <ExpandableDescription>{homepage.content}</ExpandableDescription> : descriptionPlaceholder}
-        </Section>
-      )}
+      {homepage.sections.map((section) => (
+        <Fragment key={section.id}>{renderSection(section)}</Fragment>
+      ))}
 
-      <Section title={t('navigation.title')} icon={MapIcon} className="flex flex-row flex-wrap gap-4">
-        <SubpageLink
-          title={t('navigation.docs.title')}
-          icon={BookMarkedIcon}
-          desc={t('navigation.docs.desc', { pages: project.info.page_count })}
-          href={docsHomepagePath(params)}
-        />
-        {project.info.content_count > 0 && (
-          <SubpageLink
-            title={t('navigation.content.title')}
-            icon={BoxIcon}
-            desc={t('navigation.content.desc', {
-              items: project.info.content_count
-            })}
-            href={contentHomePath(params)}
-          />
-        )}
-        {/*<SubpageLink title="Developer information" icon={HammerIcon} desc="Maven and in-game IDs" href="../devs"/>*/}
-      </Section>
-
-      <Section title={t('links.title')} icon={LinkIcon} className="flex flex-row flex-wrap gap-2">
-        {project.platforms.curseforge && (
-          <ExternalLink
-            text="CurseForge"
-            icon={CurseForgeColorIcon}
-            href={platforms.getProjectURL('curseforge', project.platforms.curseforge, project.type)}
-            className="border-brand-curseforge/40 from-primary to-brand-curseforge/20"
-          />
-        )}
-        {project.platforms.modrinth && (
-          <ExternalLink
-            text="Modrinth"
-            icon={ModrinthIcon}
-            href={platforms.getProjectURL('modrinth', project.platforms.modrinth, project.type)}
-            className="border-brand-modrinth/40 from-primary to-brand-modrinth/20 [&>svg]:text-brand-modrinth"
-          />
-        )}
-        {platformProject.discord_url && (
-          <ExternalLink
-            text="Discord"
-            icon={DiscordIcon}
-            href={platformProject.discord_url}
-            className="border-brand-discord/70 from-primary to-brand-discord/20 [&>svg]:text-brand-discord"
-          />
-        )}
-        {platformProject.source_url &&
-          (platformProject.source_url.startsWith('https://github.com/') ? (
-            <ExternalLink
-              text="GitHub"
-              icon={GitHubIcon}
-              href={platformProject.source_url}
-              className="border-primary from-primary to-brand-github/20"
-            />
-          ) : (
-            <ExternalLink
-              text={t('links.source_code')}
-              icon={CodeIcon}
-              href={platformProject.source_url}
-              className="border-primary from-primary to-primary-alt"
-            />
-          ))}
-      </Section>
-
-      <Section title={t('license.title')} icon={ScaleIcon} className="flex flex-row flex-wrap gap-4">
+      <Section title={t('license.title')} className="flex flex-row flex-wrap gap-4">
         <LicenseBadge name={t('license.project')} icon={PencilRulerIcon}>
           <ProjectLicenseBody license={info.licenses?.project} />
         </LicenseBadge>
@@ -209,7 +154,7 @@ export default async function ProjectHomepage(props: PageProps) {
           <span className="text-center text-base">
             {t.rich('license.default', {
               link: (chunks: ReactNode) => (
-                <PageLink href="/about/tos#copyright-policy" className="!text-base" target="_blank">
+                <PageLink href="/about/tos#copyright-policy" className="text-base!" target="_blank">
                   {chunks}
                 </PageLink>
               ),

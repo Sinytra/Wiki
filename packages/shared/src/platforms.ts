@@ -8,6 +8,7 @@ import { ProjectData, ProjectType } from '@sinytra/wiki-api-types';
 
 export * from './platforms/universal';
 export * from './platforms/exception';
+export { formatGameVersions, getReleasedGameVersions } from './platforms/gameVersions';
 
 export interface IdentifiableProject {
   id: string;

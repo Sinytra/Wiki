@@ -1,6 +1,6 @@
 'use client';
 
-import { MouseEvent } from 'react';
+import { MouseEvent, SyntheticEvent, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ExternalLinkIcon, ImageIcon, XIcon } from 'lucide-react';
 import {
@@ -14,12 +14,16 @@ import {
 } from '@repo/ui/components/dialog';
 import { cn } from '@repo/ui/lib/utils';
 
+interface ImageSize {
+  width: number;
+  height: number;
+}
+
 export interface ZoomedImage {
   src: string;
   fileName: string | null;
   alt: string | null;
-  width: number;
-  height: number;
+  size: ImageSize | null;
   sharp: boolean;
 }
 
@@ -35,6 +39,13 @@ export default function ImageZoomDialog({
   const PANEL_ATTRIBUTE = 'data-zoom-panel';
   const t = useTranslations('ImageZoom');
   const fileName = image.fileName ?? t('unnamed');
+  const [loaded, setLoaded] = useState<{ src: string; size: ImageSize } | null>(null);
+  const size = image.size ?? (loaded?.src === image.src ? loaded.size : null);
+
+  const onImageLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth, naturalHeight } = event.currentTarget;
+    setLoaded({ src: image.src, size: { width: naturalWidth, height: naturalHeight } });
+  };
 
   const onContentClick = (event: MouseEvent<HTMLDivElement>) => {
     if (!(event.target as Element).closest(`[${PANEL_ATTRIBUTE}]`)) {
@@ -75,6 +86,7 @@ export default function ImageZoomDialog({
                 {...{ [PANEL_ATTRIBUTE]: '' }}
                 src={image.src}
                 alt={image.alt ?? ''}
+                onLoad={onImageLoad}
                 className={cn('block h-auto w-auto max-w-full', image.sharp && 'sharpRendering')}
               />
             </div>
@@ -87,7 +99,7 @@ export default function ImageZoomDialog({
               )}
             >
               <div className="flex items-center gap-2.5">
-                <ImageIcon className="size-4 shrink-0 text-secondary" />
+                <ImageIcon className="size-4 shrink-0 icon-secondary" />
                 <DialogTitle className="min-w-0 flex-1 truncate text-sm font-medium" title={fileName}>
                   {fileName}
                 </DialogTitle>
@@ -110,7 +122,7 @@ export default function ImageZoomDialog({
               )}
 
               <div className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-secondary">
-                <span>{t('dimensions', { width: image.width, height: image.height })}</span>
+                <span>{size ? t('dimensions', { ...size }) : '\u00a0'}</span>
               </div>
             </figcaption>
           </figure>

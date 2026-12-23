@@ -100,12 +100,23 @@ export async function renderInlineMarkdown(
   return await renderMarkdownInternal(text, links, true, ctx);
 }
 
+export async function renderSectionMarkdown(
+  text: string,
+  ctx: ProjectContext,
+  links: PageLinks,
+  sectionId: string
+): Promise<DocumentationMarkdown> {
+  const patcher: ComponentPatcher = (c) => ({ ...c, h1: LinkAwareHeading });
+  return await renderMarkdownInternal(text, links, false, ctx, patcher, sectionId);
+}
+
 async function renderMarkdownInternal(
   text: string,
   links: PageLinks,
   inline: boolean,
   ctx: ProjectContext | ProjectContentContext,
-  patcher?: ComponentPatcher
+  patcher?: ComponentPatcher,
+  sectionId?: string
 ): Promise<DocumentationMarkdown> {
   const components = {
     Asset: BindableAsset.bind(null, ctx),
@@ -127,5 +138,5 @@ async function renderMarkdownInternal(
     DocsLink: DocsLink.bind(null, ctx)
   };
 
-  return await markdown.renderDocumentationMarkdown(text, components, inline, patcher);
+  return await markdown.renderDocumentationMarkdown(text, components, inline, patcher, { sectionId });
 }

@@ -55,7 +55,9 @@ function getZoomableImage(target: EventTarget): HTMLImageElement | null {
 }
 
 function readImage(img: HTMLImageElement): ZoomedImage {
-  const src = img.currentSrc || img.src;
+  const shownSrc = img.currentSrc || img.src;
+  const src = img.dataset.zoomSrc || shownSrc;
+  const isThumbnail = src !== shownSrc;
   const fileName = img.dataset.fileName || getFileName(src);
   const alt = img.alt && img.alt !== fileName ? img.alt : null;
 
@@ -63,8 +65,7 @@ function readImage(img: HTMLImageElement): ZoomedImage {
     src,
     fileName,
     alt,
-    width: img.naturalWidth,
-    height: img.naturalHeight,
+    size: isThumbnail ? null : { width: img.naturalWidth, height: img.naturalHeight },
     sharp: img.closest('.sharpRendering') != null
   };
 }

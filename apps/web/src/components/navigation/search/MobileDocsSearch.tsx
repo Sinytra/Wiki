@@ -36,7 +36,7 @@ function SearchScreen({ locale }: { locale: string }) {
         <div className="innerFadeContainer flex flex-col gap-4 p-4">
           <div className="relative">
             <button onClick={() => setOpen('none')}>
-              <ArrowLeftIcon className="absolute top-1/2 left-2 h-5 w-5 -translate-y-1/2 text-secondary" />
+              <ArrowLeftIcon className="absolute top-1/2 left-2 h-5 w-5 -translate-y-1/2 icon-secondary" />
             </button>
 
             {project && (

@@ -29,6 +29,7 @@ import remarkHeadingAttributes from './plugins/headingAttributes';
 import remarkElementAttributes from './plugins/elementAttributes';
 import remarkFigures from './plugins/figures';
 import remarkAlert from './plugins/alert';
+import { rehypeSummary } from './plugins/summary';
 import { cleanFrontmatter } from './util';
 import { katexOptions } from './plugins/math';
 import { describeMarkdown, remarkDescribeMarkdown } from './describe';
@@ -43,6 +44,10 @@ export interface DocumentationMarkdown {
 export interface StringDocumentationMarkdown {
   content: string;
   metadata: DocsEntryMetadata;
+}
+
+export interface DocumentationMarkdownOptions {
+  sectionId?: string;
 }
 
 export type ComponentPatcher = (components: Record<string, unknown>) => Record<string, unknown>;
@@ -66,11 +71,26 @@ async function renderCommonMarkdown(content: string): Promise<StringDocumentatio
   };
 }
 
+async function renderMarkdownSummary(content: string): Promise<string> {
+  const file = await unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    .use(rehypeSanitize, markdownRehypeSchema)
+    .use(rehypeSummary)
+    .use(rehypeStringify)
+    .process(content);
+
+  return String(file);
+}
+
 async function renderDocumentationMarkdown(
   source: string,
   includeComponents: Record<string, unknown>,
   inline: boolean,
-  patcher?: ComponentPatcher
+  patcher?: ComponentPatcher,
+  { sectionId }: DocumentationMarkdownOptions = {}
 ): Promise<DocumentationMarkdown> {
   const icons = await lucide.collectIcons(source);
   let components: Record<string, unknown> = {
@@ -99,7 +119,10 @@ async function renderDocumentationMarkdown(
       [rehypeKatex, katexOptions]
     ];
     if (!inline) {
-      rehypePlugins.unshift([rehypeMarkdownHeadings, { stripTitle: true }]);
+      rehypePlugins.unshift([
+        rehypeMarkdownHeadings,
+        { stripTitle: !sectionId, idPrefix: sectionId && `${sectionId}-` }
+      ]);
     }
 
     const compiledMdx = await compile(vfile, {
@@ -182,6 +205,7 @@ async function readProcessedFrontmatter(source: string): Promise<DocsEntryMetada
 
 export default {
   renderCommonMarkdown,
+  renderMarkdownSummary,
   renderDocumentationMarkdown,
   readFrontmatter,
   readProcessedFrontmatter,

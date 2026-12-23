@@ -19,6 +19,10 @@ export interface PlatformProject {
   license?: PlatformProjectLicense;
   source_url?: string;
   discord_url?: string;
+  issues_url?: string;
+  loaders?: string[];
+  side?: ProjectSide;
+  gallery?: PlatformProjectImage[];
 
   platform: ProjectPlatform;
   project_url: string;
@@ -26,6 +30,15 @@ export interface PlatformProject {
   type: ProjectType;
   // For local preview CF projects
   is_placeholder?: boolean;
+}
+
+export type ProjectSide = 'client' | 'server' | 'client_and_server';
+
+export interface PlatformProjectImage {
+  url: string;
+  thumbnail_url: string;
+  title?: string;
+  description?: string;
 }
 
 export interface PlatformProjectLicense {

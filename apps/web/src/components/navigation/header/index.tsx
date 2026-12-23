@@ -81,7 +81,7 @@ function MobileHeaderLink({
         'flex flex-row items-center gap-3 rounded-sm px-2 py-2 text-base text-primary hover:bg-secondary'
       )}
     >
-      <Icon className="size-4 text-secondary" />
+      <Icon className="size-4 icon-secondary" />
       {children}
     </LocaleNavLink>
   );

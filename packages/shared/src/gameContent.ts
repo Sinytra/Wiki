@@ -24,7 +24,7 @@ export type CurrentPage = Pick<ResolvedLink, 'type' | 'ref'>;
 
 const RELATED_PAGE_TYPE_ORDER: ResolvedLinkType[] = ['content', 'docs', 'vanilla'];
 
-function getResolvedLinkUrl(ctx: ProjectContext, resolved: ResolvedLink): string | null {
+export function getResolvedLinkUrl(ctx: ProjectContext, resolved: ResolvedLink): string | null {
   switch (resolved.type) {
     case 'vanilla':
       return getVanillaWikiLink(resolved.ref);

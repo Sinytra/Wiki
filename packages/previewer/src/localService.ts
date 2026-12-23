@@ -213,6 +213,7 @@ const serviceProvider: ServiceProvider = {
   getProject,
   searchProjects,
   getProjectRecipe,
+  getHomepage: localContent.getHomepage,
   getProjectContents: localContent.getProjectContents,
   getProjectContentPage,
   getContentRecipeUsage,

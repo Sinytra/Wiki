@@ -3,15 +3,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@repo/ui/lib/utils';
 
 const alertVariants = cva(
-  `relative w-full rounded-sm border p-3.5 [&>svg]:absolute [&>svg]:top-3.5 [&>svg]:left-3.5 [&>svg]:text-primary [&>svg]:rtl:right-3 [&>svg+div]:translate-y-[-3px] [&>svg~*]:pl-7 [&>svg~*]:rtl:pr-7`,
+  `relative w-full rounded-sm border p-3 [&>svg]:absolute [&>svg]:top-3.5 [&>svg]:left-3 [&>svg]:text-primary [&>svg]:rtl:right-3 [&>svg+div]:translate-y-[-3px] [&>svg~*]:pl-6.5 [&>svg~*]:rtl:pr-6.5`,
   {
     variants: {
       variant: {
-        note: 'border-note text-note [&>svg]:text-note-icon',
-        tip: 'border-tip text-tip [&>svg]:text-tip-icon',
-        important: 'border-important text-important [&>svg]:text-important-icon',
-        warning: 'border-warning text-warning [&>svg]:text-warning',
-        caution: 'border-caution text-caution [&>svg]:text-caution-icon'
+        note: 'border-note/40 text-note [&>svg]:text-note-icon',
+        tip: 'border-tip/40 text-tip [&>svg]:text-tip-icon',
+        important: 'border-important/40 text-important [&>svg]:text-important-icon',
+        warning: 'border-warning/40 text-warning [&>svg]:text-warning',
+        caution: 'border-caution/40 text-caution [&>svg]:text-caution-icon'
       }
     },
     defaultVariants: {

@@ -117,6 +117,16 @@
     }
 }
 
+@utility icon-secondary {
+    color: rgb(from var(--c-text-primary) r g b / 1);
+    opacity: 0.75;
+    stroke-width: 1.75;
+
+    @variant dark {
+        opacity: 0.70;
+    }
+}
+
 @utility top-nav-height {
     top: calc(var(--nav-height));
 }
@@ -405,31 +415,6 @@
 .fade-exit-active .innerFadeContainer {
     transform: translateY(0);
     transition: transform 0.25s ease;
-}
-
-.masked-overflow:not(:hover) {
-    --mask-height: 10%;
-
-    --mask-image-content: linear-gradient(
-            to bottom,
-            transparent,
-            0,
-            black calc(100% - var(--mask-height)),
-            transparent
-    );
-
-    --mask-size-content: 100% 100%;
-
-    --mask-image-scrollbar: linear-gradient(black, black);
-
-    --mask-size-scrollbar: 0 100%;
-
-    mask-image: var(--mask-image-content), var(--mask-image-scrollbar);
-    mask-size: var(--mask-size-content), var(--mask-size-scrollbar);
-
-    mask-position: 0 0, 100% 0;
-
-    mask-repeat: no-repeat, no-repeat;
 }
 
 .verticalSeparator {

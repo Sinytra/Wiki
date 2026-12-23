@@ -18,10 +18,12 @@ export default function DocsLayoutClient({
   version,
   children
 }: DocsLayoutClientProps) {
+  const { icon_url, summary } = platformProject;
+
   return (
     <div className="flex flex-col gap-3">
       <div className="h-subnav">
-        <DocsSubNavBar project={project} platformProject={platformProject} locale={locale} version={version} />
+        <DocsSubNavBar project={project} platformProject={{ icon_url, summary }} locale={locale} version={version} />
       </div>
 
       <div className="flex flex-1 flex-col items-center bg-primary text-primary">{children}</div>

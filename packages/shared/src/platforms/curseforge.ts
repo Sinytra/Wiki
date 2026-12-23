@@ -2,6 +2,7 @@ import { PlatformProject, PlatformProjectAuthor, ProjectPlatformProvider } from 
 import env from '@repo/shared/env';
 import { ProjectNotFoundError } from './exception';
 import { fetchCachedJson } from './fetch';
+import { sortGameVersions } from './gameVersions';
 import { ProjectType } from '@sinytra/wiki-api-types';
 
 const curseForgeApiBaseUrlV1: string = 'https://api.curseforge.com/v1';
@@ -14,6 +15,15 @@ const curseforgeProjectTypes: Record<number, ProjectType> = {
   6552: 'shader',
   4471: 'modpack',
   5: 'plugin'
+};
+
+const curseforgeLoaders: Record<number, string> = {
+  1: 'forge',
+  2: 'cauldron',
+  3: 'liteloader',
+  4: 'fabric',
+  5: 'quilt',
+  6: 'neoforge'
 };
 
 const projectTypePaths: Record<ProjectType, string> = {
@@ -39,12 +49,22 @@ interface CurseForgeProject {
   links?: {
     websiteUrl: string;
     sourceUrl: string;
+    issuesUrl?: string | null;
   };
+  screenshots?: CurseForgeScreenshot[];
   classId: number;
 }
 
 interface CurseForgeFile {
   gameVersion: string;
+  modLoader?: number | null;
+}
+
+interface CurseForgeScreenshot {
+  title: string;
+  description: string;
+  thumbnailUrl: string;
+  url: string;
 }
 
 interface CurseForgeCategory {
@@ -74,6 +94,11 @@ interface PaginatedResults<T> {
 
 function shouldUsePlaceholder(): boolean {
   return !process.env.CF_API_KEY && env.isPreview();
+}
+
+function getProjectLoaders(files: CurseForgeFile[]): string[] {
+  const loaders = files.map((f) => curseforgeLoaders[f.modLoader ?? 0]).filter((l) => l !== undefined);
+  return [...new Set(loaders)];
 }
 
 async function getProject(slug: string): Promise<PlatformProject> {
@@ -111,9 +136,17 @@ async function getProject(slug: string): Promise<PlatformProject> {
     description,
     icon_url: project.logo?.url ?? '',
     categories: (project.categories ?? []).map((c) => c.slug),
-    game_versions: (project.latestFilesIndexes ?? []).map((i) => i.gameVersion).reverse(),
+    game_versions: sortGameVersions((project.latestFilesIndexes ?? []).map((i) => i.gameVersion)),
     license: undefined, // CF does not provide this information
     source_url: project.links?.sourceUrl,
+    issues_url: project.links?.issuesUrl || undefined,
+    loaders: getProjectLoaders(project.latestFilesIndexes ?? []),
+    gallery: (project.screenshots ?? []).map((image) => ({
+      url: image.url,
+      thumbnail_url: image.thumbnailUrl || image.url,
+      title: image.title || undefined,
+      description: image.description || undefined
+    })),
 
     platform: 'curseforge',
     project_url: getProjectURL(project.slug, type),

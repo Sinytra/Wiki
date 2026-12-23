@@ -45,6 +45,25 @@
     --c-ring: #EBEBF560;
     --c-inverse: #FAFAFAFF; /*bg-inverse, border-inverse, text-primary-alt*/
     --c-brand-primary: #5C9DE4FF; /*links, info borders, status dots*/
+
+    /* mod loaders accent colors, sourced from Modrinth */
+    --c-loader-fabric: #dbb69b;
+    --c-loader-quilt: #c796f9;
+    --c-loader-forge: #959eef;
+    --c-loader-neoforge: #f99e6b;
+    --c-loader-liteloader: #7ab0ee;
+    --c-loader-bukkit: #f6af7b;
+    --c-loader-bungeecord: #d2c080;
+    --c-loader-folia: #a5e388;
+    --c-loader-paper: #eeaaaa;
+    --c-loader-purpur: #c3abf7;
+    --c-loader-spigot: #f1cc84;
+    --c-loader-velocity: #83d5ef;
+    --c-loader-waterfall: #78a4fb;
+    --c-loader-sponge: #f9e580;
+    --c-loader-ornithe: #87c7ff;
+    --c-loader-bta-babric: #72cc4a;
+    --c-loader-nilloader: #f45e9a;
 }
 
 [data-theme="light"] {
@@ -94,6 +113,24 @@
     --c-ring: #3C3C4360;
     --c-inverse: #1B1B1F;
     --c-brand-primary: #1662C5;
+
+    --c-loader-fabric: #8a7b71;
+    --c-loader-quilt: #8b61b4;
+    --c-loader-forge: #5b6197;
+    --c-loader-neoforge: #dc895c;
+    --c-loader-liteloader: #4c90de;
+    --c-loader-bukkit: #e78362;
+    --c-loader-bungeecord: #c69e39;
+    --c-loader-folia: #6aa54f;
+    --c-loader-paper: #e67e7e;
+    --c-loader-purpur: #7763a3;
+    --c-loader-spigot: #cd7a21;
+    --c-loader-velocity: #4b98b0;
+    --c-loader-waterfall: #5f83cb;
+    --c-loader-sponge: #c49528;
+    --c-loader-ornithe: #6097ca;
+    --c-loader-bta-babric: #5ba938;
+    --c-loader-nilloader: #dd5088;
 }
 
 /* Code Hike github-from-css */
@@ -233,6 +270,9 @@
     --color-brand-modrinth: #00AF5C;
     --color-brand-discord: #5865F2;
     --color-brand-github: #000000;
+    --color-brand-kofi: #FF6433;
+    --color-brand-patreon: #FF424D;
+    --color-brand-youtube: #FF0000;
     --color-progressbar: #1662C5; /*NavProgressBar*/
     --color-success: var(--color-green-500); /*status dots*/
     --color-pending: var(--color-amber-500);
