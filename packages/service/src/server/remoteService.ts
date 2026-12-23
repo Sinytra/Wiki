@@ -4,7 +4,7 @@ import { ContentFileTree, ProjectContext, ServiceProvider, ServiceProviderFactor
 import resourceLocation, { DEFAULT_NAMESPACE } from '@repo/shared/resourceLocation';
 import browseApi from './api/browseApi';
 import network from '@repo/shared/network';
-import { ApiRouteParameters, RequestOptions } from '@repo/shared/commonNetwork';
+import { ApiRouteParameters, RequestOptions, ResolveOptions } from '@repo/shared/commonNetwork';
 import {
   BrowseResponse,
   Homepage,
@@ -33,8 +33,11 @@ async function sendApiRequest(
   });
 }
 
-async function resolveNullableApiCall<T extends object = never>(callback: () => Promise<Response>): Promise<T | null> {
-  const res = await network.resolveApiCall<T>(callback);
+async function resolveNullableApiCall<T extends object = never>(
+  callback: () => Promise<Response>,
+  options?: ResolveOptions
+): Promise<T | null> {
+  const res = await network.resolveApiCall<T>(callback, options);
   return res.success && res.data != null && !('error' in res.data) ? res.data : null;
 }
 
@@ -47,7 +50,9 @@ async function getBackendLayout({ id, version, locale }: ProjectContext): Promis
 }
 
 async function getHomepage({ id, version, locale }: ProjectContext): Promise<Homepage | null> {
-  return resolveNullableApiCall(() => sendApiRequest(id, `docs/${id}/homepage`, { version, locale }));
+  return resolveNullableApiCall(() => sendApiRequest(id, `docs/${id}/homepage`, { version, locale }), {
+    silenceCodes: [404]
+  });
 }
 
 async function getAsset(location: ResourceLocation, ctx: ProjectContext): Promise<AssetLocation | null> {

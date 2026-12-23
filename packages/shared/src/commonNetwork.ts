@@ -66,10 +66,17 @@ export interface RequestOptions {
   includeCredentials?: boolean;
 }
 
+export interface ResolveOptions {
+  silenceCodes?: number[];
+}
+
 export type ApiCallResult<T = never> =
   ApiSuccessResponse<T> | ApiRedirectResponse | ApiErrorResponse | ApiUnknownErrorResponse | ApiCallException;
 
-async function resolveApiCall<T = never>(callback: () => Promise<Response>): Promise<ApiCallResult<T>> {
+async function resolveApiCall<T = never>(
+  callback: () => Promise<Response>,
+  options?: ResolveOptions
+): Promise<ApiCallResult<T>> {
   let resp: Response;
   try {
     resp = await callback();
@@ -108,7 +115,9 @@ async function resolveApiCall<T = never>(callback: () => Promise<Response>): Pro
 
   if (!jsonBody) {
     const body = await resp.text();
-    console.error('Unexpected API response', resp.url, resp.status, body);
+    if (!(options?.silenceCodes ?? []).includes(resp.status)) {
+      console.error('Unexpected API response', resp.url, resp.status, body);
+    }
     return {
       type: 'unknown_error',
       status: resp.status,
@@ -201,7 +210,6 @@ export default {
   resolveApiCall,
   sendSimpleRequest,
   sendDataRequest,
-  constructApiUrl,
   constructAssetsUrl,
   actualVersion
 };

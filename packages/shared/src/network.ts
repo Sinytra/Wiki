@@ -1,9 +1,12 @@
 import env from '@repo/shared/env';
 import { cookies } from 'next/headers';
-import commonNetwork, { ApiCallResult, RequestOptions } from '@repo/shared/commonNetwork';
+import commonNetwork, { ApiCallResult, RequestOptions, ResolveOptions } from '@repo/shared/commonNetwork';
 
-async function resolveApiCall<T = never>(callback: () => Promise<Response>): Promise<ApiCallResult<T>> {
-  return commonNetwork.resolveApiCall(callback);
+async function resolveApiCall<T = never>(
+  callback: () => Promise<Response>,
+  options?: ResolveOptions
+): Promise<ApiCallResult<T>> {
+  return commonNetwork.resolveApiCall(callback, options);
 }
 
 async function sendDataRequest(path: string, options?: RequestOptions) {
