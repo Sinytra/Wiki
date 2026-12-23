@@ -11,6 +11,7 @@ import LocalSearchSetter from '@/components/navigation/search/LocalSearchSetter'
 import { projectBasePath, projectLlmsTxtPath } from '@/lib/discovery/navigation';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
 import { projectPageMetadata, projectWikiMetadata } from '@/lib/seo';
+import { getProjectSummary } from '@/lib/project/homepage';
 
 export const fetchCache = 'default-cache';
 
@@ -26,8 +27,9 @@ interface LayoutProps {
 export async function generateMetadata(props: { params: Promise<ProjectRouteParams> }): Promise<Metadata> {
   const params = await props.params;
   const { slug, version, locale } = params;
+  const ctx = { id: slug, version, locale };
 
-  const project = await service.project.get({ id: slug, version, locale });
+  const project = await service.project.get(ctx);
   if (!project) {
     return {};
   }
@@ -37,7 +39,10 @@ export async function generateMetadata(props: { params: Promise<ProjectRoutePara
     return {};
   }
 
-  const { wikiTitle, overviewTitle, description } = await projectWikiMetadata(project, platformProject);
+  const { wikiTitle, overviewTitle, description } = await projectWikiMetadata(project, {
+    name: platformProject.name,
+    summary: await getProjectSummary(platformProject, ctx)
+  });
 
   return {
     title: {
@@ -67,6 +72,9 @@ export default async function HomepageLayout(props: LayoutProps) {
     return notFound();
   }
 
+  const { icon_url } = platformProject;
+  const summary = await getProjectSummary(platformProject, ctx);
+
   return (
     <LeftSidebarContextProvider>
       <link rel="describedby" href={projectLlmsTxtPath(params)} />
@@ -86,7 +94,7 @@ export default async function HomepageLayout(props: LayoutProps) {
             'ImageZoom'
           ]}
         >
-          <DocsLayoutClient project={project} locale={locale} version={version} platformProject={platformProject}>
+          <DocsLayoutClient project={project} locale={locale} version={version} platformProject={{ icon_url, summary }}>
             {children}
           </DocsLayoutClient>
         </ClientLocaleProvider>

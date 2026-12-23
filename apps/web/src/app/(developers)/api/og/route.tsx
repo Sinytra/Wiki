@@ -5,6 +5,7 @@ import { Frontmatter } from '@sinytra/wiki-api-types';
 import markdown from '@repo/markdown';
 import { getProcessURL } from '@/lib/utils';
 import service from '@/lib/service';
+import { getProjectSummary } from '@/lib/project/homepage';
 import { ProjectContext } from '@repo/shared/types/service';
 import { OpenGraphFont, renderOpenGraphImage } from '@/components/og/OpenGraphImage';
 
@@ -85,7 +86,7 @@ export async function GET(req: NextRequest) {
     return renderOpenGraphImage(
       {
         title: platformProject.name,
-        description: platformProject.summary,
+        description: await getProjectSummary(platformProject, ctx),
         icon: projectIcon
       },
       fonts

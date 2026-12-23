@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Asset from '@/components/docs/shared/asset/Asset';
 import PageLink from '@/components/docs/PageLink';
+import { getProjectSummary } from '@/lib/project/homepage';
 import service from '@/lib/service';
 import DocsSubpageTitle from '@/components/docs/layout/DocsSubpageTitle';
 import { ContentFileTree, ProjectContext } from '@repo/shared/types/service';
@@ -155,7 +156,7 @@ export default async function ProjectPage(props: Props) {
     <div className="mx-auto mt-1 mb-5 flex w-full max-w-5xl flex-col gap-6">
       <DocsSubpageTitle
         title={project.name}
-        description={platformProject.summary}
+        description={await getProjectSummary(platformProject, ctx)}
         icon_url={platformProject.icon_url}
         local={project.local}
         subcategory={t('title')}

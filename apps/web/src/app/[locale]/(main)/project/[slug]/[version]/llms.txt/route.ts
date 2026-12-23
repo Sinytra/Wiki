@@ -1,4 +1,5 @@
 import service from '@/lib/service';
+import { getProjectSummary } from '@/lib/project/homepage';
 import platforms, { PlatformProject } from '@repo/shared/platforms';
 import locales, { Language } from '@repo/shared/locales';
 import { absoluteUrl, ModelLink, renderLanguageModelsTxt } from '@/lib/discovery/langMods';
@@ -20,11 +21,9 @@ interface Props {
   params: Promise<ProjectRouteParams>;
 }
 
-function formatSummary(project: ProjectData, platformProject: PlatformProject | null) {
+function formatSummary(project: ProjectData, summary: string | null) {
   return (
-    (platformProject?.summary
-      ? `${endSentence(platformProject.summary)} `
-      : `Documentation for the ${project.name} ${project.type}. `) +
+    (summary ? `${endSentence(summary)} ` : `Documentation for the ${project.name} ${project.type}. `) +
     `This is the ${project.name} wiki hosted on the Modded Minecraft Wiki, listing every documentation page ` +
     'written by the project authors.'
   );
@@ -63,6 +62,7 @@ export async function GET(_request: Request, props: Props) {
 
   let project, projectData, indexPage;
   let platformProject: PlatformProject | null = null;
+  let summary: string | null = null;
   try {
     project = await service.project.get(ctx);
     if (project) {
@@ -71,6 +71,7 @@ export async function GET(_request: Request, props: Props) {
         service.project.platform(project),
         service.docs.getIndexPage(ctx)
       ]);
+      summary = platformProject && (await getProjectSummary(platformProject, ctx));
     }
   } catch (e) {
     return plainTextError(`Failed to read the page index of project '${slug}'.`, e);
@@ -93,7 +94,7 @@ export async function GET(_request: Request, props: Props) {
 
   const body = renderLanguageModelsTxt({
     title: project.name,
-    summary: formatSummary(project, platformProject),
+    summary: formatSummary(project, summary),
     details: formatDetails(project, version, locale, language, translations),
     sections: [
       {

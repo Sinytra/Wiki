@@ -86,7 +86,10 @@ export function projectPageMetadata(
   });
 }
 
-export async function projectWikiMetadata(project: ProjectData, { name, summary }: PlatformProject) {
+export async function projectWikiMetadata(
+  project: ProjectData,
+  { name, summary }: Pick<PlatformProject, 'name' | 'summary'>
+) {
   const t = await getTranslations('ProjectMetadata');
   const kind = project.is_community ? 'community' : 'official';
 
