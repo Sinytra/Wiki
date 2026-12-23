@@ -74,7 +74,15 @@ Any text following the alert type becomes the callout's title.
 > A collapsible callout with a custom title, collapsed by default.
 ```
 
-### Content page links
+### Special links
+
+| Format             | Links to                                                     |
+|--------------------|--------------------------------------------------------------|
+| `$getting_started` | [Documentation page](markdown#documentation-page-links)      |
+| `@:wrench`         | [Content page](markdown#content-page-links) of an item       |
+| `+pickaxes`        | [Content page](markdown#content-page-links) by its reference |
+
+#### Content page links
 
 To link to an item's [content page](pages/content_pages), use the ID of the item you want to link, prefixed with `@`.
 The wiki will automatically find the most fitting content page that includes this item and substitute the link url.
@@ -106,7 +114,7 @@ Click [here](+colored_cables) to learn more.
 [](+pickaxes#usage)
 ```
 
-### Documentation page links
+#### Documentation page links
 
 To link to [Documentation pages](pages/docs_pages), use the path of the page you want to link to (relative to the project
 root), prefixed with `$`.

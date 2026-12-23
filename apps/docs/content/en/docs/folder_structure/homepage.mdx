@@ -1,0 +1,244 @@
+import {Callout, FileTree} from 'nextra/components';
+import {FileTreeFile} from '@/components/FileTreeFile';
+import {FileTreeFolder} from '@/components/FileTreeFolder';
+
+# Project homepage
+
+The project homepage is the first page visitors see when they open your project on the wiki. It's filled in using
+information from CurseForge or Modrinth by default, and you can customize it using a `homepage.toml` file.
+
+This file is entirely optional, and so is every property in it. Anything you leave out keeps its default value.
+
+<Callout type="info">
+  Looking for the "Home" page of your documentation? See [Documentation index](docs_index) instead.
+</Callout>
+
+## Placement
+
+Create a `homepage.toml` inside your project root directory next to `sinytra-wiki.json`.
+
+<FileTree>
+  <FileTreeFolder name="<root>" defaultOpen>
+    <FileTreeFile name="homepage.toml"/>
+    <FileTreeFile name="sinytra-wiki.json"/>
+  </FileTreeFolder>
+</FileTree>
+
+If your project has multiple [versions](wiki_meta#versioning), each branch uses its own `homepage.toml`.
+
+## Example
+
+```toml filename="homepage.toml"
+# description shown below the project title
+summary = "A technology mod with modern machinery"
+# section order
+layout = ["description", "gallery", "support", "navigation", "links"]
+# featured pages, uses shorthand links
+featured = ["$getting_started", "@:wrench"]
+
+# known links
+[links]
+discord = "https://discord.gg/example"
+kofi = "https://ko-fi.com/example"
+
+# custom link
+[links.forum]
+name = "Forums"
+url = "https://forum.example.com"
+icon = "MessageCircle"
+color = "#5c9de4"
+
+# modified description body
+[sections.description]
+body = '''
+Example Mod adds copper machinery to the early game. Start by building a [@:generator].
+'''
+
+# custom section
+[sections.support]
+body = '''
+## <LifeBuoyIcon /> Get help
+
+Read the [$getting_started] guide first, then ask on our Discord server.
+'''
+```
+
+## Page structure
+
+Project homepages follow the same basic structure:
+
+1. **Header** with the project's name, icon, summary, authors, supported versions and mod loaders
+2. **Sections**, which you can rearrange and add your own custom sections
+3. **Licenses**, which are shown last. See [Licenses](wiki_meta#licenses) to change them
+
+### Built-in sections
+
+The following sections are built in:
+
+| ID            | Required | Contents                                                                         |
+|---------------|----------|----------------------------------------------------------------------------------|
+| `description` | ✅      | Your own description, or a short version of the platform project's one    |
+| `gallery`     | -       | Up to 5 images from your platform project's gallery             |
+| `navigation`  | ✅      | [Featured pages](#featured), followed by links to your documentation and content |
+| `links`       | ✅      | Links to hosting platforms and [your own](#links) links      |
+
+## Properties
+
+### `summary`
+  - Type: `string`
+  - A short, plain text description of your project
+  - Replaces the summary from Modrinth or CurseForge on your project's wiki pages and in link previews.
+
+Example:
+```toml
+summary = "A technology mod with modern machinery"
+```
+
+### `layout`
+  - Type: `string[]`
+  - IDs of sections in the order they should be shown in
+  - Can contain built-in sections as well as [your own](#sections)
+  - To hide the gallery, leave `gallery` out of the list
+  - Any required section you leave out is added at the end of the page
+  - Default order: `description`, `gallery`, (custom sections), `navigation`, `links`
+
+Example:
+```toml
+layout = ["description", "gallery", "support", "navigation", "links"]
+```
+
+### `featured`
+  - Type: `string[]`
+  - Up to 4 wiki pages to highlight at the top of the navigation section
+  - Titles and icons are taken from the pages
+  - Uses the same format as [links in Markdown](markdown#special-links)
+
+Example:
+```toml
+featured = ["$getting_started", "@:wrench"]
+```
+
+## Links
+
+Add links to the links section by giving each one an ID. IDs may only contain lowercase letters, numbers, `-` and `_`.
+
+### Known links
+
+The wiki provides a name, icon and color for these IDs, so all you need is a URL:
+
+| ID        | Displayed as                                          |
+|-----------|---------------------------------------------------|
+| `discord` | Discord                                           |
+| `source`  | GitHub, or "Source code" if it's hosted elsewhere |
+| `issues`  | Report a bug                                      |
+| `kofi`    | Ko-fi                                             |
+| `patreon` | Patreon                                           |
+| `youtube` | YouTube                                           |
+
+```toml filename="homepage.toml"
+[links]
+discord = "https://discord.gg/example"
+youtube = "https://www.youtube.com/@example"
+```
+
+Some of these are already shown if you've set them on Modrinth or CurseForge. Adding one here replaces it.
+
+### Custom links
+
+Any other link needs its own table with at least a name and URL.
+
+```toml filename="homepage.toml"
+[links.forum]
+name = "Forums"
+url = "https://forum.example.com"
+icon = "MessageCircle"
+color = "#5c9de4"
+```
+
+| Property | Description                                                                                            |
+|----------|--------------------------------------------------------------------------------------------------------|
+| `url`    | Address of the link, must start with `https://`                                                        |
+| `name`   | Text of the link. Optional for [known links](#known-links)                                             |
+| `icon`   | *(optional)* Name of a [Lucide](https://lucide.dev/icons) icon, such as `MessageCircle` |
+| `color`  | *(optional)* Color in `#rrggbb` format                                |
+
+You can use the same properties to change the look of known links as well.
+
+<Callout type="info">
+  Links to CurseForge and Modrinth are always shown first and can't be changed here. They're based on the
+  [`platforms`](wiki_meta#platforms-) in your wiki metadata.
+</Callout>
+
+## Sections
+
+Each section is a table with a `body`, which is written in the same [Markdown format](markdown) as wiki pages and
+supports the same [components](../components/overview).
+
+### Description
+
+Use the `description` ID to replace the description from Modrinth or CurseForge. The section keeps its title,
+so there's no
+need to add your own.
+
+```toml filename="homepage.toml"
+[sections.description]
+body = '''
+Example Mod adds copper []($machinery) to the early game.
+'''
+```
+
+### Custom sections
+
+Use any other ID to add your own section. Start its body with a second level heading, which will be displayed the
+same way as titles of built-in sections. You can include a [Lucide](https://lucide.dev/icons) icon as well.
+
+```toml filename="homepage.toml"
+[sections.support]
+body = '''
+## <LifeBuoyIcon /> Get help
+
+Read the [$getting_started] guide first, then ask on our Discord server.
+'''
+```
+
+Add the section's ID to [`layout`](#layout) to choose where it's shown.
+
+<Callout type="info">
+  The `gallery`, `navigation`, `links` and `licenses` IDs are reserved and can't be used for custom sections.
+</Callout>
+
+## Translations
+
+To translate your homepage, create another `homepage.toml` in the [translation folder](translations) of your language.
+
+<FileTree>
+  <FileTreeFolder name="<root>" defaultOpen>
+    <FileTreeFolder name="translated" defaultOpen>
+      <FileTreeFolder name="de_de" defaultOpen>
+        <FileTreeFile name="homepage.toml"/>
+      </FileTreeFolder>
+    </FileTreeFolder>
+    <FileTreeFile name="homepage.toml"/>
+  </FileTreeFolder>
+</FileTree>
+
+Unlike other translated files, it doesn't replace the original. Include only the text you want to translate, everything
+else is taken from the main file. The following properties can be translated:
+
+- `summary`
+- `name` of links
+- `body` of sections
+
+```toml filename="translated/de_de/homepage.toml"
+summary = "Eine Technik-Mod mit animierten Maschinen"
+
+[links.forum]
+name = "Forum"
+
+[sections.support]
+body = '''
+## <LifeBuoyIcon /> Hilfe bekommen
+
+Lies zuerst [$getting_started] und frage dann auf unserem Discord-Server.
+'''
+```

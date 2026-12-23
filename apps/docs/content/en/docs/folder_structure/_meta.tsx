@@ -1,6 +1,7 @@
 export default {
   overview: 'Overview',
   wiki_meta: '',
+  homepage: '',
   markdown: '',
   pages: '',
   folder_meta: '',

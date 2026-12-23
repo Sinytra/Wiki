@@ -115,6 +115,14 @@
         color: var(--x-color-primary-600) !important;
     }
 
+    .nextra-callout {
+        @apply rounded-md;
+    }
+
+    .nextra-callout:where(.x\:bg-blue-100) {
+        @apply bg-blue-900/30 border-blue-500/20 dark:border-blue-400/20;
+    }
+
     .doc-wrapper h1 {
         @apply font-semibold! text-3xl sm:text-4xl;
     }
