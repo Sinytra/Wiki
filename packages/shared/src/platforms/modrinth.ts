@@ -114,6 +114,8 @@ async function getProject(slug: string): Promise<PlatformProject> {
     source_url: mrProject.link_urls?.source?.url,
     discord_url: mrProject.link_urls?.discord?.url,
     issues_url: mrProject.link_urls?.issues?.url,
+    kofi_url: mrProject.link_urls?.['ko-fi']?.url,
+    patreon_url: mrProject.link_urls?.patreon?.url,
     loaders: [...(mrProject.loaders ?? []), ...(mrProject.mrpack_loaders ?? [])],
     side: getProjectSide(mrProject.environment ?? []),
     gallery,

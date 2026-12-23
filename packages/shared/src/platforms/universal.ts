@@ -20,6 +20,9 @@ export interface PlatformProject {
   source_url?: string;
   discord_url?: string;
   issues_url?: string;
+  kofi_url?: string;
+  patreon_url?: string;
+  donate_url?: string;
   loaders?: string[];
   side?: ProjectSide;
   gallery?: PlatformProjectImage[];

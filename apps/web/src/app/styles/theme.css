@@ -270,9 +270,10 @@
     --color-brand-modrinth: #00AF5C;
     --color-brand-discord: #5865F2;
     --color-brand-github: #000000;
-    --color-brand-kofi: #FF6433;
+    --color-brand-kofi: #72A5F2;
     --color-brand-patreon: #FF424D;
     --color-brand-youtube: #FF0000;
+    --color-brand-donate: #5C9DE4;
     --color-progressbar: #1662C5; /*NavProgressBar*/
     --color-success: var(--color-green-500); /*status dots*/
     --color-pending: var(--color-amber-500);

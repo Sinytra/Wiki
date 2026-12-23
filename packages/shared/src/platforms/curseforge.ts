@@ -26,6 +26,13 @@ const curseforgeLoaders: Record<number, string> = {
   6: 'neoforge'
 };
 
+const socialLinkTypes = {
+  patreon: 7,
+  paypal: 15,
+  kofi: 18,
+  buyMeACoffee: 19
+};
+
 const projectTypePaths: Record<ProjectType, string> = {
   mod: 'mc-mods',
   resourcepack: 'texture-packs',
@@ -51,8 +58,14 @@ interface CurseForgeProject {
     sourceUrl: string;
     issuesUrl?: string | null;
   };
+  socialLinks?: CurseForgeSocialLink[] | null;
   screenshots?: CurseForgeScreenshot[];
   classId: number;
+}
+
+interface CurseForgeSocialLink {
+  type: number;
+  url: string;
 }
 
 interface CurseForgeFile {
@@ -101,6 +114,10 @@ function getProjectLoaders(files: CurseForgeFile[]): string[] {
   return [...new Set(loaders)];
 }
 
+function getSocialLink(project: CurseForgeProject, type: number): string | undefined {
+  return project.socialLinks?.find((link) => link.type === type)?.url || undefined;
+}
+
 async function getProject(slug: string): Promise<PlatformProject> {
   // CF API is not public, so we provide placeholder metadata in local previews
   if (shouldUsePlaceholder()) {
@@ -140,6 +157,9 @@ async function getProject(slug: string): Promise<PlatformProject> {
     license: undefined, // CF does not provide this information
     source_url: project.links?.sourceUrl,
     issues_url: project.links?.issuesUrl || undefined,
+    kofi_url: getSocialLink(project, socialLinkTypes.kofi),
+    patreon_url: getSocialLink(project, socialLinkTypes.patreon),
+    donate_url: getSocialLink(project, socialLinkTypes.paypal) ?? getSocialLink(project, socialLinkTypes.buyMeACoffee),
     loaders: getProjectLoaders(project.latestFilesIndexes ?? []),
     gallery: (project.screenshots ?? []).map((image) => ({
       url: image.url,

@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { ComponentType } from 'react';
-import { BugIcon, CodeIcon, LinkIcon } from 'lucide-react';
+import { BugIcon, CodeIcon, HeartIcon, LinkIcon } from 'lucide-react';
 import { HomepageLink, ProjectData } from '@sinytra/wiki-api-types';
 import platforms, { PlatformProject } from '@repo/shared/platforms';
 import CurseForgeColorIcon from '@repo/ui/icons/CurseForgeColorIcon';
@@ -57,6 +57,12 @@ export default async function ProjectLinks({
           icon: KoFiIcon,
           className: 'border-brand-kofi/40 from-primary to-brand-kofi/20 [&_svg]:text-brand-kofi'
         };
+      case 'donate':
+        return {
+          name: t('links.donate'),
+          icon: HeartIcon,
+          className: 'border-brand-donate/40 from-primary to-brand-donate/20 [&_svg]:text-brand-donate'
+        };
       case 'patreon':
         return {
           name: 'Patreon',
@@ -75,7 +81,10 @@ export default async function ProjectLinks({
   const platformLinks: HomepageLink[] = [
     { id: 'discord', url: platformProject.discord_url },
     { id: 'source', url: platformProject.source_url },
-    { id: 'issues', url: platformProject.issues_url }
+    { id: 'issues', url: platformProject.issues_url },
+    { id: 'kofi', url: platformProject.kofi_url },
+    { id: 'patreon', url: platformProject.patreon_url },
+    { id: 'donate', url: platformProject.donate_url }
   ].flatMap(({ id, url }) => (url ? [{ id, url }] : []));
   const isPlatformLink = (id: string) => platformLinks.some((link) => link.id === id);
 
