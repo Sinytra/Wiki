@@ -27,6 +27,7 @@ const curseforgeLoaders: Record<number, string> = {
 };
 
 const socialLinkTypes = {
+  discord: 2,
   patreon: 7,
   paypal: 15,
   kofi: 18,
@@ -156,6 +157,7 @@ async function getProject(slug: string): Promise<PlatformProject> {
     game_versions: sortGameVersions((project.latestFilesIndexes ?? []).map((i) => i.gameVersion)),
     license: undefined, // CF does not provide this information
     source_url: project.links?.sourceUrl,
+    discord_url: getSocialLink(project, socialLinkTypes.discord),
     issues_url: project.links?.issuesUrl || undefined,
     kofi_url: getSocialLink(project, socialLinkTypes.kofi),
     patreon_url: getSocialLink(project, socialLinkTypes.patreon),
