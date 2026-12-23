@@ -44,7 +44,7 @@ export function SubpageLink({
   href: string;
 }) {
   return (
-    <a href={`latest/${href}`}>
+    <a href={href}>
       <div className="flex w-fit min-w-[17rem] flex-col gap-2 rounded-sm border border-tertiary bg-primary-alt/50 p-3 hover:bg-secondary/20">
         <div className="flex flex-row items-center gap-3 text-lg">
           <Icon className="h-5 w-5" />

@@ -7,7 +7,7 @@ import { ProjectPlatform, ProjectPlatforms } from '@repo/shared/types/platform';
 import localFiles from './localFiles';
 import env from '@repo/shared/env';
 import { buildDocsTree, localizedPath, pagePath, translationsDir, TreeIssue } from '@sinytra/wiki-wasm';
-import { ProjectSchemaVersion } from '@sinytra/wiki-api-types';
+import { ProjectLicense, ProjectMetadata, ProjectSchemaVersion } from '@sinytra/wiki-api-types';
 import locales from '@repo/shared/locales';
 
 export interface LocalDocumentationSource {
@@ -17,6 +17,7 @@ export interface LocalDocumentationSource {
   is_community: boolean;
   path: string;
   schema: ProjectSchemaVersion;
+  license: ProjectLicense | null;
 }
 
 export interface LocalDocumentationFile {
@@ -48,6 +49,11 @@ export async function getLocalDocumentationSources(): Promise<LocalDocumentation
   return cache(localPaths);
 }
 
+function getProjectLicense({ licenses }: ProjectMetadata): ProjectLicense | null {
+  const license = licenses?.project;
+  return license ? { id: license.id ?? null, name: license.name ?? null, url: license.url ?? null } : null;
+}
+
 async function computeLocalDocumentationSources(paths: string): Promise<LocalDocumentationSource[]> {
   const roots = paths!.split(';');
 
@@ -68,6 +74,7 @@ async function computeLocalDocumentationSources(paths: string): Promise<LocalDoc
           },
           path: root,
           is_community: false,
+          license: getProjectLicense(data),
           type: 'local'
         };
       })

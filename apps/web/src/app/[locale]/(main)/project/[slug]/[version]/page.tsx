@@ -34,7 +34,8 @@ import DocsSubpageTitle from '@/components/docs/layout/DocsSubpageTitle';
 import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import DocsHomepage from '@/components/docs/DocsHomepage';
+import { renderHomepage } from '@/components/docs/DocsHomepage';
+import { contentHomePath, docsHomepagePath } from '@/lib/discovery/navigation';
 import type { ReactNode } from 'react';
 
 export async function generateMetadata(props: { params: Promise<ProjectRouteParams> }): Promise<Metadata> {
@@ -64,7 +65,8 @@ interface PageProps {
 }
 
 export default async function ProjectHomepage(props: PageProps) {
-  const { slug, version, locale } = await props.params;
+  const params = await props.params;
+  const { slug, version, locale } = params;
   const ctx = { id: slug, version, locale };
   const [t, project] = await Promise.all([getTranslations('ProjectHomepage'), service.project.get(ctx)]);
   if (!project) {
@@ -76,7 +78,10 @@ export default async function ProjectHomepage(props: PageProps) {
     return notFound();
   }
 
-  const info = await projectInfo.getPlatformProjectInformation(project, platformProject);
+  const [info, homepage] = await Promise.all([
+    projectInfo.getPlatformProjectInformation(project, platformProject),
+    renderHomepage(project, platformProject, ctx)
+  ]);
 
   const descriptionPlaceholder = <div className="min-h-16 text-secondary">{t('description.placeholder')}</div>;
 
@@ -127,16 +132,9 @@ export default async function ProjectHomepage(props: PageProps) {
         </div>
       </div>
 
-      {platformProject.description.length > 0 && (
+      {homepage !== null && (
         <Section title={t('description.title')} icon={BookOpenIcon}>
-          <DocsHomepage
-            project={project}
-            platformProject={platformProject}
-            ctx={ctx}
-            placeholder={descriptionPlaceholder}
-            errorPlaceholder={descriptionPlaceholder}
-            wrapper={(content) => <ExpandableDescription>{content}</ExpandableDescription>}
-          />
+          {homepage ? <ExpandableDescription>{homepage.content}</ExpandableDescription> : descriptionPlaceholder}
         </Section>
       )}
 
@@ -145,7 +143,7 @@ export default async function ProjectHomepage(props: PageProps) {
           title={t('navigation.docs.title')}
           icon={BookMarkedIcon}
           desc={t('navigation.docs.desc', { pages: project.info.page_count })}
-          href="docs"
+          href={docsHomepagePath(params)}
         />
         {project.info.content_count > 0 && (
           <SubpageLink
@@ -154,7 +152,7 @@ export default async function ProjectHomepage(props: PageProps) {
             desc={t('navigation.content.desc', {
               items: project.info.content_count
             })}
-            href="content"
+            href={contentHomePath(params)}
           />
         )}
         {/*<SubpageLink title="Developer information" icon={HammerIcon} desc="Maven and in-game IDs" href="../devs"/>*/}

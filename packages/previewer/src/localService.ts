@@ -59,7 +59,7 @@ async function sourceToProject(src: LocalDocumentationSource): Promise<ProjectDa
       page_count: filePages.length,
       content_count: fileContentPages.length,
       licenses: {
-        project: null
+        project: src.license
       }
     },
     versions: [],

@@ -8,16 +8,6 @@ import { PlatformProject } from '@repo/shared/platforms';
 import { ReactNode } from 'react';
 import DocsEntryPage from '@/components/docs/body/DocsEntryPage';
 
-interface Props {
-  project: ProjectData;
-  platformProject: PlatformProject;
-  ctx: ProjectContext;
-
-  placeholder?: ReactNode;
-  errorPlaceholder?: ReactNode;
-  wrapper: (content: ReactNode) => ReactNode;
-}
-
 interface RenderedHomepage {
   content: ReactNode;
   metadata: DocsEntryMetadata;
@@ -28,6 +18,7 @@ export async function renderHomepage(
   platformProject: PlatformProject,
   ctx: ProjectContext
 ): Promise<RenderedHomepage | null | undefined> {
+  let indexPageFailed = false;
   try {
     const result = await renderDocsIndexPage(ctx);
     if (result) {
@@ -35,13 +26,14 @@ export async function renderHomepage(
       return { content, metadata: result.content.metadata };
     }
   } catch (err) {
+    indexPageFailed = true;
     console.error('Error rendering homepage!', err);
 
     await issuesApi.reportPageRenderFailure(project, '(docs index page)', err, ctx.version ?? null, ctx.locale ?? null);
   }
   // File does not exist, fallback to project desc
-  if (platformProject.is_placeholder) {
-    return null;
+  if (platformProject.is_placeholder || !platformProject.description) {
+    return indexPageFailed ? undefined : null;
   }
   try {
     const rendered = await markdown.renderCommonMarkdown(platformProject.description);
@@ -63,20 +55,4 @@ export async function RenderedDocsHomepage({
   errorPlaceholder?: ReactNode;
 }) {
   return content === undefined ? errorPlaceholder : content == null ? placeholder : content.content;
-}
-
-export default async function DocsHomepage({
-  project,
-  platformProject,
-  ctx,
-  placeholder,
-  errorPlaceholder,
-  wrapper
-}: Props) {
-  const content = await renderHomepage(project, platformProject, ctx);
-  return content === undefined
-    ? errorPlaceholder
-    : content == null
-      ? placeholder
-      : (wrapper?.(content.content) ?? content.content);
 }
