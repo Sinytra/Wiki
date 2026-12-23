@@ -13,6 +13,7 @@ import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { contentHomePath } from '@/lib/discovery/navigation';
 import { projectPageMetadata } from '@/lib/seo';
+import { groupRootPages } from '@/lib/project/contentTree';
 
 interface Props {
   params: Promise<ProjectRouteParams>;
@@ -128,7 +129,11 @@ export default async function ProjectPage(props: Props) {
   const { slug, version, locale } = await props.params;
   const ctx = { id: slug, version, locale };
 
-  const [project, t] = await Promise.all([service.project.get(ctx), getTranslations('ProjectContentPage')]);
+  const [project, t, categoryNames] = await Promise.all([
+    service.project.get(ctx),
+    getTranslations('ProjectContentPage'),
+    getTranslations('ContentCategory')
+  ]);
   if (!project) {
     return notFound();
   }
@@ -144,6 +149,8 @@ export default async function ProjectPage(props: Props) {
     notFound();
   }
 
+  const categories = groupRootPages(contents, { all: t('title'), other: categoryNames('other') });
+
   return (
     <div className="mx-auto mt-1 mb-5 flex w-full max-w-5xl flex-col gap-6">
       <DocsSubpageTitle
@@ -155,7 +162,7 @@ export default async function ProjectPage(props: Props) {
       />
 
       <div className="flex flex-col gap-4">
-        {...contents.map((e) => <ContentCategory key={e.path} ctx={ctx} entry={e} />)}
+        {...categories.map((e) => <ContentCategory key={e.path} ctx={ctx} entry={e} />)}
       </div>
     </div>
   );

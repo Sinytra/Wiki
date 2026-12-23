@@ -8,6 +8,7 @@ import { cn } from '@repo/ui/lib/utils';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { getInternalWikiLink } from '@repo/shared/gameContent';
 import { projectPath } from '@/lib/discovery/navigation';
+import { groupRootPages } from '@/lib/project/contentTree';
 import { DEFAULT_DOCS_VERSION } from '@repo/shared/constants';
 
 interface Props {
@@ -79,6 +80,10 @@ function Category({
 }
 
 export default function ContentListFooter({ currentId, project, ctx, contents }: Props) {
+  const t = useTranslations('ProjectContentPage');
+  const categoryNames = useTranslations('ContentCategory');
+  const categories = groupRootPages(contents, { all: t('title'), other: categoryNames('other') });
+
   return (
     <div className="not-prose p-2">
       <table
@@ -98,7 +103,7 @@ export default function ContentListFooter({ currentId, project, ctx, contents }:
           </tr>
         </thead>
         <tbody className="table w-full">
-          {...contents.map((c) => <Category key={c.path} currentId={currentId} content={c} ctx={ctx} />)}
+          {...categories.map((c) => <Category key={c.path} currentId={currentId} content={c} ctx={ctx} />)}
         </tbody>
       </table>
     </div>
