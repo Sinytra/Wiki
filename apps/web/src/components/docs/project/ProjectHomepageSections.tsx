@@ -38,16 +38,16 @@ export function ExternalLink({
   className?: string;
 }) {
   return (
-    <a href={href} target="_blank" rel="nofollow ugc noopener noreferrer">
+    <a href={href} title={text} target="_blank" rel="nofollow ugc noopener noreferrer" className="min-w-0">
       <div
         style={color ? ({ '--link-color': color } as CSSProperties) : undefined}
         className={cn(
-          `flex max-w-48 min-w-36 cursor-pointer flex-row items-center justify-center gap-2 rounded-sm border bg-gradient-to-b p-2 hover:to-60% sm:p-3`,
+          `flex h-full cursor-pointer flex-row items-center justify-center gap-2 rounded-sm border bg-gradient-to-b p-2 hover:to-60% sm:p-3`,
           className
         )}
       >
         <Icon className="size-4 shrink-0 sm:size-5" />
-        {text}
+        <span className="truncate">{text}</span>
       </div>
     </a>
   );

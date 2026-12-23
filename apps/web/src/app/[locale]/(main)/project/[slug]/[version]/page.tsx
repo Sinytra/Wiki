@@ -67,7 +67,7 @@ export default async function ProjectHomepage(props: PageProps) {
   const [info, platformDescription, gallery, releasedVersions, bodies] = await Promise.all([
     projectInfo.getPlatformProjectInformation(project, platformProject),
     renderPlatformDescription(platformProject),
-    homepage.gallery ? getProjectGallery(platformProject) : [],
+    homepage.sections.some((s) => s.type === 'gallery') ? getProjectGallery(platformProject) : [],
     getReleasedGameVersions(),
     renderSectionBodies(project, homepage, ctx)
   ]);
@@ -79,20 +79,21 @@ export default async function ProjectHomepage(props: PageProps) {
       case 'description': {
         const description = bodies[id] ?? platformDescription;
         return (
-          <>
-            {description !== null && (
-              <Section title={t('description.title')}>
-                {description === undefined ? descriptionPlaceholder : description}
-              </Section>
-            )}
-            {gallery.length > 0 && (
-              <Section title={t('gallery.title')}>
-                <ProjectGallery images={gallery} />
-              </Section>
-            )}
-          </>
+          description !== null && (
+            <Section title={t('description.title')}>
+              {description === undefined ? descriptionPlaceholder : description}
+            </Section>
+          )
         );
       }
+      case 'gallery':
+        return (
+          gallery.length > 0 && (
+            <Section title={t('gallery.title')}>
+              <ProjectGallery images={gallery} />
+            </Section>
+          )
+        );
       case 'navigation':
         return (
           <Section title={t('navigation.title')}>
@@ -101,7 +102,10 @@ export default async function ProjectHomepage(props: PageProps) {
         );
       case 'links':
         return (
-          <Section title={t('links.title')} className="flex flex-row flex-wrap gap-2">
+          <Section
+            title={t('links.title')}
+            className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]"
+          >
             <ProjectLinks project={project} platformProject={platformProject} links={homepage.links} />
           </Section>
         );

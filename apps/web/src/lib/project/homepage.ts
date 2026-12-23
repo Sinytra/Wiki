@@ -1,9 +1,9 @@
 import { Homepage } from '@sinytra/wiki-api-types';
 
 export const DEFAULT_HOMEPAGE: Homepage = {
-  gallery: true,
   sections: [
     { id: 'description', type: 'description' },
+    { id: 'gallery', type: 'gallery' },
     { id: 'navigation', type: 'navigation' },
     { id: 'links', type: 'links' }
   ],
