@@ -78,27 +78,30 @@ export default function ImageZoomDialog({
           <figure
             className={cn(
               'm-0 flex h-screen max-w-full min-w-[min(22rem,100%)]',
-              'flex-col items-center justify-between overflow-hidden shadow-2xl'
+              'flex-col items-center justify-between gap-4 overflow-hidden shadow-2xl'
             )}
           >
-            <div className="my-auto flex items-center justify-center bg-transparent">
+            <div className="flex min-h-0 max-w-full flex-1 items-center justify-center bg-transparent">
               <img
                 {...{ [PANEL_ATTRIBUTE]: '' }}
                 src={image.src}
                 alt={image.alt ?? ''}
                 onLoad={onImageLoad}
-                className={cn('block h-auto w-auto max-w-full', image.sharp && 'sharpRendering')}
+                className={cn(
+                  'block h-auto max-h-full w-auto max-w-full object-contain',
+                  image.sharp && 'sharpRendering'
+                )}
               />
             </div>
 
             <figcaption
               {...{ [PANEL_ATTRIBUTE]: '' }}
               className={cn(
-                'flex w-fit min-w-full flex-col gap-3 rounded-sm border border-tertiary bg-primary-alt px-4 py-3',
-                'sm:min-w-xl'
+                'flex w-fit min-w-full shrink-0 flex-col gap-3 rounded-sm border border-tertiary bg-primary-alt px-4 py-3',
+                'max-h-[max(40%,8rem)] sm:max-w-2xl sm:min-w-xl'
               )}
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex shrink-0 items-center gap-2.5">
                 <ImageIcon className="size-4 shrink-0 icon-secondary" />
                 <DialogTitle className="min-w-0 flex-1 truncate text-sm font-medium" title={fileName}>
                   {fileName}
@@ -118,10 +121,12 @@ export default function ImageZoomDialog({
               </div>
 
               {image.alt && (
-                <DialogDescription className="text-sm wrap-break-word text-secondary">{image.alt}</DialogDescription>
+                <DialogDescription className="min-h-0 overflow-y-auto text-sm wrap-break-word text-secondary">
+                  {image.alt}
+                </DialogDescription>
               )}
 
-              <div className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-secondary">
+              <div className="flex shrink-0 flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-secondary">
                 <span>{size ? t('dimensions', { ...size }) : '\u00a0'}</span>
               </div>
             </figcaption>
