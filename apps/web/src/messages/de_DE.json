@@ -8,25 +8,25 @@
     "title": "Modded Minecraft Wiki",
     "title_short": "Wiki",
     "badge": {
-      "preview": "PREVIEWER"
+      "preview": "Preview"
     },
     "link": {
       "browse": "Durchsuchen",
-      "developers": "Log in"
+      "developers": "Anmelden"
     }
   },
   "AppearanceMenu": {
-    "title": "Appearance",
+    "title": "Darstellung",
     "theme": {
-      "label": "Color",
-      "auto": "Auto",
-      "light": "Light",
-      "dark": "Dark"
+      "label": "Farbe",
+      "auto": "Automatisch",
+      "light": "Hell",
+      "dark": "Dunkel"
     },
     "width": {
-      "label": "Width",
-      "narrow": "Narrow",
-      "wide": "Wide"
+      "label": "Breite",
+      "narrow": "Schmal",
+      "wide": "Breit"
     }
   },
   "NavigationFooter": {
@@ -49,7 +49,7 @@
       },
       "about": {
         "title": "Über uns",
-        "about": "About us",
+        "about": "Über uns",
         "tos": "Nutzungsbedingungen",
         "privacy": "Datenschutzerklärung"
       }
@@ -59,26 +59,26 @@
     "title": "Willkommen im <highlight>Modded Minecraft Wiki</highlight>",
     "subtitle": "Deine Anlaufstelle, um Minecraft-bezogene Projekte zu entdecken, zu erstellen und an ihnen mitzuwirken.",
     "browse": "Projekte durchsuchen",
-    "guide": "Author Guide",
+    "guide": "Autorenleitfaden",
     "popular": {
       "title": "Beliebte Wikis",
       "open": "Mehr erfahren",
-      "empty": "No featured projects available right now. Browse all projects to find what you are looking for."
+      "empty": "Derzeit sind keine hervorgehobenen Projekte verfügbar. Durchsuche alle Projekte, um das zu finden, wonach du suchst."
     },
     "authors": {
-      "title": "For Authors",
-      "subtitle": "Host your project's documentation on the Wiki and enjoy these benefits:",
-      "vcs": "Versioning support for your documentation",
-      "components": "Built-in components for recipes, assets, etc.",
-      "gradle": "Gradle integration for seamless workflow",
-      "management": "Advanced project management tools",
-      "interaction": "Direct interaction with your user base",
-      "dashboard": "Open Dashboard",
-      "guide": "Read More"
+      "title": "Für Autoren",
+      "subtitle": "Veröffentliche die Dokumentation deines Projekts im Wiki und profitiere von diesen Vorteilen:",
+      "vcs": "Versionierung für deine Dokumentation",
+      "components": "Integrierte Bausteine für Rezepte, Assets usw.",
+      "gradle": "Gradle-Integration für einen nahtlosen Arbeitsablauf",
+      "management": "Fortgeschrittene Projektmanagement-Tools",
+      "interaction": "Direkte Interaktion mit deiner Nutzerbasis",
+      "dashboard": "Dashboard öffnen",
+      "guide": "Mehr erfahren"
     },
     "oracle": {
-      "title": "Read documentation in-game with Oracle Index",
-      "desc": "Oracle Index is a client-side mod for Fabric and NeoForge that lets you browse Modded Minecraft Wiki documentation without ever leaving your game."
+      "title": "Lies Dokumentation im Spiel mit Oracle Index",
+      "desc": "Oracle Index ist eine clientseitige Mod für Fabric und NeoForge, mit der du Dokumentationen aus dem Modded Minecraft Wiki durchsuchen kannst, ohne das Spiel verlassen zu müssen."
     },
     "about": {
       "title": "Über uns",
@@ -86,14 +86,14 @@
       "mission": "Unser Ziel ist es, sowohl Modder als auch Spieler zu befähigen, indem wir die Werkzeuge und Ressourcen bereitstellen, die notwendig sind, um die unendlichen Möglichkeiten von modifiziertem Minecraft zu erstellen, zu dokumentieren und zu entdecken."
     },
     "blog": {
-      "title": "Latest News",
+      "title": "Neuigkeiten",
       "open": "Mehr erfahren",
-      "all": "View all posts"
+      "all": "Alle Beiträge anzeigen"
     }
   },
   "BrowsePage": {
-    "title": "Browse Projects",
-    "description": "Browse documentation for Minecraft mods, modpacks, data packs, resource packs, shaders and plugins.",
+    "title": "Projekte durchsuchen",
+    "description": "Durchsuche die Dokumentationen von Minecraft-Mods, Modpacks, Datenpaketen, Ressourcenpaketen, Shadern und Plugins.",
     "sidebar": {
       "title": "Projekte durchsuchen",
       "search_filters": "Suchfilter...",
@@ -358,6 +358,7 @@
     "success": "Projekt erfolgreich gelöscht"
   },
   "FormActions": {
+    "details": "Show details",
     "errors": {
       "unauthorized": "Benutzerauthentifizierungsfehler",
       "internal": "Interner Serverfehler, bitte versuche es später erneut.",
@@ -406,29 +407,49 @@
   },
   "ProjectHomepage": {
     "overview": {
-      "intro": "<project></project> ist ein {type}, erstellt von <authors></authors>.",
-      "availability": "Verfügbar für <versions></versions>. Die neueste Version wurde für <latest></latest> erstellt. Die erste Veröffentlichung für <first></first>.",
-      "tags": "Getaggt:"
+      "intro": "<project></project> ist ein {type}, erstellt von <authors></authors>."
+    },
+    "attributes": {
+      "game_versions": "Game versions",
+      "show_more": "Show more",
+      "show_less": "Show less",
+      "loaders": "Loaders",
+      "environment": "Environment",
+      "side": {
+        "client": "Client",
+        "server": "Server",
+        "client_and_server": "Client and server"
+      },
+      "tags": "Tags"
     },
     "description": {
       "title": "Beschreibung",
       "placeholder": "Beschreibung nicht verfügbar"
     },
+    "gallery": {
+      "title": "Gallery",
+      "image": "Gallery image"
+    },
     "navigation": {
       "title": "Navigation",
-      "docs": {
-        "title": "Dokumentation durchsuchen",
-        "desc": "{pages} Seiten verfügbar."
+      "featured": {
+        "title": "Featured pages",
+        "docs": "Guide",
+        "content": "Content"
       },
-      "content": {
-        "title": "Inhalte durchsuchen",
-        "desc": "{items} In-Game-Items."
+      "browse": {
+        "title": "Browse all",
+        "docs": "Documentation",
+        "content": "Content",
+        "pages": "{pages, plural, one {# page} other {# pages}}"
       }
     },
     "links": {
       "title": "Links",
       "website": "Webseite",
-      "source_code": "Quellcode"
+      "source_code": "Quellcode",
+      "issues": "Report a bug",
+      "donate": "Donate"
     },
     "license": {
       "title": "Lizenzen",
@@ -439,11 +460,23 @@
       "default": "Wiki-Inhalte <link>teilweise verfügbar gemacht</link> unter der <license></license> Lizenz."
     }
   },
+  "ProjectMetadata": {
+    "official": {
+      "wiki": "Official {project} Wiki",
+      "overview": "{project} - Official Wiki",
+      "description": "The official {project} wiki. {summary}"
+    },
+    "community": {
+      "wiki": "{project} Wiki",
+      "overview": "{project} - Community Wiki",
+      "description": "The community-maintained {project} wiki. {summary}"
+    }
+  },
   "ProjectDocsHomepage": {
     "title": "Startseite"
   },
   "ProjectContentPage": {
-    "title": "Content"
+    "title": "Inhalt"
   },
   "DocsSearchBar": {
     "placeholder": "Wiki-Inhalte durchsuchen...",
@@ -456,7 +489,7 @@
       "local": "Lokal",
       "global": "Global"
     },
-    "short": "Search"
+    "short": "Suchen"
   },
   "SearchResultType": {
     "project": "Projekt",
@@ -471,20 +504,23 @@
     "homepage": "Startseite"
   },
   "DocsFloatingNav": {
-    "menu": "Open documentation menu",
-    "info": "Open page information",
-    "close": "Close"
+    "menu": "Dokumentationsmenü öffnen",
+    "info": "Seiteninformationen öffnen",
+    "close": "Schließen"
   },
   "DocsContentRightSidebar": {
     "title": "Informationen"
   },
   "InvTooltip": {
-    "main_hand": "When in Main Hand",
-    "attack_dmg": "{value} Attack Damage",
-    "attack_speed": "{value} Attack Speed"
+    "main_hand": "In der Haupthand",
+    "attack_dmg": "{value} Angriffsschaden",
+    "attack_speed": "{value} Angriffsgeschwindigkeit"
   },
   "DocsNonContentRightSidebar": {
     "title": "Auf dieser Seite"
+  },
+  "DocsRelatedPages": {
+    "title": "Related pages"
   },
   "DocsVersionSelector": {
     "placeholder": "Version auswählen",
@@ -494,7 +530,7 @@
     "desc": "+{count} weitere"
   },
   "LanguageSelect": {
-    "label": "Language",
+    "label": "Sprache",
     "placeholder": "Sprachen durchsuchen...",
     "no_results": "Keine Sprache gefunden."
   },
@@ -587,13 +623,13 @@
   },
   "DevProjectVersionsPage": {
     "title": "Projektversionen",
-    "desc": "Projektinhaltsversionen durchsuchen"
+    "desc": "Projektversionen durchsuchen"
   },
   "DevProjectHealthPage": {
-    "title": "Projektzustand",
-    "desc": "Projektstatus und -probleme überwachen",
+    "title": "Projektstatus",
+    "desc": "Projektstatus und Probleme überwachen",
     "errors": {
-      "title": "Projektfehlerbericht",
+      "title": "Fehlerbericht",
       "desc": "Laufende Warnungen & Fehler",
       "empty": "Keine Probleme gefunden"
     }
@@ -637,8 +673,8 @@
   },
   "DeveloperSidebar": {
     "context": {
-      "personal": "Personal",
-      "admin": "Administration"
+      "personal": "Persönlich",
+      "admin": "Verwaltung"
     },
     "groups": {
       "projects": "Projekte",
@@ -651,7 +687,7 @@
     }
   },
   "DevSidebarContextSwitcher": {
-    "title": "Context"
+    "title": "Kontext"
   },
   "DevSidebarUser": {
     "logout": {
@@ -733,9 +769,9 @@
       "settings": "Einstellungen",
       "members": "Mitglieder",
       "deployments": "Bereitstellungen",
-      "health": "Gesundheit",
+      "health": "Status",
       "versions": "Versionen",
-      "content": "Items",
+      "content": "Gegenstände",
       "tags": "Tags",
       "recipes": "Rezepte"
     },
@@ -930,6 +966,7 @@
     "invalid_resloc": "Ungültige Resource Location",
     "invalid_version_branch": "Der Versions-Branch existiert nicht",
     "missing_platform_project": "Fehlendes Plattformprojekt",
+    "platform_project_not_public": "This project isn't publicly available on CurseForge or Modrinth yet. Please try again once it has been approved.",
     "no_page_title": "Seite hat keinen Titel",
     "missing_required_attribute": "Seite fehlt ein erforderliches Metadatenattribut",
     "invalid_frontmatter": "Ungültiger Frontmatter der Seite",
@@ -1043,8 +1080,8 @@
     "copied": "In die Zwischenablage kopiert"
   },
   "InteractiveComponentPlaceholder": {
-    "title": "Inhalt im Vorschaumodus nicht verfügbar",
-    "desc": "Interaktive Komponenten werden im lokalen Vorschau-Modus derzeit nicht unterstützt. Die tatsächlichen Inhalte werden hier angezeigt, sobald das Projekt auf der Wiki-Website bereitgestellt wird."
+    "title": "Preview unavailable",
+    "desc": "This component currently cannot be displayed in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
   },
   "RevalidateCacheModal": {
     "title": "Cache-Tag revalidieren",
@@ -1065,7 +1102,7 @@
     "desc": "Neueste Spieldaten abrufen und einlesen.",
     "button": "Aktualisieren",
     "game_version": {
-      "title": "Game version"
+      "title": "Spielversion"
     },
     "update_loader": {
       "title": "Loader-Version aktualisieren"
@@ -1129,5 +1166,12 @@
     "desc": "Dies ist ein neues Projekt, das noch nicht in den Suchergebnissen angezeigt wird. Probiere also ruhig alles aus und optimiere die Einstellungen, bis alles genau richtig ist. Wenn du mit dem Ergebnis zufrieden bist, klick auf den Button unten, um es zu veröffentlichen.",
     "submit": "Veröffentlichen",
     "success": "Projektsichtbarkeit auf öffentlich gesetzt"
+  },
+  "ImageZoom": {
+    "close": "Close",
+    "open_original": "Open original image",
+    "license": "License",
+    "dimensions": "{width} x {height} px",
+    "unnamed": "Image"
   }
 }
