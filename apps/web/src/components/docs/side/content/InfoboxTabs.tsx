@@ -4,7 +4,10 @@ import { ProjectContext } from '@repo/shared/types/service';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { TabsContent } from '@repo/ui/components/tabs';
 import InfoboxTabsSwitcher from './InfoboxTabsSwitcher';
+import { cn } from '@repo/ui/lib/utils';
 import { zoomable } from '@/components/docs/shared/zoom/zoomable';
+
+const MAX_SINGLE_COLUMN_IMAGES = 3;
 
 export interface Props {
   tabs: InfoboxTab[];
@@ -19,7 +22,7 @@ async function TabDisplayAsset({ id, ctx }: { id: string; ctx: ProjectContext })
       src={icon?.src}
       width={128}
       height={128}
-      className="docsContentIcon disable-blur mx-auto"
+      className="docsContentIcon disable-blur mx-auto h-auto max-w-full"
       alt={!icon ? undefined : icon.id}
       {...zoomable(icon?.id)}
     />
@@ -28,7 +31,13 @@ async function TabDisplayAsset({ id, ctx }: { id: string; ctx: ProjectContext })
 
 function TabDisplay({ tab, ctx }: { tab: InfoboxTab; ctx: ProjectContext }) {
   return (
-    <div className="my-2 p-4 text-center">
+    <div
+      className={cn(
+        'my-2 max-h-112 overflow-y-auto p-4 text-center',
+        'scrollbar-thumb-secondary scrollbar-track-secondary/20 scrollbar-thin',
+        tab.display.length > MAX_SINGLE_COLUMN_IMAGES && 'grid grid-cols-3 items-center gap-2'
+      )}
+    >
       {tab.display.map((id) => (
         <TabDisplayAsset key={id} id={id} ctx={ctx} />
       ))}
