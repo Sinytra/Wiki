@@ -8,7 +8,7 @@
     "title": "ويکي ماءينکرف‌ت موديد",
     "title_short": "ويکي",
     "badge": {
-      "preview": "PREVIEWER"
+      "preview": "Preview"
     },
     "link": {
       "browse": "لايري",
@@ -358,6 +358,7 @@
     "success": "ڤروجيک برجاي دڤادم"
   },
   "FormActions": {
+    "details": "Show details",
     "errors": {
       "unauthorized": "رالت ڤڠصحن ڤڠݢونا",
       "internal": "رالت ڤلاين دالمن⹁ سيلا چوبا لاݢي کمودين.",
@@ -406,29 +407,49 @@
   },
   "ProjectHomepage": {
     "overview": {
-      "intro": "<project></project> اياله {type} يڠ دچيڤتا اوليه <authors></authors>.",
-      "availability": "ترسديا اونتوق <versions></versions>. ۏرسي ترکيني دبينا اونتوق <latest></latest>. ڤرتام کالي دتربيتکن اونتوق <first></first>.",
-      "tags": "برتݢ:"
+      "intro": "<project></project> اياله {type} يڠ دچيڤتا اوليه <authors></authors>."
+    },
+    "attributes": {
+      "game_versions": "Game versions",
+      "show_more": "Show more",
+      "show_less": "Show less",
+      "loaders": "Loaders",
+      "environment": "Environment",
+      "side": {
+        "client": "Client",
+        "server": "Server",
+        "client_and_server": "Client and server"
+      },
+      "tags": "Tags"
     },
     "description": {
       "title": "ڤنرڠن",
       "placeholder": "ڤنرڠن تيدق ترسديا"
     },
+    "gallery": {
+      "title": "Gallery",
+      "image": "Gallery image"
+    },
     "navigation": {
       "title": "ناۏيݢاسي",
-      "docs": {
-        "title": "لايري دوکومنتاسي",
-        "desc": "{pages} لامن ترسديا."
+      "featured": {
+        "title": "Featured pages",
+        "docs": "Guide",
+        "content": "Content"
       },
-      "content": {
-        "title": "لايري کاندوڠن",
-        "desc": "{items} اءيتم دالم ڤرماءينن."
+      "browse": {
+        "title": "Browse all",
+        "docs": "Documentation",
+        "content": "Content",
+        "pages": "{pages, plural, one {# page} other {# pages}}"
       }
     },
     "links": {
       "title": "ڤاءوتن",
       "website": "لامن سساوڠ",
-      "source_code": "کود سومبر"
+      "source_code": "کود سومبر",
+      "issues": "Report a bug",
+      "donate": "Donate"
     },
     "license": {
       "title": "ليسين",
@@ -437,6 +458,18 @@
       "unknown": "تيدق دکتاهوءي",
       "wiki": "ليسين ويکي",
       "default": "کاندوڠن ويکي <link>سبهاݢينڽ دسدياکن</link> دباوه ليسين <license></license>."
+    }
+  },
+  "ProjectMetadata": {
+    "official": {
+      "wiki": "Official {project} Wiki",
+      "overview": "{project} - Official Wiki",
+      "description": "The official {project} wiki. {summary}"
+    },
+    "community": {
+      "wiki": "{project} Wiki",
+      "overview": "{project} - Community Wiki",
+      "description": "The community-maintained {project} wiki. {summary}"
     }
   },
   "ProjectDocsHomepage": {
@@ -485,6 +518,9 @@
   },
   "DocsNonContentRightSidebar": {
     "title": "ڤد لامن اين"
+  },
+  "DocsRelatedPages": {
+    "title": "Related pages"
   },
   "DocsVersionSelector": {
     "placeholder": "ڤيليه ۏرسي",
@@ -651,7 +687,7 @@
     }
   },
   "DevSidebarContextSwitcher": {
-    "title": "ڤاسوقن"
+    "title": "Context"
   },
   "DevSidebarUser": {
     "logout": {
@@ -930,6 +966,7 @@
     "invalid_resloc": "Resource Location تيدق صح",
     "invalid_version_branch": "چابڠ ۏرسي تيدق وجود",
     "missing_platform_project": "ڤروجيک ڤلتفوم تياد",
+    "platform_project_not_public": "This project isn't publicly available on CurseForge or Modrinth yet. Please try again once it has been approved.",
     "no_page_title": "لامن تيدق ممڤوڽاءي تاجوق",
     "missing_required_attribute": "لامن تيدق ممڤوڽاءي اتريبوت ميتاداتا يڠ دڤرلوکن",
     "invalid_frontmatter": "بهاݢين هادڤن لامن تيدق صح",
@@ -1043,8 +1080,8 @@
     "copied": "دسالين کڤاڤن کرتن"
   },
   "InteractiveComponentPlaceholder": {
-    "title": "کاندوڠن تيدق ترسديا دالم مود ڤراليهت",
-    "desc": "کومڤونن اينترکتيف ڤد ماس اين تيدق دسوکوڠ دالم ڤراليهت ستمڤت. کاندوڠن سبنر اکن دتونجوقکن د سيني اڤابيلا ڤروجيک دݢوناکن د لامن سساوڠ ويکي."
+    "title": "Preview unavailable",
+    "desc": "This component currently cannot be displayed in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
   },
   "RevalidateCacheModal": {
     "title": "صحکن سمولا تݢ کش",
@@ -1129,5 +1166,12 @@
     "desc": "اين مروڤاکن ڤروجيک بهارو دان بلوم مونچول دالم چارين. جادي⹁ سيلا چوبا دان اوبه سواي ببراڤ ڤرکارا سهيڠݢ اي چوکوڤ بتول. اڤابيلا اندا برڤواس هاتي دڠن حاصيلڽ⹁ تکن بوتڠ دباوه اونتوق مماڤرکن ڤروجيک سچارا عوام.",
     "submit": "تربيتکن",
     "success": "کترليهتن ڤروجيک دتتقکن کڤد عوام"
+  },
+  "ImageZoom": {
+    "close": "Close",
+    "open_original": "Open original image",
+    "license": "License",
+    "dimensions": "{width} x {height} px",
+    "unnamed": "Image"
   }
 }
