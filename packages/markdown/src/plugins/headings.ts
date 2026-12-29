@@ -34,12 +34,10 @@ export function rehypeMarkdownHeadings(options?: Options): (tree: Root, file: VF
               parent?.children.splice(index!, 1);
             }
             foundTitle = true;
+            return;
           }
           // Remaining H1 headings will be changed to H2
-          else {
-            node.tagName = 'h2';
-          }
-          return;
+          node.tagName = 'h2';
         }
       }
 
@@ -50,13 +48,11 @@ export function rehypeMarkdownHeadings(options?: Options): (tree: Root, file: VF
         }
         const id = (options?.idPrefix ?? '') + (explicitId ?? slugs.slug(toString(node)));
         node.properties.id = id;
-        const heading: FileHeading = {
-          depth,
-          id,
-          value: toString(node, { includeImageAlt: false })
-        };
 
-        headingList.push(heading);
+        const value = toString(node, { includeImageAlt: false });
+        if (value.trim()) {
+          headingList.push({ depth, id, value });
+        }
       }
     });
 
