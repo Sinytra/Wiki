@@ -57,14 +57,10 @@ export default function DocsSearchBar({ locale }: { locale: string }) {
   const onFocus = () => {
     setFocused(true);
     clearResults();
-
-    lockScroll();
   };
   const onBlur = () => {
     setFocused(false);
     reset();
-
-    unlockScroll();
   };
 
   // Close on ESC pressed
@@ -86,8 +82,6 @@ export default function DocsSearchBar({ locale }: { locale: string }) {
     inputRef.current?.blur();
   }, [dynamicRoute]);
 
-  // TODO Distinguish mods from docs
-
   // Prevent transition when switching tabs
   const [visible, setVisible] = useState(true);
   const onVisibilityChange = () => {
@@ -102,15 +96,6 @@ export default function DocsSearchBar({ locale }: { locale: string }) {
 
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, []);
-
-  // Lock scroll when searching
-  function lockScroll() {
-    document.querySelectorAll('html, body').forEach((e) => e.classList.add('scrollLock'));
-  }
-
-  function unlockScroll() {
-    document.querySelectorAll('html, body').forEach((e) => e.classList.remove('scrollLock'));
-  }
 
   const ScopeIcon = local ? HouseIcon : GlobeIcon;
 

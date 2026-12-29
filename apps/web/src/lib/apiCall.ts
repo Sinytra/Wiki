@@ -23,7 +23,6 @@ export function handleApiCall<T>(result: ApiCallResult<T>, returnTo?: string): T
     if (returnTo) {
       redirect(returnTo);
     } else {
-      // TODO Not found pages
       notFound();
     }
   }

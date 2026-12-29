@@ -8,12 +8,13 @@ import {
 } from '@repo/ui/components/dropdown-menu';
 import { Button } from '@repo/ui/components/button';
 import { ExternalLinkIcon, MoreHorizontal } from 'lucide-react';
-import { getInternalWikiLink } from '@repo/shared/gameContent';
+import { getItemLink } from '@/lib/project/game/itemLink';
 import * as React from 'react';
 import service from '@/lib/service';
 import { ordinalColumn, TableColumn } from '@repo/ui/blocks/data-table/dataTableTypes';
 import DataTable from '@repo/ui/blocks/data-table/DataTable';
 import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { ProjectContext, ProjectVersions } from '@repo/shared/types/service';
 import { ItemContentPage, PaginatedData } from '@sinytra/wiki-api-types';
 import DevProjectTableEmptyState from '@/components/dashboard/dev/table/DevProjectTableEmptyState';
@@ -33,6 +34,33 @@ function EmptyPlaceholder() {
 async function ItemIcon({ id, icon, ctx }: { id: string; icon: string | null; ctx: ProjectContext }) {
   const iconRes = icon ? await service.assets.get(icon, ctx) : await service.assets.getItem(id, ctx);
   return <ImageWithFallback src={iconRes?.src} alt="icon" className="size-7 shrink-0" width={28} height={28} />;
+}
+
+async function ItemActions({ id, ctx }: { id: string; ctx: ProjectContext }) {
+  const [link, t] = await Promise.all([getItemLink(id, ctx), getTranslations('DevProjectItemsTable.actions')]);
+  if (!link) {
+    return null;
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="size-7 p-0 focus-visible:ring-0">
+          <span className="sr-only">{t('open')}</span>
+          <MoreHorizontal className="w-5" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>{t('title')}</DropdownMenuLabel>
+        <DropdownMenuItem>
+          <a href={link} target="_blank" className="flex w-full flex-row justify-between" rel="noreferrer">
+            {t('view')}
+            <ExternalLinkIcon className="w-5" />
+          </a>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 }
 
 export default function DevProjectItemsTable({
@@ -86,29 +114,9 @@ export default function DevProjectItemsTable({
       header: '',
       cell: (item) =>
         !item.path ? null : (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="size-7 p-0 focus-visible:ring-0">
-                <span className="sr-only">{t('actions.open')}</span>
-                <MoreHorizontal className="w-5" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>{t('actions.title')}</DropdownMenuLabel>
-              <DropdownMenuItem>
-                {/* FIXME cannot use ID here anymore */}
-                <a
-                  href={getInternalWikiLink(item.id, ctx)}
-                  target="_blank"
-                  className="flex w-full flex-row justify-between"
-                  rel="noreferrer"
-                >
-                  {t('actions.view')}
-                  <ExternalLinkIcon className="w-5" />
-                </a>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Suspense>
+            <ItemActions id={item.id} ctx={ctx} />
+          </Suspense>
         ),
       className: 'w-14'
     }

@@ -69,7 +69,7 @@ async function computeLocalDocumentationSources(paths: string): Promise<LocalDoc
           id: data.id,
           modid: data.modid ?? null,
           platforms: {
-            [data.platform as ProjectPlatform]: data.slug, // TODO
+            ...(data.platform && data.slug ? { [data.platform as ProjectPlatform]: data.slug } : {}),
             ...data.platforms
           },
           path: root,

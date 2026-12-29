@@ -332,16 +332,6 @@
 
     .slim-scrollbar {
         @apply scrollbar-thin scrollbar-thumb-scrollbar-secondary;
-        /*TODO*/
-    }
-
-    .slim-scrollbar-muted {
-        @apply scrollbar-thin scrollbar-thumb-scrollbar-muted;
-        /*TODO*/
-    }
-
-    .scrollLock {
-        /*@apply lg:m-0 lg:h-full lg:overflow-hidden; TODO*/
     }
 
     .navScrollLock {

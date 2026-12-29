@@ -70,31 +70,32 @@ function DeploymentIssues({ issues }: { issues: ProjectIssueInfo[] }) {
   );
 }
 
-// TODO Locales
 function DeploymentInfoWidget({ deployment }: { deployment: DeploymentInfoType }) {
+  const t = useTranslations('DevProjectDeploymentPage.info');
+
   return (
     <div className="grid grid-cols-2 gap-4 rounded-sm border border-tertiary bg-primary-alt p-3 xl:grid-cols-4 [&>div]:flex-[0_1_auto]">
-      <StatusInfoColumn name="Activation">
+      <StatusInfoColumn name={t('activation')}>
         {deployment.active ? (
           <Badge variant="secondary" className="border-brand-primary px-2 text-brand-primary">
             <GlobeIcon className="mr-2 size-3" />
-            Current
+            {t('active')}
           </Badge>
         ) : (
           <Badge variant="secondary" className="border-primary px-2 text-secondary">
             <ClockFadingIcon className="mr-2 size-3" />
-            Inactive
+            {t('inactive')}
           </Badge>
         )}
       </StatusInfoColumn>
 
-      <StatusInfoColumn name="Status">
+      <StatusInfoColumn name={t('status')}>
         <DeploymentStatusInfo status={deployment.status} />
       </StatusInfoColumn>
 
-      <StatusInfoColumn name="Created by">{deployment.user_id || '-'}</StatusInfoColumn>
+      <StatusInfoColumn name={t('created_by')}>{deployment.user_id || '-'}</StatusInfoColumn>
 
-      <StatusInfoColumn name="Created at">
+      <StatusInfoColumn name={t('created_at')}>
         <LocalDateTime className="text-sm" form="LLL d, yyyy" dateTime={new Date(deployment.created_at)} />
       </StatusInfoColumn>
     </div>
@@ -155,7 +156,7 @@ function DeploymentInfo({ deployment, redirectTo }: { deployment: DeploymentInfo
             <LocaleNavLink href={navigation.getProjectLink(deployment.project_id)} target="_blank">
               <Button size="sm">
                 <ExternalLinkIcon className="mr-2 h-4 w-4" />
-                Visit
+                {t('visit')}
               </Button>
             </LocaleNavLink>
           )}
@@ -163,12 +164,12 @@ function DeploymentInfo({ deployment, redirectTo }: { deployment: DeploymentInfo
           <ContextDropdownMenu
             content={
               <>
-                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                <DropdownMenuLabel>{t('actions.title')}</DropdownMenuLabel>
 
                 <DropdownMenuItem disabled>
                   <span className="flex flex-row items-center">
                     <HardDriveUploadIcon className="mr-2 size-3" />
-                    Redeploy
+                    {t('actions.redeploy')}
                   </span>
                 </DropdownMenuItem>
 
@@ -184,7 +185,7 @@ function DeploymentInfo({ deployment, redirectTo }: { deployment: DeploymentInfo
           >
             <DropdownMenuTrigger asChild>
               <Button className="size-9! p-0!">
-                <span className="sr-only">Open</span>
+                <span className="sr-only">{t('actions.open')}</span>
                 <MoreHorizontal className="w-5" />
               </Button>
             </DropdownMenuTrigger>

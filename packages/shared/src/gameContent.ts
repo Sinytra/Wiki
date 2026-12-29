@@ -9,10 +9,6 @@ export type TargetLink = {
   url: string;
 };
 
-function encodeID(id: string) {
-  return id.includes('/') ? encodeURIComponent(id) : id;
-}
-
 export type RelatedPage = {
   type: ResolvedLinkType;
   title: string;
@@ -81,12 +77,6 @@ export function getRelatedPages(
 
 export function getResolvedItemLink(params: ProjectRouteParams | ProjectContext, item: ResolvedItem): string | null {
   return getExternalWikiLink(item.id) ?? (item.page_ref != null ? getInternalWikiLink(item.page_ref, params) : null);
-}
-
-// TODO Phase out
-export function getContentLink(params: ProjectRouteParams | ProjectContext, id: string): string {
-  const slug = 'slug' in params ? params.slug : params.id;
-  return getExternalWikiLink(id) ?? `/${params.locale}/project/${slug}/${params.version}/content/${encodeID(id)}`;
 }
 
 export function getInternalWikiLink(ref: string, params: ProjectRouteParams | ProjectContext): string {

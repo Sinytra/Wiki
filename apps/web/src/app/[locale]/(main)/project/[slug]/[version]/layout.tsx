@@ -87,6 +87,7 @@ export default async function HomepageLayout(props: LayoutProps) {
             'ProjectTypes',
             'ProjectCategories',
             'PageEditControls',
+            'DocsSubNavBar',
             'DocsVersionSelector',
             'LanguageSelect',
             'ModVersionRange',

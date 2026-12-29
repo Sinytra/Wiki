@@ -1,11 +1,12 @@
 import { ProjectContext } from '@repo/shared/types/service';
 import Asset from '@/components/docs/shared/asset/Asset';
 import { useTranslations } from 'next-intl';
-import { getContentLink, getVanillaWikiLink } from '@repo/shared/gameContent';
+import { getVanillaWikiLink } from '@repo/shared/gameContent';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import { PropertyValue, ResolvedItemProperty } from '@/lib/project/game/properties';
 import type { ReactNode } from 'react';
 import { cn } from '@repo/ui/lib/utils';
+import { getItemLink } from '@/lib/project/game/itemLink';
 
 export type PropertyType =
   'literal' | 'code_literal' | 'i18n_literal' | 'weighted_flag' | 'bool' | 'item' | 'damage' | 'hunger';
@@ -73,6 +74,13 @@ function RenderedValue({ value }: { value: string | string[] }) {
   );
 }
 
+async function ItemValue({ id, ctx }: { id: string; ctx: ProjectContext }) {
+  const link = await getItemLink(id, ctx);
+  const asset = <Asset itemSize location={id} ctx={ctx} />;
+
+  return link ? <NavLink href={link}>{asset}</NavLink> : asset;
+}
+
 function RenderedProperty({
   name,
   type,
@@ -95,12 +103,7 @@ function RenderedProperty({
   }
 
   if (type === 'item' && typeof value === 'string') {
-    const link = getContentLink(ctx, value);
-    return (
-      <NavLink href={link}>
-        <Asset itemSize location={value} ctx={ctx} />
-      </NavLink>
-    );
+    return <ItemValue id={value} ctx={ctx} />;
   }
 
   if (type === 'damage' && typeof value === 'number' && Number.isInteger(value) && value >= 0) {

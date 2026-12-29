@@ -35,12 +35,11 @@ export default async function LocaleLayout({ children }: { children: ReactNode }
 
               <Footer />
             </div>
-            {/* TODO Font size */}
             <Toaster
               toastOptions={{
                 style: {
                   background: 'var(--background-color-primary-alt)',
-                  fontStyle: 'var(--text-sm)'
+                  fontSize: 'var(--text-sm)'
                 }
               }}
             />

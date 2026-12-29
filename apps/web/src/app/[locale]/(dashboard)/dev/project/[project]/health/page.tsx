@@ -8,10 +8,9 @@ import { cn } from '@repo/ui/lib/utils';
 import ProjectIssuesList from '@/components/dashboard/dev/project/ProjectIssuesList';
 import { handleApiCall } from '@/lib/apiCall';
 import { devProjectApi } from '@repo/service/server';
-import { ProjectIssueInfo, ProjectIssueLevel } from '@sinytra/wiki-api-types';
-import { projectIssueLevelStyles } from '@/lib/project/projectStatus';
+import { ProjectIssueInfo } from '@sinytra/wiki-api-types';
+import { getProjectIssueLevel, ProjectIssueStats, projectIssueLevelStyles } from '@/lib/project/projectStatus';
 
-type ProjectIssueStats = { [key in ProjectIssueLevel]?: number };
 import issuesApi from '@repo/shared/api/issuesApi';
 
 function ProjectIssuesStatWidget({
@@ -41,18 +40,17 @@ function ProjectIssuesStatWidget({
   );
 }
 
-// TODO LOCALE
 function ProjectIssuesHealthWidget({ stats }: { stats: ProjectIssueStats }) {
-  const level: ProjectIssueLevel | null =
-    (stats.error ?? 0) > 0 ? 'error' : (stats.warning ?? 0) > 0 ? 'warning' : null;
+  const t = useTranslations('DevProjectHealthPage.summary');
+  const level = getProjectIssueLevel(stats);
   const style = level
     ? {
         ...projectIssueLevelStyles[level],
-        text: level === 'error' ? 'Project has errors' : 'Project has warnings',
+        text: t(level),
         iconClass: ''
       }
     : {
-        text: 'No issues found',
+        text: t('healthy'),
         bg: 'border-secondary bg-primary-alt',
         icon: ShieldCheckIcon,
         iconClass: 'text-success'
@@ -71,6 +69,8 @@ function ProjectIssuesHealthWidget({ stats }: { stats: ProjectIssueStats }) {
 }
 
 function ProjectIssuesSummary({ stats }: { stats: ProjectIssueStats }) {
+  const t = useTranslations('DevProjectHealthPage.stats');
+
   return (
     <div className="flex w-full flex-row gap-4">
       <div className="mr-auto">
@@ -78,13 +78,13 @@ function ProjectIssuesSummary({ stats }: { stats: ProjectIssueStats }) {
       </div>
 
       <ProjectIssuesStatWidget
-        title="Warnings"
+        title={t('warnings')}
         className="border-warning/80 bg-warning-soft/50 text-warning"
         count={stats.warning || 0}
         icon={TriangleAlertIcon}
       />
       <ProjectIssuesStatWidget
-        title="Errors"
+        title={t('errors')}
         className="border-destructive bg-destructive-soft/50 text-destructive"
         count={stats.error || 0}
         icon={AlertCircleIcon}
@@ -126,12 +126,8 @@ export default async function DevProjectHealthPage(props: { params: Promise<{ lo
 
       <ProjectIssuesSummary stats={project.issue_stats || ({} as ProjectIssueStats)} />
 
-      {/* TODO LOCALE */}
       <div className="mt-4 flex h-full flex-col gap-y-4">
-        <DevProjectSectionTitle
-          title="Issue details"
-          desc="Below you can find a list of all ongoing project issues. To resolve them, make appropriate changes to your project and then create a new deployment to apply the fixes."
-        />
+        <DevProjectSectionTitle title={t('details.title')} desc={t('details.desc')} />
 
         <ProjectIssuesSection issues={issues} />
       </div>

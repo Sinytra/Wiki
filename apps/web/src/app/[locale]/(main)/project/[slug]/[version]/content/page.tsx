@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
-import Asset from '@/components/docs/shared/asset/Asset';
-import PageLink from '@/components/docs/PageLink';
+import ContentEntryLink from '@/components/docs/content/ContentEntryLink';
 import { getProjectSummary } from '@/lib/project/homepage';
 import service from '@/lib/service';
 import DocsSubpageTitle from '@/components/docs/layout/DocsSubpageTitle';
@@ -8,7 +7,6 @@ import { ContentFileTree, ProjectContext } from '@repo/shared/types/service';
 import { ContentFileTreeEntry } from '@sinytra/wiki-api-types';
 import { useTranslations } from 'next-intl';
 import { ProjectRouteParams } from '@repo/shared/types/routes';
-import { getInternalWikiLink } from '@repo/shared/gameContent';
 import { Fragment } from 'react';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -38,21 +36,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       path: (prefix) => contentHomePath({ ...params, locale: prefix })
     })
   };
-}
-
-function ContentEntryLink({ entry, ctx }: { entry: ContentFileTreeEntry; ctx: ProjectContext }) {
-  if (entry.type != 'file') {
-    throw new Error('Bug? Unexpected ContentEntryLink entry type ' + entry.type);
-  }
-
-  return (
-    <div>
-      <PageLink href={getInternalWikiLink(entry.ref!, ctx)} className="flex flex-row items-center gap-1 text-sm">
-        <Asset itemSize location={entry.icon || ''} ctx={ctx} />
-        {entry.name}
-      </PageLink>
-    </div>
-  );
 }
 
 function ContentEntryList({ entries, ctx }: { entries: ContentFileTree; ctx: ProjectContext }) {

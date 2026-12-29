@@ -6,6 +6,7 @@ import { BookMarkedIcon, BoxIcon, HomeIcon } from 'lucide-react';
 import { LocaleLink, usePathname } from '@repo/shared/navigation';
 import { cn } from '@repo/ui/lib/utils';
 import { useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import DocsVersionSelector from '@/components/docs/versions/DocsVersionSelector';
 import * as React from 'react';
 import LanguageSelect from '@/components/navigation/LanguageSelect';
@@ -77,15 +78,15 @@ function DocsSubNavProjectTitle({
 }
 
 function DocsSubNavBarLinks({ project, locale, version }: { project: ProjectData; locale: string; version: string }) {
+  const t = useTranslations('DocsSubNavBar');
   const showVersions = project.versions && project.versions.length > 0;
   const showLocales = project.locales && project.locales.length > 0;
 
-  // TODO Localization
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-2">
-      <SubPage title="Home" icon={HomeIcon} path="" />
-      <SubPage title="Documentation" icon={BookMarkedIcon} path="docs" />
-      {project.info.content_count > 0 && <SubPage title="Content" icon={BoxIcon} path="content" />}
+      <SubPage title={t('home')} icon={HomeIcon} path="" />
+      <SubPage title={t('docs')} icon={BookMarkedIcon} path="docs" />
+      {project.info.content_count > 0 && <SubPage title={t('content')} icon={BoxIcon} path="content" />}
       {/*<SubPage title="Recipes" icon={AnvilIcon} path="recipes" disabled/>*/}
       {/*<SubPage title="Developers" icon={HammerIcon} path="devs" disabled/>*/}
 

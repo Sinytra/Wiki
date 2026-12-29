@@ -4,7 +4,6 @@ import * as React from 'react';
 import { useContext } from 'react';
 import {
   ActivityIcon,
-  AlertCircleIcon,
   ArrowLeftIcon,
   BoxIcon,
   ChevronDown,
@@ -14,7 +13,6 @@ import {
   PencilRulerIcon,
   SettingsIcon,
   TagsIcon,
-  TriangleAlertIcon,
   UsersIcon
 } from 'lucide-react';
 import {
@@ -32,14 +30,15 @@ import { useTranslations } from 'next-intl';
 import DevSidebarMenuItem from '@/components/dashboard/dev/navigation/DevSidebarMenuItem';
 import { PlatformProject } from '@repo/shared/platforms';
 import { DevProjectSidebarContext } from '@/components/dashboard/dev/navigation/DevProjectSidebarContextProvider';
-import { DevProjectData } from '@sinytra/wiki-api-types';
+import { DevProjectData, ProjectIssueLevel } from '@sinytra/wiki-api-types';
 import ImageWithFallback from '@/components/util/ImageWithFallback';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@repo/ui/components/collapsible';
 import DevSidebarMenuSubItem from '@/components/dashboard/dev/navigation/DevSidebarMenuSubItem';
 import navigation from '@/lib/discovery/navigation';
+import { getProjectIssueLevel, projectIssueLevelStyles } from '@/lib/project/projectStatus';
+import { cn } from '@repo/ui/lib/utils';
 
-// TODO Cleanup
 interface Props extends React.ComponentProps<typeof Sidebar> {
   project: DevProjectData;
   platformProject: PlatformProject;
@@ -52,17 +51,18 @@ function SidebarProjectHeader({
   project: DevProjectData;
   platformProject: PlatformProject;
 }) {
-  // TODO Localize
+  const t = useTranslations('DevProjectSidebar');
+
   return (
     <div className="space-y-3 p-1">
       <LocaleNavLink
         href="/dev"
-        className={`flex flex-row items-center gap-2 pb-1 text-sm text-secondary underline-offset-4 hover:underline`}
+        className="flex flex-row items-center gap-2 pb-1 text-sm text-secondary underline-offset-4 hover:underline"
       >
         <ArrowLeftIcon className="size-4" />
-        <span>Back</span>
+        <span>{t('back')}</span>
       </LocaleNavLink>
-      <h3 className="text-sm text-primary-alt/70">Project settings</h3>
+      <h3 className="text-sm text-primary-alt/70">{t('title')}</h3>
       <div className="flex flex-row items-center gap-2">
         <ImageWithFallback width={32} height={32} src={platformProject.icon_url} alt="icon" className="rounded-sm" />
         <span className="text-sm font-medium text-wrap text-primary">{project.name}</span>
@@ -71,12 +71,19 @@ function SidebarProjectHeader({
   );
 }
 
+function SidebarIssueIcon({ level }: { level: ProjectIssueLevel }) {
+  const { icon: Icon, text } = projectIssueLevelStyles[level];
+
+  return <Icon className={cn('ml-auto size-4', text)} />;
+}
+
 export default function DevProjectSidebar({ project, platformProject, ...props }: Props) {
   const t = useTranslations('DevProjectSidebar');
 
   const baseUrl = navigation.getDevProjectPath(project.id);
   const { connected } = useContext(DevProjectSidebarContext)!;
   const disableContents = !project.has_active_deployment;
+  const issueLevel = getProjectIssueLevel(project.issue_stats);
 
   return (
     <Sidebar
@@ -99,32 +106,13 @@ export default function DevProjectSidebar({ project, platformProject, ...props }
               title={t('nav.deployments')}
               matcher={RegExp(`^${baseUrl}/deployments(/.*)?$`)}
               live={connected}
-              extra={
-                project.has_failing_deployment && (
-                  <div className="ml-auto flex items-center gap-1 align-bottom text-sm text-destructive">
-                    <AlertCircleIcon className="size-4" />
-                  </div>
-                )
-              }
+              extra={project.has_failing_deployment && <SidebarIssueIcon level="error" />}
             />
             <DevSidebarMenuItem
               url={`${baseUrl}/health`}
               icon={ActivityIcon}
               title={t('nav.health')}
-              extra={
-                project.issue_stats &&
-                ((project.issue_stats.error ?? 0) > 0 ? (
-                  <div className="ml-auto flex items-center gap-1 align-bottom text-sm text-destructive">
-                    <AlertCircleIcon className="size-4" />
-                  </div>
-                ) : (
-                  (project.issue_stats.warning ?? 0) > 0 && (
-                    <div className="ml-auto flex items-center gap-1 align-bottom text-sm text-warning">
-                      <TriangleAlertIcon className="size-4" />
-                    </div>
-                  )
-                ))
-              }
+              extra={issueLevel && <SidebarIssueIcon level={issueLevel} />}
             />
             <DevSidebarMenuItem url={`${baseUrl}/members`} icon={UsersIcon} title={t('nav.members')} />
 

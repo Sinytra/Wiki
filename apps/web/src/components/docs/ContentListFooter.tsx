@@ -1,12 +1,10 @@
 import ExpandableCategory from '@/components/docs/util/ExpandableCategory';
-import Asset from '@/components/docs/shared/asset/Asset';
-import PageLink from '@/components/docs/PageLink';
+import ContentEntryLink from '@/components/docs/content/ContentEntryLink';
 import { ContentFileTree, ProjectContext } from '@repo/shared/types/service';
 import { ContentFileTreeEntry, ProjectData } from '@sinytra/wiki-api-types';
 import { useTranslations } from 'next-intl';
 import { cn } from '@repo/ui/lib/utils';
 import { LocaleNavLink } from '@/components/navigation/link/LocaleNavLink';
-import { getInternalWikiLink } from '@repo/shared/gameContent';
 import { projectPath } from '@/lib/discovery/navigation';
 import { groupRootPages } from '@/lib/project/contentTree';
 import { DEFAULT_DOCS_VERSION } from '@repo/shared/constants';
@@ -18,7 +16,6 @@ interface Props {
   contents: ContentFileTree;
 }
 
-// TODO Cleanup: navigation.ts links + reusable component for ContentFileTreeEntry
 function Category({
   currentId,
   content,
@@ -60,16 +57,11 @@ function Category({
           <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(10em,1fr))] gap-2">
             {...i.children.map((c) => (
               <div key={c.path} className="flex w-full flex-row items-center gap-1 text-sm">
-                <PageLink
-                  href={getInternalWikiLink(c.ref!, ctx)}
-                  className={cn(
-                    'flex w-full flex-row items-center gap-1 rounded-sm text-sm!',
-                    c.ref === currentId && 'bg-primary font-semibold'
-                  )}
-                >
-                  <Asset itemSize location={c.icon || ''} ctx={ctx} />
-                  {c.name}
-                </PageLink>
+                <ContentEntryLink
+                  entry={c}
+                  ctx={ctx}
+                  className={cn('w-full rounded-sm text-sm!', c.ref === currentId && 'bg-primary font-semibold')}
+                />
               </div>
             ))}
           </div>

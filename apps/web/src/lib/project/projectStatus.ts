@@ -51,3 +51,9 @@ export const projectIssueLevelStyles: Record<
     icon: TriangleAlertIcon
   }
 };
+
+export type ProjectIssueStats = { [key in ProjectIssueLevel]?: number };
+
+export function getProjectIssueLevel(stats: ProjectIssueStats | null | undefined): ProjectIssueLevel | null {
+  return (stats?.error ?? 0) > 0 ? 'error' : (stats?.warning ?? 0) > 0 ? 'warning' : null;
+}
