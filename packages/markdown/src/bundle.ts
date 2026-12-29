@@ -1,9 +1,11 @@
-import type { Nodes } from 'hast';
+import type { Element, Nodes, Root } from 'hast';
 import { headingRank } from 'hast-util-heading-rank';
+import type { Root as MdastRoot } from 'mdast';
 import remarkMdx from 'remark-mdx';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
+import { visit } from 'unist-util-visit';
 import { VFile } from 'vfile';
 import { VFileMessage } from 'vfile-message';
 import { dialectAttributes, dialectSyntax } from './dialect';
@@ -21,6 +23,11 @@ const INLINE_TAGS = ['a', 'code', 'del', 'em', 'strong', 'sup'];
 
 const parser = unified().use(remarkParse).use(remarkMdx).use(dialectSyntax).use(dialectAttributes).freeze();
 
+const headingReader = unified()
+  .use(remarkRehype, { passThrough: [...MDX_NODES] })
+  .use(rehypeMarkdownHeadings)
+  .freeze();
+
 const reader = parser()
   .use(remarkRehype, { passThrough: [...MDX_NODES] })
   .use(rehypeMarkdownHeadings, { stripTitle: true })
@@ -28,16 +35,44 @@ const reader = parser()
   .freeze();
 
 export function parsePage(source: string): string {
-  return toJson(() => ({ tree: parser.runSync(parser.parse(source)) }));
+  return toJson(() => {
+    const tree = parser.runSync(parser.parse(source)) as MdastRoot;
+    applyHeadings(tree, headingReader.runSync(tree));
+    return { tree };
+  });
 }
 
 export function readPage(source: string): string {
   return toJson(() => {
     const file = new VFile(source);
     const tree = reader.runSync(reader.parse(file), file);
-    const { title, headings, links } = file.data.metadata!;
+    const { headings = [], links, ...metadata } = file.data.metadata!;
+    const h1 = metadata.title ?? headings.find((heading) => heading.depth === 1)?.value;
+    const title = h1?.trim() || undefined;
     const text = getText(tree).replace(/\s+/g, ' ').trim();
     return { page: { title, headings, links, text } };
+  });
+}
+
+function applyHeadings(tree: MdastRoot, page: Root) {
+  const headings = new Map<number | undefined, Element>();
+  visit(page, 'element', (node) => {
+    if (headingRank(node)) {
+      headings.set(node.position?.start.offset, node);
+    }
+  });
+
+  visit(tree, 'heading', (node, index, parent) => {
+    const heading = headings.get(node.position?.start.offset);
+    if (!heading) {
+      return;
+    }
+    if (heading.properties.id == null) {
+      parent!.children.splice(index!, 1);
+      return index;
+    }
+    node.depth = headingRank(heading) as typeof node.depth;
+    node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id: heading.properties.id } };
   });
 }
 
@@ -56,7 +91,7 @@ function getText(node: Nodes): string {
 
 function toJson(run: () => unknown): string {
   try {
-    return JSON.stringify(run(), skipEstree);
+    return JSON.stringify(run(), skipInternals);
   } catch (error) {
     if (error instanceof VFileMessage) {
       return JSON.stringify({ error: { message: error.reason, line: error.line, column: error.column } });
@@ -65,6 +100,6 @@ function toJson(run: () => unknown): string {
   }
 }
 
-function skipEstree(key: string, value: unknown): unknown {
-  return key === 'estree' ? undefined : value;
+function skipInternals(key: string, value: unknown): unknown {
+  return key === 'estree' || key === 'position' ? undefined : value;
 }

@@ -55,5 +55,5 @@ const packageJson = {
 };
 
 await mkdir('dist', { recursive: true });
-await writeFile('dist/wiki-markdown.js', code);
+await writeFile('dist/wiki-markdown.js', `${code}\nif (typeof module === 'object') module.exports = wikiMarkdown;\n`);
 await writeFile('dist/package.json', `${JSON.stringify(packageJson, null, 2)}\n`);
