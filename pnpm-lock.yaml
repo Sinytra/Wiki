@@ -1130,6 +1130,9 @@ importers:
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
         version: 0.1.30
+      '@swc/core':
+        specifier: ^1.15.47
+        version: 1.15.47(@swc/helpers@0.5.24)
       '@types/estree':
         specifier: ^1.0.9
         version: 1.0.9
@@ -1145,6 +1148,9 @@ importers:
       '@types/unist':
         specifier: ^3.0.3
         version: 3.0.3
+      esbuild:
+        specifier: ^0.25.8
+        version: 0.25.8
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)

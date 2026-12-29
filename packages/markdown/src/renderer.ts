@@ -23,14 +23,12 @@ import { rehypeSanitizeStyles } from './plugins/sanitize/styleSanitizer';
 import { rehypeMarkdownHeadings } from './plugins/headings';
 import { remarkMdxDisableExplicitJsx } from './plugins/inlining';
 import { rehypeCollectLinks } from './plugins/collect';
-import remarkHint from './plugins/hint';
 import remarkLinkShorthand from './plugins/linkShorthand';
 import remarkHeadingAttributes from './plugins/headingAttributes';
 import remarkElementAttributes from './plugins/elementAttributes';
-import remarkFigures from './plugins/figures';
-import remarkAlert from './plugins/alert';
 import { rehypeSummary } from './plugins/summary';
 import { cleanFrontmatter } from './util';
+import { dialectAttributes, dialectSyntax } from './dialect';
 import { katexOptions } from './plugins/math';
 import { describeMarkdown, remarkDescribeMarkdown } from './describe';
 import lucide from './lucide';
@@ -130,16 +128,10 @@ async function renderDocumentationMarkdown(
 
       remarkPlugins: [
         [remarkCodeHike, chConfig],
-        remarkAlert,
-        remarkGfm,
-        remarkMath,
         [remarkMdxDisableExplicitJsx, knownComponents],
-        remarkHint,
-        remarkLinkShorthand,
+        ...dialectSyntax,
         remarkDescribeMarkdown,
-        remarkHeadingAttributes,
-        remarkElementAttributes,
-        remarkFigures
+        ...dialectAttributes
       ],
       rehypePlugins,
       recmaPlugins: [[recmaCodeHike, chConfig]]
