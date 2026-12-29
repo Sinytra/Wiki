@@ -10,6 +10,11 @@ permissions:
   contents: read
   id-token: write
 
+
+concurrency:
+  group: publish-previewer
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -29,7 +34,6 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      # Ensure npm 11.5.1 or later for trusted publishing
       - run: npm install -g npm@latest
 
       - name: Install Dependencies
