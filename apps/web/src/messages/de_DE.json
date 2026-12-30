@@ -8,7 +8,7 @@
     "title": "Modded Minecraft Wiki",
     "title_short": "Wiki",
     "badge": {
-      "preview": "Preview"
+      "preview": "Vorschau"
     },
     "link": {
       "browse": "Durchsuchen",
@@ -358,7 +358,7 @@
     "success": "Projekt erfolgreich gelöscht"
   },
   "FormActions": {
-    "details": "Show details",
+    "details": "Details anzeigen",
     "errors": {
       "unauthorized": "Benutzerauthentifizierungsfehler",
       "internal": "Interner Serverfehler, bitte versuche es später erneut.",
@@ -410,46 +410,46 @@
       "intro": "<project></project> ist ein {type}, erstellt von <authors></authors>."
     },
     "attributes": {
-      "game_versions": "Game versions",
-      "show_more": "Show more",
-      "show_less": "Show less",
-      "loaders": "Loaders",
-      "environment": "Environment",
+      "game_versions": "Spielversionen",
+      "show_more": "Mehr anzeigen",
+      "show_less": "Weniger anzeigen",
+      "loaders": "Mod-Loader",
+      "environment": "Umgebung",
       "side": {
-        "client": "Client",
-        "server": "Server",
-        "client_and_server": "Client and server"
+        "client": "Clientseitig",
+        "server": "Serverseitig",
+        "client_and_server": "Client und Server"
       },
-      "tags": "Tags"
+      "tags": "Kategorien"
     },
     "description": {
       "title": "Beschreibung",
       "placeholder": "Beschreibung nicht verfügbar"
     },
     "gallery": {
-      "title": "Gallery",
-      "image": "Gallery image"
+      "title": "Galerie",
+      "image": "Galeriebild"
     },
     "navigation": {
       "title": "Navigation",
       "featured": {
-        "title": "Featured pages",
-        "docs": "Guide",
-        "content": "Content"
+        "title": "Hervorgehobene Seiten",
+        "docs": "Anleitung",
+        "content": "Inhalte"
       },
       "browse": {
-        "title": "Browse all",
-        "docs": "Documentation",
-        "content": "Content",
-        "pages": "{pages, plural, one {# page} other {# pages}}"
+        "title": "Alle ansehen",
+        "docs": "Dokumentation",
+        "content": "Inhalte",
+        "pages": "{pages, plural, one {# Seite} other {# Seiten}}"
       }
     },
     "links": {
       "title": "Links",
       "website": "Webseite",
       "source_code": "Quellcode",
-      "issues": "Report a bug",
-      "donate": "Donate"
+      "issues": "Einen Fehler melden",
+      "donate": "Spenden"
     },
     "license": {
       "title": "Lizenzen",
@@ -462,14 +462,14 @@
   },
   "ProjectMetadata": {
     "official": {
-      "wiki": "Official {project} Wiki",
-      "overview": "{project} - Official Wiki",
-      "description": "The official {project} wiki. {summary}"
+      "wiki": "Offizielles {project} Wiki",
+      "overview": "{project} - Offizielles Wiki",
+      "description": "Das offizielle {project} Wiki. {summary}"
     },
     "community": {
       "wiki": "{project} Wiki",
       "overview": "{project} - Community Wiki",
-      "description": "The community-maintained {project} wiki. {summary}"
+      "description": "Das Community-gepflegte {project} Wiki. {summary}"
     }
   },
   "ProjectDocsHomepage": {
@@ -520,11 +520,16 @@
     "title": "Auf dieser Seite"
   },
   "DocsRelatedPages": {
-    "title": "Related pages"
+    "title": "Verwandte Seiten"
   },
   "DocsVersionSelector": {
     "placeholder": "Version auswählen",
     "latest": "Neuste"
+  },
+  "DocsSubNavBar": {
+    "home": "Home",
+    "docs": "Documentation",
+    "content": "Content"
   },
   "ModVersionRange": {
     "desc": "+{count} weitere"
@@ -632,6 +637,19 @@
       "title": "Fehlerbericht",
       "desc": "Laufende Warnungen & Fehler",
       "empty": "Keine Probleme gefunden"
+    },
+    "summary": {
+      "error": "Project has errors",
+      "warning": "Project has warnings",
+      "healthy": "No issues found"
+    },
+    "stats": {
+      "warnings": "Warnings",
+      "errors": "Errors"
+    },
+    "details": {
+      "title": "Issue details",
+      "desc": "Below you can find a list of all ongoing project issues. To resolve them, make appropriate changes to your project and then create a new deployment to apply the fixes."
     }
   },
   "ProjectMemberRole": {
@@ -760,6 +778,8 @@
     "home": "Inhalt anzeigen"
   },
   "DevProjectSidebar": {
+    "back": "Back",
+    "title": "Project settings",
     "groups": {
       "project": "Projekt",
       "content": "Inhalt"
@@ -916,6 +936,20 @@
     "title": "Bereitstellungsdetails",
     "git-config": {
       "title": "Quellkoordinaten"
+    },
+    "visit": "Visit",
+    "actions": {
+      "open": "Open",
+      "title": "Actions",
+      "redeploy": "Redeploy"
+    },
+    "info": {
+      "activation": "Activation",
+      "active": "Current",
+      "inactive": "Inactive",
+      "status": "Status",
+      "created_by": "Created by",
+      "created_at": "Created at"
     }
   },
   "ProjectGitRevision": {
@@ -966,7 +1000,7 @@
     "invalid_resloc": "Ungültige Resource Location",
     "invalid_version_branch": "Der Versions-Branch existiert nicht",
     "missing_platform_project": "Fehlendes Plattformprojekt",
-    "platform_project_not_public": "This project isn't publicly available on CurseForge or Modrinth yet. Please try again once it has been approved.",
+    "platform_project_not_public": "Dieses Projekt ist auf CurseForge oder Modrinth noch nicht öffentlich verfügbar. Bitte versuche es erneut, sobald es freigegeben wurde.",
     "no_page_title": "Seite hat keinen Titel",
     "missing_required_attribute": "Seite fehlt ein erforderliches Metadatenattribut",
     "invalid_frontmatter": "Ungültiger Frontmatter der Seite",
@@ -1080,8 +1114,8 @@
     "copied": "In die Zwischenablage kopiert"
   },
   "InteractiveComponentPlaceholder": {
-    "title": "Preview unavailable",
-    "desc": "This component currently cannot be displayed in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
+    "title": "Vorschau nicht verfügbar",
+    "desc": "Diese Komponente kann derzeit nicht in der lokalen Vorschau angezeigt werden. Der tatsächliche Inhalt wird hier angezeigt, sobald das Projekt auf der Wiki-Website veröffentlicht wurde."
   },
   "RevalidateCacheModal": {
     "title": "Cache-Tag revalidieren",
@@ -1130,7 +1164,7 @@
     "desc": "Einen neuen Benutzer zu diesem Projekt hinzufügen",
     "username": {
       "title": "Benutzername",
-      "desc": "Wiki (GitHub) Benutzername des Benutzers.",
+      "desc": "Wiki username of the user",
       "placeholder": "johndoe"
     },
     "role": {
@@ -1168,10 +1202,10 @@
     "success": "Projektsichtbarkeit auf öffentlich gesetzt"
   },
   "ImageZoom": {
-    "close": "Close",
-    "open_original": "Open original image",
-    "license": "License",
+    "close": "Schließen",
+    "open_original": "Originalbild öffnen",
+    "license": "Lizenz",
     "dimensions": "{width} x {height} px",
-    "unnamed": "Image"
+    "unnamed": "Bild"
   }
 }
