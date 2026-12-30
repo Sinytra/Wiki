@@ -8,7 +8,7 @@
     "title": "Вики по модификациям Minecraft",
     "title_short": "Вики",
     "badge": {
-      "preview": "PREVIEWER"
+      "preview": "Preview"
     },
     "link": {
       "browse": "Обзор",
@@ -358,6 +358,7 @@
     "success": "Проект успешно удалён"
   },
   "FormActions": {
+    "details": "Show details",
     "errors": {
       "unauthorized": "Ошибка авторизации пользователя",
       "internal": "Внутренняя ошибка сервера. Пожалуйста, попробуйте позже.",
@@ -406,29 +407,49 @@
   },
   "ProjectHomepage": {
     "overview": {
-      "intro": "<project></project> Создается {type} с помощью <authors></authors>.",
-      "availability": "",
-      "tags": ":"
+      "intro": "<project></project> Создается {type} с помощью <authors></authors>."
+    },
+    "attributes": {
+      "game_versions": "Game versions",
+      "show_more": "Show more",
+      "show_less": "Show less",
+      "loaders": "Loaders",
+      "environment": "Environment",
+      "side": {
+        "client": "Client",
+        "server": "Server",
+        "client_and_server": "Client and server"
+      },
+      "tags": "Tags"
     },
     "description": {
       "title": "Description",
       "placeholder": "Description not available"
     },
+    "gallery": {
+      "title": "Gallery",
+      "image": "Gallery image"
+    },
     "navigation": {
       "title": "Навигация",
-      "docs": {
-        "title": "Browse documentation",
-        "desc": "{pages} pages available."
+      "featured": {
+        "title": "Featured pages",
+        "docs": "Guide",
+        "content": "Content"
       },
-      "content": {
-        "title": "Browse content",
-        "desc": "{items} in-game items."
+      "browse": {
+        "title": "Browse all",
+        "docs": "Documentation",
+        "content": "Content",
+        "pages": "{pages, plural, one {# page} other {# pages}}"
       }
     },
     "links": {
       "title": "Ссылки",
       "website": "Website",
-      "source_code": "Source code"
+      "source_code": "Source code",
+      "issues": "Report a bug",
+      "donate": "Donate"
     },
     "license": {
       "title": "Лицензии",
@@ -437,6 +458,18 @@
       "unknown": "Неизвестно",
       "wiki": "Wiki License",
       "default": "Wiki content <link>partially made available</link> under the <license></license> license."
+    }
+  },
+  "ProjectMetadata": {
+    "official": {
+      "wiki": "Official {project} Wiki",
+      "overview": "{project} - Official Wiki",
+      "description": "The official {project} wiki. {summary}"
+    },
+    "community": {
+      "wiki": "{project} Wiki",
+      "overview": "{project} - Community Wiki",
+      "description": "The community-maintained {project} wiki. {summary}"
     }
   },
   "ProjectDocsHomepage": {
@@ -486,9 +519,17 @@
   "DocsNonContentRightSidebar": {
     "title": "На этой странице"
   },
+  "DocsRelatedPages": {
+    "title": "Related pages"
+  },
   "DocsVersionSelector": {
     "placeholder": "Выбрать версию",
     "latest": "Последний документ"
+  },
+  "DocsSubNavBar": {
+    "home": "Home",
+    "docs": "Documentation",
+    "content": "Content"
   },
   "ModVersionRange": {
     "desc": "+ещё {count}"
@@ -596,6 +637,19 @@
       "title": "Project issue report",
       "desc": "Ongoing warnings & errors",
       "empty": "No issues found"
+    },
+    "summary": {
+      "error": "Project has errors",
+      "warning": "Project has warnings",
+      "healthy": "No issues found"
+    },
+    "stats": {
+      "warnings": "Warnings",
+      "errors": "Errors"
+    },
+    "details": {
+      "title": "Issue details",
+      "desc": "Below you can find a list of all ongoing project issues. To resolve them, make appropriate changes to your project and then create a new deployment to apply the fixes."
     }
   },
   "ProjectMemberRole": {
@@ -651,7 +705,7 @@
     }
   },
   "DevSidebarContextSwitcher": {
-    "title": "Команды"
+    "title": "Context"
   },
   "DevSidebarUser": {
     "logout": {
@@ -724,6 +778,8 @@
     "home": "Show content"
   },
   "DevProjectSidebar": {
+    "back": "Back",
+    "title": "Project settings",
     "groups": {
       "project": "Проект",
       "content": "Content"
@@ -880,6 +936,20 @@
     "title": "Deployment Details",
     "git-config": {
       "title": "Source coordinates"
+    },
+    "visit": "Visit",
+    "actions": {
+      "open": "Open",
+      "title": "Actions",
+      "redeploy": "Redeploy"
+    },
+    "info": {
+      "activation": "Activation",
+      "active": "Current",
+      "inactive": "Inactive",
+      "status": "Status",
+      "created_by": "Created by",
+      "created_at": "Created at"
     }
   },
   "ProjectGitRevision": {
@@ -930,6 +1000,7 @@
     "invalid_resloc": "Invalid Resource Location",
     "invalid_version_branch": "Version branch does not exist",
     "missing_platform_project": "Missing platform project",
+    "platform_project_not_public": "This project isn't publicly available on CurseForge or Modrinth yet. Please try again once it has been approved.",
     "no_page_title": "Page is missing title",
     "missing_required_attribute": "Page is missing a required metadata attribute",
     "invalid_frontmatter": "Invalid page frontmatter",
@@ -1043,8 +1114,8 @@
     "copied": "Copied to clipboard"
   },
   "InteractiveComponentPlaceholder": {
-    "title": "Content unavailable in preview mode",
-    "desc": "Interactive components are currently not supported in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
+    "title": "Preview unavailable",
+    "desc": "This component currently cannot be displayed in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
   },
   "RevalidateCacheModal": {
     "title": "Revalidate cache tag",
@@ -1093,7 +1164,7 @@
     "desc": "Add a new user to this project",
     "username": {
       "title": "Username",
-      "desc": "Wiki (GitHub) username of the user.",
+      "desc": "Wiki username of the user",
       "placeholder": "johndoe"
     },
     "role": {
@@ -1129,5 +1200,12 @@
     "desc": "This is a new project and does not yet show up in search. So feel free to play around and tweak things until they're just right. When you're satisfied with the result, hit the button below to go public.",
     "submit": "Publish",
     "success": "Project visibility set to public"
+  },
+  "ImageZoom": {
+    "close": "Close",
+    "open_original": "Open original image",
+    "license": "License",
+    "dimensions": "{width} x {height} px",
+    "unnamed": "Image"
   }
 }

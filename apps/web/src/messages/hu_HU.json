@@ -8,25 +8,25 @@
     "title": "Modolt Minecraft Wiki",
     "title_short": "Wiki",
     "badge": {
-      "preview": "PREVIEWER"
+      "preview": "Előnézet"
     },
     "link": {
       "browse": "Böngészés",
-      "developers": "Log in"
+      "developers": "Bejelentkezés"
     }
   },
   "AppearanceMenu": {
-    "title": "Appearance",
+    "title": "Megjelenés",
     "theme": {
-      "label": "Color",
-      "auto": "Auto",
-      "light": "Light",
-      "dark": "Dark"
+      "label": "Szín",
+      "auto": "Automatikus",
+      "light": "Világos",
+      "dark": "Sötét"
     },
     "width": {
-      "label": "Width",
-      "narrow": "Narrow",
-      "wide": "Wide"
+      "label": "Szélesség",
+      "narrow": "Keskeny",
+      "wide": "Széles"
     }
   },
   "NavigationFooter": {
@@ -49,7 +49,7 @@
       },
       "about": {
         "title": "Névjegy",
-        "about": "About us",
+        "about": "Rólunk",
         "tos": "Felhasználási feltételek",
         "privacy": "Adatvédelmi irányelvek"
       }
@@ -59,26 +59,26 @@
     "title": "Üdvözöllek a <highlight>Modolt Minecraft Wikin</highlight>",
     "subtitle": "A legjobb forrásod Minecraft-projektek felfedezéséhez, létrehozásához és az azokhoz való hozzájáruláshoz.",
     "browse": "Projektek Böngészése",
-    "guide": "Author Guide",
+    "guide": "Szerzői útmutató",
     "popular": {
       "title": "Népszerű Wikik",
       "open": "Olvass tovább",
-      "empty": "No featured projects available right now. Browse all projects to find what you are looking for."
+      "empty": "Jelenleg nincsenek kiemelt projektek. Böngésszen az összes projekt között, hogy megtalálja, amit keres."
     },
     "authors": {
-      "title": "For Authors",
-      "subtitle": "Host your project's documentation on the Wiki and enjoy these benefits:",
-      "vcs": "Versioning support for your documentation",
-      "components": "Built-in components for recipes, assets, etc.",
-      "gradle": "Gradle integration for seamless workflow",
-      "management": "Advanced project management tools",
-      "interaction": "Direct interaction with your user base",
-      "dashboard": "Open Dashboard",
-      "guide": "Read More"
+      "title": "Szerzőknek",
+      "subtitle": "Tedd közzé projekted dokumentációját a wikin, és élvezd a következő előnyöket:",
+      "vcs": "Verziókezelési támogatás a dokumentációhoz",
+      "components": "Beépíttett elemek receptekhez, erőforrásokhoz, stb.",
+      "gradle": "Gradle integráció a zökkenőmentes munkafolyamatért",
+      "management": "Fejlett projektkezelési eszközök",
+      "interaction": "Közvetlen integráció a felhasználóbázisoddal",
+      "dashboard": "Vezérlőpult Megnyitása",
+      "guide": "Olvass tovább"
     },
     "oracle": {
-      "title": "Read documentation in-game with Oracle Index",
-      "desc": "Oracle Index is a client-side mod for Fabric and NeoForge that lets you browse Modded Minecraft Wiki documentation without ever leaving your game."
+      "title": "Olvass dokumentációt a játékon belül az Oracle Index-el",
+      "desc": "Az Oracle Index egy kliensoldali mod Fabrichez és NeoForge-hoz, amely lehetővé teszi a Modded Minecraft Wiki dokumentációjának böngészését anélkül, hogy ki kellene lépned a játékból."
     },
     "about": {
       "title": "Rólunk",
@@ -86,14 +86,14 @@
       "mission": "A mi célunk hogy modolókat és játékosokat egyaránt felhatalmazzunk azzal hogy ellátjuk őket azon eszközökkel melyek szükségesek az alkotáshoz, dokumentáláshoz és a modolt Minecraft végtelen lehetőségeinek felfedezéséhez."
     },
     "blog": {
-      "title": "Latest News",
+      "title": "Legfrissebb Hírek",
       "open": "Részletek",
-      "all": "View all posts"
+      "all": "Az összes bejegyzés megtekintése"
     }
   },
   "BrowsePage": {
-    "title": "Browse Projects",
-    "description": "Browse documentation for Minecraft mods, modpacks, data packs, resource packs, shaders and plugins.",
+    "title": "Projektek Böngészése",
+    "description": "Böngéssz a Minecraft-modokhoz, modcsomagokhoz, adatcsomagokhoz, erőforráscsomagokhoz, shaderekhez és bővítményekhez tartozó dokumentációk között.",
     "sidebar": {
       "title": "Projektek böngészése",
       "search_filters": "Szűrök keresése...",
@@ -156,7 +156,7 @@
   "DocsProjectInfo": {
     "title": "Projektinformáció",
     "type": "Típus",
-    "author": "Fejlesztő",
+    "author": "Szerző",
     "tags": "Címkék",
     "latest": {
       "title": "Legfrissebb verzió",
@@ -217,7 +217,7 @@
     "desc": "Jelents fel tartalmakat melyek megszegik a <tos>Szolgáltatási Feltételeink</tos>et vagy a <cr>Tartalmi Szabályaink</cr>at.",
     "contact": "Auditálási célokból a <b>felhasználóneved</b> szerepelni fog a jelentésben.",
     "confidential": "Az ön adatainak védelme fontos számunkra, és ezeket az információkat mindig bizalmasan kezeljük.",
-    "privacy": "For more information, please refer to our <link>Privacy Policy</link>.",
+    "privacy": "További információért kérjük, tekintse meg <link>Adatvédelmi szabályzatunkat</link>.",
     "form": {
       "id": {
         "title": "Projektazonisító",
@@ -304,10 +304,10 @@
   },
   "Callout": {
     "warning": "Figyelmeztetés",
-    "note": "Note",
-    "tip": "Tip",
-    "important": "Important",
-    "caution": "Caution"
+    "note": "Megjegyzés",
+    "tip": "Tipp",
+    "important": "Fontos",
+    "caution": "Figyelem"
   },
   "ProjectRegisterForm": {
     "button": "Új Projekt",
@@ -340,95 +340,116 @@
     "submit": "Beküldés",
     "success": {
       "title": "Projekt sikeresen regisztrálva",
-      "desc": "You can now navigate to the project's docs page"
+      "desc": "Most már átnavigálhatsz a projekt dokumentációs oldalára"
     },
     "submitting": "Beküldés folyamatban...",
-    "verify_modrinth": "Verify using Modrinth",
+    "verify_modrinth": "Ellenőrzés a Modrinth használatával",
     "submission": {
-      "clone": "Cloning repository and verifying metadata.",
-      "note": "This may take a while for larger repositories. Please stand by."
+      "clone": "Tároló klónozása és metaadatok ellenőrzése.",
+      "note": "Nagyobb tárolók esetén ez eltarthat egy ideig. Kérjük, várjon."
     }
   },
   "ProjectDeleteForm": {
-    "trigger": "Delete project",
-    "title": "Are you absolutely sure?",
-    "desc": "This action cannot be undone. This will permanently delete your project and remove all associated data from our servers.",
-    "cancel": "Cancel",
-    "submit": "Delete",
-    "success": "Project deleted successfully"
+    "trigger": "Projekt törlése",
+    "title": "Teljesen biztos vagy benne?",
+    "desc": "Ez a művelet nem vonható vissza. Ezzel véglegesen törli a projektjét, és eltávolítja az ahhoz tartozó összes adatot a szervereinkről.",
+    "cancel": "Mégse",
+    "submit": "Törlés",
+    "success": "Projekt sikeresen törölve"
   },
   "FormActions": {
+    "details": "Részletek megjelenítése",
     "errors": {
-      "unauthorized": "User authentication error",
-      "internal": "Internal Server Error, please try again later.",
-      "unknown": "An unknown error has occurred, please try again later.",
-      "no_platforms": "No platform projects defined in metadata.",
-      "no_project": "Platform project not found. Please make sure the metadata \"platforms\" field is correct.",
-      "unsupported_type": "Unsupported project type",
-      "ownership": "Failed to verify project ownership",
-      "cf_unavailable": "Registering CurseForge projects is not active",
-      "requires_auth": "Repository connection requires login credentials but none were provided",
-      "no_repository": "Repository not found",
-      "no_branch": "Invalid branch specified",
-      "no_path": "Metadata file not found at specified path",
-      "invalid_meta": "Metadata file is invalid",
-      "unsupported": "Not yet implemented",
-      "exists": "Project already exists.",
-      "not_found": "Project does not exist",
-      "illegal_id": "Illegal project ID",
-      "not_owner": "User is not authorized to register this project",
-      "repo_too_large": "Repository exceeds maximum allowed size of 500MB",
-      "insufficient_permissions": "You don't have permission to perform this action",
-      "user_not_found": "User not found",
-      "duplicate_member": "Project member already exists",
-      "single_owner": "Cannot remove the only owner"
+      "unauthorized": "Felhasználó-hitelesítési hiba",
+      "internal": "Belső szerverhiba, próbálkozzon újra később.",
+      "unknown": "Ismeretlen hiba történt, kérjük, próbálkozzon újra később.",
+      "no_platforms": "A metaadatokban nincsenek platformprojektek meghatározva.",
+      "no_project": "A platformprojekt nem található. Kérjük, ellenőrizze, hogy a metaadatok „platforms” mezője helyes-e.",
+      "unsupported_type": "Nem támogatott projekttípus",
+      "ownership": "Nem sikerült ellenőrizni a projekt tulajdonjogát",
+      "cf_unavailable": "A CurseForge-projektek regisztrálása nem aktív",
+      "requires_auth": "A tárolóhoz való csatlakozáshoz bejelentkezési adatok szükségesek, de ilyet nem adott meg",
+      "no_repository": "Tároló nem található",
+      "no_branch": "Érvénytelen ág lett megadva",
+      "no_path": "A metaadatfájl nem található a megadott útvonalon",
+      "invalid_meta": "A metaadatfájl érvénytelen",
+      "unsupported": "Még nincs implementálva",
+      "exists": "A projekt már létezik.",
+      "not_found": "A projekt nem létezik",
+      "illegal_id": "Érvénytelen projektazonosító",
+      "not_owner": "A felhasználó nem jogosult e projekt regisztrálására",
+      "repo_too_large": "A tároló meghaladja az 500 MB-os maximális megengedett méretet",
+      "insufficient_permissions": "Nincs jogosultságod a művelet végrehajtására",
+      "user_not_found": "A felhasználó nem található",
+      "duplicate_member": "A projekt tagja már létezik",
+      "single_owner": "Az egyetlen tulajdonos nem távolítható el"
     },
-    "get_help": "Find out more about this error in our <link>documentation</link>."
+    "get_help": "Tudjon meg többet erről a hibáról a <link>dokumentációnkban</link>."
   },
   "CommunityBadge": {
-    "title": "Community",
-    "desc": "Unofficial documentation maintained by the community"
+    "title": "Közösség",
+    "desc": "A közösség által karbantartott, nem hivatalos dokumentáció"
   },
   "DocsPageNotFound": {
-    "title": "404 Not Found",
-    "desc": "Whoops! Could not find the requested resource.",
-    "return": "Return"
+    "title": "404 Nincs találat",
+    "desc": "Hoppá! A kért erőforrás nem található.",
+    "return": "Vissza"
   },
   "DocsPageError": {
-    "title": "We lost this page",
-    "desc": "The requested documentation page is not available at the moment.",
-    "suggestion": "Please try again later or report this issue to the project author.",
-    "submit": "Submit issue",
-    "return": "Return Home"
+    "title": "Ezt az oldalt elveszítettük",
+    "desc": "A kért dokumentációs oldal jelenleg nem érhető el.",
+    "suggestion": "Kérjük, próbálja meg később újra, vagy jelezze a problémát a projekt szerzőjének.",
+    "submit": "Probléma beküldése",
+    "return": "Vissza a főoldalra"
   },
   "GetStartedButton": {
-    "title": "Create your first project"
+    "title": "Hozza létre első projektjét"
   },
   "ProjectHomepage": {
     "overview": {
-      "intro": "<project></project> is a {type} created by <authors></authors>.",
-      "availability": "Available for <versions></versions>. Latest version built for <latest></latest>. First released for <first></first>.",
-      "tags": "Tagged:"
+      "intro": "A <project></project> egy {type}, amelyet <authors></authors> hozott/hoztak létre."
+    },
+    "attributes": {
+      "game_versions": "Játékverziók",
+      "show_more": "Mutass többet",
+      "show_less": "Mutass kevesebbet",
+      "loaders": "Betöltő",
+      "environment": "Környezet",
+      "side": {
+        "client": "Kliens",
+        "server": "Szerver",
+        "client_and_server": "Kliens és szerver"
+      },
+      "tags": "Címkék"
     },
     "description": {
-      "title": "Description",
-      "placeholder": "Description not available"
+      "title": "Leírás",
+      "placeholder": "Leírás nem elérhető"
+    },
+    "gallery": {
+      "title": "Galéria",
+      "image": "Galéria kép"
     },
     "navigation": {
-      "title": "Navigation",
-      "docs": {
-        "title": "Browse documentation",
-        "desc": "{pages} pages available."
+      "title": "Navigáció",
+      "featured": {
+        "title": "Kiemelt oldalak",
+        "docs": "Útmutató",
+        "content": "Tartalom"
       },
-      "content": {
-        "title": "Browse content",
-        "desc": "{items} in-game items."
+      "browse": {
+        "title": "Browse all",
+        "docs": "Documentation",
+        "content": "Content",
+        "pages": "{pages, plural, one {# page} other {# pages}}"
       }
     },
     "links": {
       "title": "Links",
       "website": "Website",
-      "source_code": "Source code"
+      "source_code": "Source code",
+      "issues": "Report a bug",
+      "donate": "Donate"
     },
     "license": {
       "title": "Licenses",
@@ -437,6 +458,18 @@
       "unknown": "Unknown",
       "wiki": "Wiki License",
       "default": "Wiki content <link>partially made available</link> under the <license></license> license."
+    }
+  },
+  "ProjectMetadata": {
+    "official": {
+      "wiki": "Official {project} Wiki",
+      "overview": "{project} - Official Wiki",
+      "description": "The official {project} wiki. {summary}"
+    },
+    "community": {
+      "wiki": "{project} Wiki",
+      "overview": "{project} - Community Wiki",
+      "description": "The community-maintained {project} wiki. {summary}"
     }
   },
   "ProjectDocsHomepage": {
@@ -486,9 +519,17 @@
   "DocsNonContentRightSidebar": {
     "title": "Ezen az oldalon"
   },
+  "DocsRelatedPages": {
+    "title": "Related pages"
+  },
   "DocsVersionSelector": {
     "placeholder": "Verzió kiválasztása",
     "latest": "Legfrissebb"
+  },
+  "DocsSubNavBar": {
+    "home": "Home",
+    "docs": "Documentation",
+    "content": "Content"
   },
   "ModVersionRange": {
     "desc": "+{count} további"
@@ -596,6 +637,19 @@
       "title": "Project issue report",
       "desc": "Ongoing warnings & errors",
       "empty": "No issues found"
+    },
+    "summary": {
+      "error": "Project has errors",
+      "warning": "Project has warnings",
+      "healthy": "No issues found"
+    },
+    "stats": {
+      "warnings": "Warnings",
+      "errors": "Errors"
+    },
+    "details": {
+      "title": "Issue details",
+      "desc": "Below you can find a list of all ongoing project issues. To resolve them, make appropriate changes to your project and then create a new deployment to apply the fixes."
     }
   },
   "ProjectMemberRole": {
@@ -724,6 +778,8 @@
     "home": "Show content"
   },
   "DevProjectSidebar": {
+    "back": "Back",
+    "title": "Project settings",
     "groups": {
       "project": "Project",
       "content": "Content"
@@ -880,6 +936,20 @@
     "title": "Deployment Details",
     "git-config": {
       "title": "Source coordinates"
+    },
+    "visit": "Visit",
+    "actions": {
+      "open": "Open",
+      "title": "Actions",
+      "redeploy": "Redeploy"
+    },
+    "info": {
+      "activation": "Activation",
+      "active": "Current",
+      "inactive": "Inactive",
+      "status": "Status",
+      "created_by": "Created by",
+      "created_at": "Created at"
     }
   },
   "ProjectGitRevision": {
@@ -930,6 +1000,7 @@
     "invalid_resloc": "Invalid Resource Location",
     "invalid_version_branch": "Version branch does not exist",
     "missing_platform_project": "Missing platform project",
+    "platform_project_not_public": "This project isn't publicly available on CurseForge or Modrinth yet. Please try again once it has been approved.",
     "no_page_title": "Page is missing title",
     "missing_required_attribute": "Page is missing a required metadata attribute",
     "invalid_frontmatter": "Invalid page frontmatter",
@@ -1043,8 +1114,8 @@
     "copied": "Copied to clipboard"
   },
   "InteractiveComponentPlaceholder": {
-    "title": "Content unavailable in preview mode",
-    "desc": "Interactive components are currently not supported in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
+    "title": "Preview unavailable",
+    "desc": "This component currently cannot be displayed in the local previewer. The actual contents will be shown here when the project is deployed onto the Wiki website."
   },
   "RevalidateCacheModal": {
     "title": "Revalidate cache tag",
@@ -1063,7 +1134,7 @@
   "UpdateGameDataModal": {
     "title": "Update game data",
     "desc": "Fetch latest game data and run ingestion.",
-    "button": "Update",
+    "button": "Frissít",
     "game_version": {
       "title": "Game version"
     },
@@ -1074,8 +1145,8 @@
       "title": "Game data updated successfully",
       "desc": "Updated game data to latest version"
     },
-    "submit": "Submit",
-    "submitting": "Submitting..."
+    "submit": "Beküldés",
+    "submitting": "Beküldés folyamatban..."
   },
   "DevProjectTagItemsTable": {
     "empty": {
@@ -1084,30 +1155,30 @@
     }
   },
   "AdminProjectsPage": {
-    "title": "Projects",
-    "desc": "List of all registered projects"
+    "title": "Projektek",
+    "desc": "Az összes regisztrált projekt listája"
   },
   "AddProjectMemberForm": {
-    "button": "Add member",
-    "title": "Add project member",
-    "desc": "Add a new user to this project",
+    "button": "Tag hozzáadása",
+    "title": "Tag hozzáadása a projekthez",
+    "desc": "Felhasználó hozzáadása a projekthez",
     "username": {
-      "title": "Username",
-      "desc": "Wiki (GitHub) username of the user.",
-      "placeholder": "johndoe"
+      "title": "Felhasználónév",
+      "desc": "Wiki username of the user",
+      "placeholder": "mintakatalin"
     },
     "role": {
-      "title": "User role",
-      "desc": "Determines the user's permission level",
-      "placeholder": "Select role"
+      "title": "Felhasználó szerepköre",
+      "desc": "Meghatározza a felhasználó jogait",
+      "placeholder": "Szerepkör kiválasztása"
     },
-    "success": "Project member added successfully",
-    "cancel": "Cancel",
-    "submit": "Submit"
+    "success": "Tag sikeresen hozzáadva",
+    "cancel": "Mégse",
+    "submit": "Beküldés"
   },
   "RemoveProjectMemberModal": {
-    "title": "Remove project member",
-    "desc": "Are you sure you want to remove this member? This action cannot be undone.",
+    "title": "Tag eltávolítása",
+    "desc": "Biztosan el akarod távolítani e tagot? Ezt nem lehet visszavonni.",
     "cancel": "Mégse",
     "submit": "Eltávolítás",
     "success": "Projekt tagja sikeresen eltávolítva"
@@ -1129,5 +1200,12 @@
     "desc": "Ez egy új projekt és még nem látható a keresőben, szóval nyugodtan próbálgass és bütyköld amíg pont jó lesz. Mikor elégedett vagy, nyomd meg az alábbi gombot a közzétételhez.",
     "submit": "Közzétesz",
     "success": "A projekt mostmár nyilvános"
+  },
+  "ImageZoom": {
+    "close": "Close",
+    "open_original": "Open original image",
+    "license": "License",
+    "dimensions": "{width} x {height} px",
+    "unnamed": "Image"
   }
 }
