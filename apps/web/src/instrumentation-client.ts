@@ -1,4 +1,5 @@
 import { captureRouterTransitionStart, init, thirdPartyErrorFilterIntegration } from '@sentry/nextjs';
+import { dataCollection } from './sentry.shared.config';
 
 async function initPostHog() {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
@@ -32,6 +33,8 @@ init({
   ignoreErrors: [/\bGM[._]\w+/],
 
   tracesSampleRate: 0.1,
+
+  dataCollection: { ...dataCollection, cookies: false },
 
   debug: false
 });
