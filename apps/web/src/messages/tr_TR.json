@@ -526,6 +526,11 @@
     "placeholder": "Sürümü seçin",
     "latest": "En son"
   },
+  "DocsSubNavBar": {
+    "home": "Home",
+    "docs": "Documentation",
+    "content": "Content"
+  },
   "ModVersionRange": {
     "desc": "+{count} daha"
   },
@@ -632,6 +637,19 @@
       "title": "Project issue report",
       "desc": "Ongoing warnings & errors",
       "empty": "No issues found"
+    },
+    "summary": {
+      "error": "Project has errors",
+      "warning": "Project has warnings",
+      "healthy": "No issues found"
+    },
+    "stats": {
+      "warnings": "Warnings",
+      "errors": "Errors"
+    },
+    "details": {
+      "title": "Issue details",
+      "desc": "Below you can find a list of all ongoing project issues. To resolve them, make appropriate changes to your project and then create a new deployment to apply the fixes."
     }
   },
   "ProjectMemberRole": {
@@ -760,6 +778,8 @@
     "home": "Show content"
   },
   "DevProjectSidebar": {
+    "back": "Back",
+    "title": "Project settings",
     "groups": {
       "project": "Proje",
       "content": "Content"
@@ -916,6 +936,20 @@
     "title": "Deployment Details",
     "git-config": {
       "title": "Source coordinates"
+    },
+    "visit": "Visit",
+    "actions": {
+      "open": "Open",
+      "title": "Actions",
+      "redeploy": "Redeploy"
+    },
+    "info": {
+      "activation": "Activation",
+      "active": "Current",
+      "inactive": "Inactive",
+      "status": "Status",
+      "created_by": "Created by",
+      "created_at": "Created at"
     }
   },
   "ProjectGitRevision": {
@@ -1130,7 +1164,7 @@
     "desc": "Add a new user to this project",
     "username": {
       "title": "Username",
-      "desc": "Wiki (GitHub) username of the user.",
+      "desc": "Wiki username of the user",
       "placeholder": "johndoe"
     },
     "role": {
