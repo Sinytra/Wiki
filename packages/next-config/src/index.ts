@@ -19,7 +19,7 @@ export const legacyRedirects: LegacyRedirect[] = [
     permanent: true
   },
   {
-    source: '/:lang/project/:project',
+    source: '/:lang((?!dev/)[^/]+)/project/:project',
     destination: '/:lang/project/:project/latest',
     permanent: true
   },
@@ -29,7 +29,7 @@ export const legacyRedirects: LegacyRedirect[] = [
     permanent: true
   },
   {
-    source: '/:lang/project/:project/docs/:path*',
+    source: '/:lang((?!dev/)[^/]+)/project/:project/docs/:path*',
     destination: '/:lang/project/:project/latest/docs/:path*',
     permanent: true
   }

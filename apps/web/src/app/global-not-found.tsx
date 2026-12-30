@@ -1,3 +1,4 @@
+import './styles/globals.css';
 import { Button } from '@repo/ui/components/button';
 import { NavLink } from '@/components/navigation/link/NavLink';
 import { HouseIcon, TelescopeIcon } from 'lucide-react';

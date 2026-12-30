@@ -13,6 +13,7 @@ import { cn } from '@repo/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 import { useRouter as useProgressRouter } from '@bprogress/next';
 import { ProjectVersions } from '@repo/shared/types/service';
+import { useRouter as useLocaleRouter } from '@repo/shared/navigation';
 import useMassRef from '@repo/shared/client/useMassRef';
 import ToggleChevron from '@repo/ui/util/ToggleChevron';
 import DataTablePagination from '@repo/ui/blocks/data-table/DataTablePagination';
@@ -39,7 +40,7 @@ export default function DataTableClient<T>({ cols, rows, data, versions, expanda
     { shallow: false }
   );
   const t = useTranslations('DataTable');
-  const router = useProgressRouter();
+  const router = useProgressRouter({ customRouter: useLocaleRouter });
 
   const handleSearch = useDebouncedCallback(async (term) => {
     await setParams({ query: term ? term : null, page: null });
