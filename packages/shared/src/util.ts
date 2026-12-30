@@ -28,7 +28,3 @@ export function serializeUrlParams(
   }
   return searchParams.toString();
 }
-
-export function getGitHubAvatarUrl(username: string) {
-  return `https://github.com/${username}.png`;
-}

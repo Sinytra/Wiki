@@ -9,7 +9,6 @@ import { DevProjectRouteParams } from '@repo/shared/types/routes';
 import { ProjectMember } from '@sinytra/wiki-api-types';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
-import { getGitHubAvatarUrl } from '@repo/shared/util';
 import AddProjectMemberForm from '@/components/dashboard/dev/modal/AddProjectMemberForm';
 import { handleAddProjectMember, handleRemoveProjectMember } from '@/lib/forms/projectActions';
 import { GenericDeleteModal } from '@repo/forms/client';
@@ -31,7 +30,6 @@ function ProjectMemberWidget({
   canLeave: boolean;
   member: ProjectMember;
 }) {
-  const avatarUrl = getGitHubAvatarUrl(member.username);
   const t = useTranslations('DevProjectMembersPage');
   const u = useTranslations('ProjectMemberRole');
   const DeleteIcon = member.is_actor ? DoorOpenIcon : TrashIcon;
@@ -39,7 +37,7 @@ function ProjectMemberWidget({
 
   return (
     <div className="flex w-full flex-row gap-3 rounded-md border border-tertiary bg-primary-alt p-3 sm:gap-4 sm:p-4">
-      <ImageWithFallback src={avatarUrl} width={64} height={64} className="rounded-sm sm:size-21" alt="avatar" />
+      <ImageWithFallback src={member.avatar_url} width={64} height={64} className="rounded-sm sm:size-21" alt="avatar" />
 
       <div className="flex w-full flex-col items-end justify-between">
         <div className="flex w-full flex-row justify-between gap-2">

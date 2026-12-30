@@ -1164,7 +1164,7 @@
     "desc": "Add a new user to this project",
     "username": {
       "title": "Username",
-      "desc": "Wiki (GitHub) username of the user.",
+      "desc": "Wiki username of the user",
       "placeholder": "johndoe"
     },
     "role": {

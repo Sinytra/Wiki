@@ -40,11 +40,11 @@ catalogs:
       specifier: ^3.23.0
       version: 3.23.0
     '@sinytra/wiki-api-types':
-      specifier: ^0.1.30
-      version: 0.1.30
+      specifier: ^0.1.31
+      version: 0.1.31
     '@sinytra/wiki-wasm':
-      specifier: ^0.1.155
-      version: 0.1.155
+      specifier: ^0.1.160
+      version: 0.1.160
     '@south-paw/typeface-minecraft':
       specifier: ^1.0.0
       version: 1.0.0
@@ -397,7 +397,7 @@ importers:
         version: 3.23.0
       '@sinytra/wiki-wasm':
         specifier: 'catalog:'
-        version: 0.1.155(@sinytra/wiki-api-types@0.1.30)
+        version: 0.1.160(@sinytra/wiki-api-types@0.1.31)
       '@south-paw/typeface-minecraft':
         specifier: 'catalog:'
         version: 1.0.0
@@ -599,7 +599,7 @@ importers:
         version: 1.29.2
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
-        version: 0.1.30
+        version: 0.1.31
       '@tailwindcss/postcss':
         specifier: 'catalog:'
         version: 4.3.3
@@ -698,7 +698,7 @@ importers:
         version: 3.23.0
       '@sinytra/wiki-wasm':
         specifier: 'catalog:'
-        version: 0.1.155(@sinytra/wiki-api-types@0.1.30)
+        version: 0.1.160(@sinytra/wiki-api-types@0.1.31)
       '@south-paw/typeface-minecraft':
         specifier: 'catalog:'
         version: 1.0.0
@@ -885,7 +885,7 @@ importers:
         version: 1.29.2
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
-        version: 0.1.30
+        version: 0.1.31
       '@tailwindcss/postcss':
         specifier: 'catalog:'
         version: 4.3.3
@@ -1129,7 +1129,7 @@ importers:
         version: link:../base/typescript-config
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
-        version: 0.1.30
+        version: 0.1.31
       '@swc/core':
         specifier: ^1.15.47
         version: 1.15.47(@swc/helpers@0.5.24)
@@ -1196,7 +1196,7 @@ importers:
         version: link:../shared
       '@sinytra/wiki-wasm':
         specifier: 'catalog:'
-        version: 0.1.155(@sinytra/wiki-api-types@0.1.30)
+        version: 0.1.160(@sinytra/wiki-api-types@0.1.31)
       next:
         specifier: 'catalog:'
         version: 16.5.2(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.89.2)
@@ -1209,7 +1209,7 @@ importers:
         version: link:../base/typescript-config
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
-        version: 0.1.30
+        version: 0.1.31
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
@@ -1246,7 +1246,7 @@ importers:
         version: link:../base/typescript-config
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
-        version: 0.1.30
+        version: 0.1.31
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
@@ -1289,7 +1289,7 @@ importers:
         version: link:../base/typescript-config
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
-        version: 0.1.30
+        version: 0.1.31
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
@@ -1422,7 +1422,7 @@ importers:
         version: link:../base/typescript-config
       '@sinytra/wiki-api-types':
         specifier: 'catalog:'
-        version: 0.1.30
+        version: 0.1.31
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0
@@ -3728,11 +3728,14 @@ packages:
   '@shikijs/vscode-textmate@10.0.2':
     resolution: {integrity: sha512-83yeghZ2xxin3Nj8z1NMd/NCuca+gsYXswywDy5bHvwlWL8tpTQmzGeUuHd9FC3E/SBEMvzJRwWEOz5gGes9Qg==}
 
-  '@sinytra/wiki-api-types@0.1.30':
-    resolution: {integrity: sha512-mpnWe4qYgxL3+vRacblMwumbgPTSjdxZSc0zKqLSsRSiAu6gEunfmSnPtyLqGSMmj2UO5zfJi7ZJ47HkJFnX4Q==}
+  '@sinytra/wiki-api-types@0.1.31':
+    resolution: {integrity: sha512-gBalnUZB0gtA0L3HY9WzHzYkC4PfYXRASYoymoSQnLmSo3wzHH8i/Dvvg5nUdiD2q8YyYdZ2vy4SipMXzXxB+g==}
 
-  '@sinytra/wiki-wasm@0.1.155':
-    resolution: {integrity: sha512-yt8EFn71jlvbjg51kb3Cyb6+NUm67J9nzJlNKra0CYgLa2drqQM72SYg+1ASq5763Wi9/fR3BrTwOoNrFdFyNg==}
+  '@sinytra/wiki-markdown@0.1.243':
+    resolution: {integrity: sha512-sKJxs6Jc/8+mYymMWBvFNobP4nuqHJQBWyBgzlDjN0pPJq1yUF4uIIGh7UYhUNnkIgVRZix6Z5gPRv1njMhjmg==}
+
+  '@sinytra/wiki-wasm@0.1.160':
+    resolution: {integrity: sha512-yPgdgmhdIg4no/Kcl7yQwk8vfoAIxFbcixZs1J9+WAXwVs4xqmc6M+nE3U+QfKhAbnqN5kYJyqfkmAnDi60kjQ==}
     peerDependencies:
       '@sinytra/wiki-api-types': ^0.1.26
 
@@ -9848,11 +9851,14 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.0.2': {}
 
-  '@sinytra/wiki-api-types@0.1.30': {}
+  '@sinytra/wiki-api-types@0.1.31': {}
 
-  '@sinytra/wiki-wasm@0.1.155(@sinytra/wiki-api-types@0.1.30)':
+  '@sinytra/wiki-markdown@0.1.243': {}
+
+  '@sinytra/wiki-wasm@0.1.160(@sinytra/wiki-api-types@0.1.31)':
     dependencies:
-      '@sinytra/wiki-api-types': 0.1.30
+      '@sinytra/wiki-api-types': 0.1.31
+      '@sinytra/wiki-markdown': 0.1.243
 
   '@south-paw/typeface-minecraft@1.0.0': {}
 
