@@ -1207,5 +1207,10 @@
     "license": "License",
     "dimensions": "{width} x {height} px",
     "unnamed": "Image"
+  },
+  "SupportBanner": {
+    "title": "Support the wiki",
+    "desc": "Ads help cover hosting. If you're enjoying the wiki, please consider supporting us. Every bit helps!",
+    "button": "Support us on Patreon"
   }
 }

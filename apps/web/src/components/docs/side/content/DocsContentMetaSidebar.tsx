@@ -1,7 +1,8 @@
 import { cn } from '@repo/ui/lib/utils';
 import ContentInfobox, { Props as BodyProps } from './ContentInfobox';
 import { RenderedDocsPage } from '@repo/shared/types/service';
-import { PlacementSlot } from '@/components/util/PlacementSlot';
+import { PlacementSlot } from '@/components/util/placement/PlacementSlot';
+import SupportBanner from '@/components/util/placement/SupportBanner';
 
 type Props = Omit<BodyProps, 'frontmatter' | 'metadata' | 'properties' | 'links'> & {
   title: string;
@@ -45,6 +46,7 @@ export default function DocsContentMetaSidebar(props: Props) {
           options={{
             delayLoading: true
           }}
+          fallback={<SupportBanner />}
         />
       )}
     </aside>

@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import Script from 'next/script';
 import { Inter } from 'next/font/google';
 import { cn } from '@repo/ui/lib/utils';
 import NavProgressBar from '@repo/ui/navigation/NavProgressBar';
@@ -7,6 +6,7 @@ import AppearanceSync from '@/components/navigation/appearance/AppearanceSync';
 import AppearanceScript from '@/components/navigation/appearance/AppearanceScript';
 import { DEFAULT_LOCALE_INTERNAL } from '@repo/shared/locales';
 import { SITE_NAME } from '@/lib/seo';
+import BodyScript from '@/components/util/placement/BodyScript';
 
 interface HeadScript {
   inline?: string;
@@ -52,7 +52,7 @@ export default function RootDocument({
         {scripts
           .filter((s) => s.src)
           .map(({ inline: _inline, ...attrs }, i) => (
-            <Script key={i} strategy="afterInteractive" {...attrs} />
+            <BodyScript key={i} {...attrs} />
           ))}
       </body>
     </html>

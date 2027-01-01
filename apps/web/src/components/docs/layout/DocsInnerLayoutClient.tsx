@@ -3,7 +3,7 @@ import { FileTree } from '@repo/shared/types/service';
 import { ProjectData } from '@sinytra/wiki-api-types';
 import { cn } from '@repo/ui/lib/utils';
 import DocsGuideFloatingNav from '@/components/docs/layout/DocsGuideFloatingNav';
-import FooterPlacements from '@/components/util/FooterPlacements';
+import FooterPlacements from '@/components/util/placement/FooterPlacements';
 import type { ReactNode } from 'react';
 
 interface Props {

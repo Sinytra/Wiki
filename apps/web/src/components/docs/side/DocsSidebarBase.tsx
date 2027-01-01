@@ -32,7 +32,7 @@ const variants = {
     aside: cn(
       'md:inset-auto md:right-4 md:bottom-20 md:h-auto md:w-80 md:rounded-md md:border md:shadow-xl',
       'wide-layout:top-25! wide-layout:right-auto! wide-layout:bottom-auto! wide-layout:z-30 wide-layout:transition-none',
-      'wide-layout:h-[calc(100vh-9.5rem)]! wide-layout:w-83! wide-layout:rounded-none! wide-layout:border-0! wide-layout:shadow-none!',
+      'wide-layout:h-[calc(100vh-8rem)]! wide-layout:w-83! wide-layout:rounded-none! wide-layout:border-0! wide-layout:shadow-none!',
       'wide-layout:data-[open=false]:visible wide-layout:data-[open=false]:translate-y-0 wide-layout:data-[open=false]:opacity-100'
     ),
     position: { solid: 'wide-layout:static', sticky: 'wide-layout:sticky' },

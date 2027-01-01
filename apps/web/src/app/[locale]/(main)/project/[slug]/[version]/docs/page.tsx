@@ -9,6 +9,7 @@ import { RenderedDocsHomepage, renderHomepage } from '@/components/docs/DocsHome
 import { Metadata } from 'next';
 import { docsHomepagePath } from '@/lib/discovery/navigation';
 import { pageTranslations, projectPageMetadata, projectWikiMetadata } from '@/lib/seo';
+import DocsSidebarPlacement from '@/components/util/placement/DocsSidebarPlacement';
 
 interface PageProps {
   params: Promise<{
@@ -76,7 +77,7 @@ export default async function ProjectDocsHomepage(props: PageProps) {
       tree={projectData.tree}
       version={version}
       locale={locale}
-      rightSidebar={<DocsGuideNonContentRightSidebar headings={headings} />}
+      rightSidebar={<DocsGuideNonContentRightSidebar headings={headings} placement={<DocsSidebarPlacement />} />}
       footer={<DocsPageFooter slug={slug} preview={isPreview} />}
     >
       <RenderedDocsHomepage content={content} />

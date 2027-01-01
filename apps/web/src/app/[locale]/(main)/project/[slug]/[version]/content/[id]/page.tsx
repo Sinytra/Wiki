@@ -16,7 +16,7 @@ import issuesApi from '@repo/shared/api/issuesApi';
 import DocsPageErrorBase from '@/components/docs/error/DocsPageErrorBase';
 import { contentPagePath } from '@/lib/discovery/navigation';
 import DocsFloatingNav from '@/components/docs/layout/DocsFloatingNav';
-import FooterPlacements from '@/components/util/FooterPlacements';
+import FooterPlacements from '@/components/util/placement/FooterPlacements';
 import DocsRelatedPages from '@/components/docs/side/DocsRelatedPages';
 import ImageZoomProvider from '@/components/docs/shared/zoom/ImageZoomProvider';
 import { renderProjectContentPage } from '@/lib/docs/render';

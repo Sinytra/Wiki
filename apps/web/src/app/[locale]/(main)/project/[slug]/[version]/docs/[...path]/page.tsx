@@ -15,7 +15,7 @@ import DocsGuideContentRightSidebar from '@/components/docs/side/guide/DocsGuide
 import DocsPageErrorBase from '@/components/docs/error/DocsPageErrorBase';
 import { docsPagePath } from '@/lib/discovery/navigation';
 import DocsRelatedPages from '@/components/docs/side/DocsRelatedPages';
-import { PlacementSlot } from '@/components/util/PlacementSlot';
+import DocsSidebarPlacement from '@/components/util/placement/DocsSidebarPlacement';
 import { renderDocsPage } from '@/lib/docs/render';
 
 export async function generateMetadata(props: { params: Promise<DocsRouteParams> }): Promise<Metadata> {
@@ -91,18 +91,7 @@ export default async function ProjectDocsPage(props: {
   const relatedPages = (
     <DocsRelatedPages ctx={ctx} links={page.links} current={{ type: 'docs', ref: path.join('/') }} />
   );
-  const placement = (
-    <PlacementSlot
-      id="docs-side-right-desktop"
-      className="mx-auto mt-auto hidden shrink-0 wide-layout:block"
-      width={300}
-      height={250}
-      options={{
-        delayLoading: true,
-        mediaQuery: '(min-width: 1536px)'
-      }}
-    />
-  );
+  const placement = <DocsSidebarPlacement />;
 
   return (
     <DocsInnerLayoutClient

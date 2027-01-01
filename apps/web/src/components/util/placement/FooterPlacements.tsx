@@ -1,4 +1,5 @@
-import { PlacementSlot } from '@/components/util/PlacementSlot';
+import { PlacementSlot } from '@/components/util/placement/PlacementSlot';
+import SupportBanner from '@/components/util/placement/SupportBanner';
 
 export default function FooterPlacements() {
   return (
@@ -30,6 +31,7 @@ export default function FooterPlacements() {
           ],
           mediaQuery: '(max-width: 767px)'
         }}
+        fallback={<SupportBanner />}
       />
     </>
   );
