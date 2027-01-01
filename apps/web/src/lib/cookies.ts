@@ -1,3 +1,5 @@
+export const LOGGED_IN_COOKIE = 'wiki-logged-in';
+
 const CONSENT_COUNTRIES = [
   'CH',
   'GB',

@@ -23,7 +23,7 @@ export default async function DevLayout({ children }: { children?: ReactNode }) 
             profile={response.profile}
             logoutAction={async (): Promise<FormActionResult> => {
               'use server';
-              authSession.logout();
+              await authSession.logout();
               return { success: true, data: null };
             }}
           />

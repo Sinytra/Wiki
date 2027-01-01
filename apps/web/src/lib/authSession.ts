@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import envPublic from '@repo/shared/envPublic';
 import env from '@repo/shared/env';
+import { LOGGED_IN_COOKIE } from '@/lib/cookies';
 
 interface Session {
   token: string;
@@ -24,8 +25,11 @@ function login() {
   redirect(`${backendUrl}/api/v1/auth/login`);
 }
 
-function logout() {
+async function logout() {
   const backendUrl = envPublic.getBackendEndpointUrl();
+
+  const store = await cookies();
+  store.delete(LOGGED_IN_COOKIE);
 
   redirect(`${backendUrl}/api/v1/auth/logout`);
 }

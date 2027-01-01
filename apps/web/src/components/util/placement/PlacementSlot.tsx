@@ -2,6 +2,7 @@
 
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { usePlacementScriptBlocked } from '@/lib/placements';
+import { useLoggedIn } from '@/lib/loggedIn';
 
 type Props = {
   id: string;
@@ -55,6 +56,7 @@ function EnabledPlacementSlot({ id, width, height, className, options, fallback 
   const [active, setActive] = useState(!query);
   const [requestBlocked, setRequestBlocked] = useState(false);
 
+  const loggedIn = useLoggedIn();
   const blocked = usePlacementScriptBlocked();
   const showFallback = fallback != null && (blocked || requestBlocked);
   const onBlocked = useCallback(() => setRequestBlocked(true), []);
@@ -70,9 +72,14 @@ function EnabledPlacementSlot({ id, width, height, className, options, fallback 
     return () => media.removeEventListener('change', update);
   }, [query]);
 
+  if (loggedIn) {
+    return null;
+  }
+
   return (
     <div style={{ width, height }} className={className}>
-      {active &&
+      {loggedIn === false &&
+        active &&
         (showFallback ? (
           fallback
         ) : (

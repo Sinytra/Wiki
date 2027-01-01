@@ -22,7 +22,7 @@ export async function unlinkModrinthAccount(): Promise<FormActionResult> {
 export async function deleteUserAccount(): Promise<FormActionResult> {
   const response = await authApi.deleteUserAcount();
   if (response.success) {
-    authSession.logout();
+    await authSession.logout();
   }
   return asFormResponse(response);
 }
